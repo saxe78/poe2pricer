@@ -144,7 +144,7 @@ resets the program.
 - `Alt+F` shows or hides the prices for the window that is open in the game.
 - With the automatic scan on (settings window), prices appear by themselves as soon as one of
   the windows opens.
-- `Alt+Shift+F` saves a diagnosis to `%LOCALAPPDATA%\poe2pricer\diagnostics`: a screenshot and
+- `Ctrl+Alt+F` saves a diagnosis to `%LOCALAPPDATA%\poe2pricer\diagnostics`: a screenshot and
   what the program made of it. Useful when reporting a wrong price; the screenshot shows your
   game as it was at that moment.
 - `Alt+D` ("Force live price") at a waystone's or tablet's tooltip asks its price exactly as the
@@ -193,7 +193,7 @@ All three keys can be changed in the settings window.
 - In the Standard league poe.ninja lists no prices for most uniques; they show "?".
 - Recognition relies on the game's current art and layout. A game update that changes a window
   may break it until the templates are updated. Each release names the game version it was
-  built and tested against (CHANGELOG); this one: Path of Exile 2 **0.5.5f**. Waystone and
+  built and tested against (CHANGELOG); this one: Path of Exile 2 **1.0.0**. Waystone and
   tablet prices appear only while the inventory panel is on screen (inventory, stash, vendor,
   map device); loot on the ground is not priced. When the game
   runs another patch number (a hotfix letter does not count), the status line says so
@@ -214,9 +214,13 @@ the live price switched on in Settings → Prices and display, and the "Stash" s
 `%LOCALAPPDATA%\poe2pricer\log.txt` says what the program saw ("hidden: …" lines name the
 reason).
 
-**A price is wrong or missing.** Press `Alt+Shift+F` while it is on screen and open an issue
+**A price is wrong or missing.** Press `Ctrl+Alt+F` while it is on screen and open an issue
 with the files from `%LOCALAPPDATA%\poe2pricer\diagnostics` (the picture shows your game at that
 moment).
+
+**A hotkey with Shift does not work in the game.** Since Path of Exile 2 1.0, Shift jumps into
+the search field of the window that is open. Choose a combination without Shift in
+Settings → Hotkeys; the standard key for a diagnosis is `Ctrl+Alt+F` since 1.6.0.
 
 **"poe2pricer needs the English text recognition of Windows."** Let the program install it
 (administrator rights, a few minutes), or install it yourself: Windows Settings → Time &
@@ -404,7 +408,8 @@ its vtables, no interop package), screen capture by GDI.
 ## Data from the game
 
 `data/catalog` (item names, slot sizes and pictures; `tools/catalog_update.py` builds it from
-poe.ninja, the trade site's item list, the game's image service and poe2db.tw), `data/ui` (pieces of the game's interface used as
+poe.ninja, the trade site's item list, the game's image service and poe2db.tw,
+`tools/catalog_add_game.py` adds new uniques from the game files), `data/ui` (pieces of the game's interface used as
 templates; `data/ui/glyphs` holds the digits, brackets and per cent sign of its tooltip
 lettering, cut from screenshots, for a number the text recognition leaves out; `data/ui/counter`
 the digits of its explosives counter, cut from screenshots at window heights 1080, 1440 and

@@ -3,6 +3,27 @@
 All notable changes to poe2pricer, newest first. The release notes on GitHub say the same
 with more words: https://github.com/saxe78/poe2pricer/releases
 
+## 1.6.0 — 2026-12-12
+
+Built and tested against Path of Exile 2 1.0.0.
+
+### Fixed
+- Prices load again in the new league: none came while poe.ninja had no exchange rate for
+  unique weapons.
+- Stash: the slots the game moved in the Ritual, Expedition and Socketable tabs, and the new
+  ones, get their own prices.
+- Waystones: the new line "Monster Level" is no longer taken for a modifier.
+- Ritual: omens and uniques whose pictures the game loads a moment after the window opens no
+  longer stay without a price.
+
+### Changed
+- The standard key for a diagnosis is now `Ctrl+Alt+F`: the game uses Shift to jump into the
+  search field. A key you chose yourself stays.
+- German client: the item names and rune texts of 1.0.
+
+### Added
+- New uniques and currency of 1.0 are recognised in the Ritual window.
+
 ## 1.5.1 — 2026-11-08
 
 Built and tested against Path of Exile 2 0.5.5f.

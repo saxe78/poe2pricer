@@ -71,8 +71,12 @@ public sealed class KeyboardHook : IDisposable
             bool alt = Down(0x12), ctrl = Down(0x11), shift = Down(0x10);
             if (key == Key.Escape && Active())
                 Escape?.Invoke();
+            // Windows reports AltGr as left Ctrl and right Alt. It types characters — AltGr+F is
+            // "[" on a Hungarian or Czech keyboard, needed in the game's search field — and is
+            // no Ctrl+Alt.
+            bool altGr = HotKey.IsAltGr(rightAlt: Down(0xA5), leftCtrl: Down(0xA2), rightCtrl: Down(0xA3));
             foreach (var (b, action) in bindings)
-                if (b.Key == key && b.Alt == alt && b.Ctrl == ctrl && b.Shift == shift && Active())
+                if (!altGr && b.Key == key && b.Alt == alt && b.Ctrl == ctrl && b.Shift == shift && Active())
                 {
                     // Swallowed either way; the repeats of a held key do nothing more.
                     if (held.Pressed(key))

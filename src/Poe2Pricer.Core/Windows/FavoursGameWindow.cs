@@ -169,8 +169,30 @@ public sealed class FavoursGameWindow(Pipeline pipeline) : IGameWindow
             CellMeans(frame.Image, grid),
             (frame, popups),
             Mark(frame.Image, grid, popups),
-            []
+            [],
+            Bare(frame.Image, grid)
         );
+    }
+
+    // Cells that show the item ground and no picture on it (Tuning.Favours.BareGround).
+    private static bool[] Bare(Mat frame, FavoursGrid grid)
+    {
+        var bare = new bool[Rows * Columns];
+        for (int c = 0; c < bare.Length; c++)
+        {
+            var cell = FavoursLocator.CellBox(grid, c % Columns, c / Columns, 1, 1);
+            int margin = (int)Math.Round(cell.Width * Tune.BareMargin);
+            var middle = new Rect(cell.X + margin, cell.Y + margin, cell.Width - 2 * margin, cell.Height - 2 * margin).Intersect(new Rect(0, 0, frame.Width, frame.Height));
+            if (middle.Width <= 0 || middle.Height <= 0)
+                continue;
+            int ground = 0;
+            for (int y = middle.Top; y < middle.Bottom; y++)
+            for (int x = middle.Left; x < middle.Right; x++)
+                if (ItemGround.Any(frame.At<Vec3b>(y, x)))
+                    ground++;
+            bare[c] = ground >= middle.Width * middle.Height * Tune.BareGround;
+        }
+        return bare;
     }
 
     // The number on the reroll button, taken where no popup lies on the button: a tooltip's
@@ -309,7 +331,8 @@ public sealed class FavoursGameWindow(Pipeline pipeline) : IGameWindow
     // be seen. Rolled: the glance saw another number; the follow reads the new roll, and until
     // it has, the glance has nothing more to say about it (told once: every further report
     // would throw away the read that is running). Carried: the items of this roll as they were
-    // known before the window was closed, for cells that are read only later.
+    // known before the window was closed, for cells that are read only later. Bare: cells that
+    // showed the item ground without a picture when they were read.
     private sealed record Open(
         FavoursGameWindow Kind,
         Pipeline Pipeline,
@@ -322,6 +345,7 @@ public sealed class FavoursGameWindow(Pipeline pipeline) : IGameWindow
         (GameCapture.Frame Frame, Occluder[] Popups)? Seen,
         RerollMark? Number,
         ItemMatch[] Carried,
+        bool[] Bare,
         bool Rolled = false,
         Mat? FirstLook = null
     ) : IOpenWindow
@@ -421,7 +445,12 @@ public sealed class FavoursGameWindow(Pipeline pipeline) : IGameWindow
         {
             var cells = Enumerable.Range(0, looks.Length).ToArray();
             var gone = cells.Where(c => Memory.Occupied(c) && looks[c] is { Covered: true } && Memory.LooksEmpty(picture, c)).ToHashSet();
-            var wanted = cells.Where(c => looks[c] is null or { Uncovered: true } || Doubtful[c] && looks[c]?.Brightness > Tune.DoubtfulBrighter).ToHashSet();
+            // The picture of an item has come since the cell was read: hardly brighter than the
+            // bare ground (omens 1.2 times, a dark pair of boots not at all). Under a tooltip the
+            // ground is dark too and no longer counts as ground, but such a cell is Covered.
+            bool[]? bare = Enumerable.Range(0, looks.Length).Any(c => Doubtful[c] && Bare[c]) ? FavoursGameWindow.Bare(frame.Image, Scan.Grid!) : null;
+            var drawn = cells.Where(c => bare is not null && Doubtful[c] && Bare[c] && !bare[c] && looks[c] is { Covered: false }).ToHashSet();
+            var wanted = cells.Where(c => looks[c] is null or { Uncovered: true } || Doubtful[c] && looks[c]?.Brightness > Tune.DoubtfulBrighter || drawn.Contains(c)).ToHashSet();
             if (gone.Count == 0 && wanted.Count == 0)
                 return this;
 
@@ -434,7 +463,9 @@ public sealed class FavoursGameWindow(Pipeline pipeline) : IGameWindow
             // Cells without a picture cannot be compared: for them the popups' outlines are all
             // there is. Tried once per position of the popups.
             Occluder[] popups = [];
-            if (wanted.Any(c => looks[c] is null))
+            // A tooltip's title bar over a cell that waits for its picture is bright enough not to
+            // count as Covered: there too the outlines decide.
+            if (wanted.Any(c => looks[c] is null || drawn.Contains(c)))
             {
                 popups = Placed(Pipeline.Occluders.Detect(frame.Image, Scan.Grid!, frame.Popup, frame.TextSize), frame, Scan);
                 if (gone.Count == 0 && wanted.All(c => looks[c] is null) && Boxes(popups).SequenceEqual(Popups))
@@ -473,6 +504,7 @@ public sealed class FavoursGameWindow(Pipeline pipeline) : IGameWindow
                 Doubtful = Unsure(read, doubtful.Select((d, c) => d && !taken.Contains(c)).ToArray()),
                 Popups = Boxes(popups),
                 Seen = (frame, popups),
+                Bare = bare is null ? Bare : Bare.Select((b, c) => taken.Contains(c) ? bare[c] : b).ToArray(),
             };
         }
 

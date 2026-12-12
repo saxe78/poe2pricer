@@ -112,15 +112,36 @@ public sealed class PriceBook(string league)
         return best is not null && bestDistance <= Math.Max(1, key.Length / Tuning.Labels.EditsPerLetters) ? (best, Find(best)!) : null;
     }
 
-    // Prices are given in the response's primary currency (divine at present); rates[x] is
-    // the amount of x worth one primary unit.
+    // Prices are given in the response's primary currency (divine; exalted in a league that has
+    // just started); rates[x] is the amount of x worth one primary unit. In the first hours of a
+    // league a unique category can have prices and no rates (12.12.2026, "Conquerors of
+    // Wraeclast"): then the book's own rate converts them. Without that one either, nothing can
+    // be converted.
     private (decimal ToDivine, decimal ExPerDiv) Rates(JsonNode json)
     {
         decimal ex = Rate(json, "exalted"),
             div = Rate(json, "divine");
-        if (ex <= 0 || div <= 0)
+        if (ex > 0 && div > 0)
+            return (div, ex / div);
+        decimal primaryPerDivine = json["core"]!["primary"]!.GetValue<string>() switch
+        {
+            "divine" => 1,
+            "exalted" => ExaltedPerDivine,
+            "chaos" => ChaosPerDivine,
+            _ => 0,
+        };
+        if (ExaltedPerDivine <= 0 || primaryPerDivine <= 0)
             throw Texts.Failure(m => new InvalidDataException(m), "NinjaRateMissing");
-        return (div, ex / div);
+        return (1 / primaryPerDivine, ExaltedPerDivine);
+    }
+
+    // The rate of the Currency category, taken before any category is added: one without rates
+    // of its own is converted with it, whatever the order.
+    public void UseCurrencyRate(JsonNode currency)
+    {
+        if (currency["core"] is null || Rate(currency, "exalted") <= 0 || Rate(currency, "divine") is not (> 0 and var div))
+            return;
+        UseRate(currency, Rate(currency, "exalted") / div, fromCurrency: true);
     }
 
     // The amount of a currency worth one unit of the response's primary currency; 0: not given.
@@ -160,7 +181,9 @@ public sealed class PriceBook(string league)
         {
             var id = line!["id"]!.GetValue<string>();
             if (names.TryGetValue(id, out var name) && line["primaryValue"] is { } value)
-                byName.TryAdd(name, new(value.GetValue<decimal>() * toDivine, exPerDiv, null, category));
+                // A divine is one divine: from a rounded rate it came out a little below and was
+                // written as "37.4 ex" in a league reckoned in exalted.
+                byName.TryAdd(name, new(id == "divine" ? 1 : value.GetValue<decimal>() * toDivine, exPerDiv, null, category));
         }
     }
 

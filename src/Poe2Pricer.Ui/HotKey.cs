@@ -49,6 +49,10 @@ public sealed record HotKey(bool Alt, bool Ctrl, bool Shift, Key Key)
         (Key.Decimal, "Num ."),
     ];
 
+    // AltGr held: Windows adds a left Ctrl to the right Alt. With the right Ctrl down as well
+    // the player means Ctrl.
+    public static bool IsAltGr(bool rightAlt, bool leftCtrl, bool rightCtrl) => rightAlt && leftCtrl && !rightCtrl;
+
     public static HotKey Parse(string text)
     {
         // The key is what follows the last "+" — unless the key itself is one ("Ctrl++", "Num +").

@@ -95,6 +95,7 @@ public static partial class WaystoneTooltip
         var mods = new List<WaystoneModReading>();
         var unread = new List<string>();
         bool corrupted = false, ended = false, unidentified = false;
+        int? monsterLevel = null;
         foreach (var raw in lines.Skip(title + 1))
         {
             string line = Affix().Replace(raw, "").Trim();
@@ -117,6 +118,10 @@ public static partial class WaystoneTooltip
                 corrupted = true;
                 continue;
             }
+            // Since PoE2 1.0 the block begins with "Monster Level: 79". It follows from the tier and
+            // nothing asks for it, but unknown it passed for the mod "#% more Monster Life".
+            if (Summary(line, key, MonsterLevel, 1, SummaryLimit, ref monsterLevel))
+                continue;
             if (Summary(line, key, Revives, 0, RevivesLimit, ref revives) || Summary(line, key, ItemRarity, 1, SummaryLimit, ref itemRarity)
                 || Summary(line, key, PackSize, 1, SummaryLimit, ref packSize) || Summary(line, key, MonsterRarity, 1, SummaryLimit, ref monsterRarity)
                 || Summary(line, key, Effectiveness, 1, SummaryLimit, ref effectiveness) || Summary(line, key, DropChance, 1, SummaryLimit, ref dropChance))
@@ -178,7 +183,8 @@ public static partial class WaystoneTooltip
 
     // The summary labels, English and German ("Wiederbelebungen verfügbar", "Monstergruppengröße",
     // "Monster-Schlagkraft", "Chance auf fallen gelassene Wegsteine").
-    private static readonly string[] Revives = ["revivesavailable", "wiederbelebungenverfugbar"],
+    private static readonly string[] MonsterLevel = ["monsterlevel", "monsterstufe"],
+        Revives = ["revivesavailable", "wiederbelebungenverfugbar"],
         ItemRarity = ["itemrarity", "gegenstandsseltenheit"],
         PackSize = ["packsize", "monstergruppengrosse"],
         MonsterRarity = ["monsterrarity", "monsterseltenheit"],

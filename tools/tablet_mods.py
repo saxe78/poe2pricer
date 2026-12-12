@@ -9,7 +9,7 @@ dazu:
   - `BaseItemTypes` (mit `ItemClasses`): die Tablet-Arten sind die Items der Klasse
     TowerAugmentation (Breach, Delirium, …, Irradiated = das generische); jedes trägt ein
     eigenes Tag `tower_augment_<art>` und einen Implicit („Adds Irradiated to a Map").
-  - `Mods`: Tablet-Mods sind Domain 34. Generische (auf jeder Art, Irradiated hat nur diese)
+  - `Mods`: Tablet-Mods sind Domain 36 (bis 0.5.5: 34). Generische (auf jeder Art, Irradiated hat nur diese)
     haben ihr Spawn-Gewicht am Tag `default`, artspezifische am Tag der Art. Jede Mod hat nur
     eine Stufe.
   - `data/statdescriptions/tablet_stat_descriptions.csd`: der Wortlaut auf dem Tablet („… in
@@ -42,7 +42,10 @@ TABLES = dict(wm.TABLES, **{
     "ItemClasses": ["Id", "Name"],
 })
 CSDS = ["data/statdescriptions/tablet_stat_descriptions.csd", "data/statdescriptions/map_stat_descriptions.csd", wm.CSD]
-TABLET_DOMAIN = 34
+TABLET_DOMAIN = 36
+# Mods, die seit PoE2 1.0 nur noch 1 würfeln und bis 0.5.5 bis 2: Tablets von vorher liegen weiter
+# in Standard, und gespeicherte Profile nennen den Wortlaut mit der Zahl. Der weitere Bereich gilt.
+ROLLED_BEFORE = {"map_expedition_num_frozen_bosses_+": 2, "map_number_of_additional_mods": 2}
 # Zwei Kennungen mit wortgleichen Texten, die kein Wortlaut trennt: die, unter der die Seite
 # heutige Tablets führt (Probe 20.10.2026, Liga Forbidden Rites: Delirium Tablet mit
 # stat_3226351972 10.000 Angebote, mit stat_1174954559 keines; der alte Mod
@@ -131,6 +134,7 @@ def line_of(csds, stat, values, by_text, german=()):
     described = next((d for d in csds if stat in d), None)
     if described is None:
         return None
+    values = [(v[0], max(v[1], ROLLED_BEFORE.get(stat, v[1]))) for v in values]
     low, high = min(v[0] for v in values), max(v[1] for v in values)
     if low == 0 and high == 0:
         return None

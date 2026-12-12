@@ -31,7 +31,7 @@ public static class AppInfo
     // Client.txt): the letter of a hotfix (0.5.5e, 0.5.5f: every two to three weeks, measured
     // 26.09.–08.11.2026) does not count, releases of the program come rarer than that, and a
     // hotfix seldom moves a window.
-    public const string TestedGameVersion = "0.5.5f";
+    public const string TestedGameVersion = "1.0.0";
 
     // Whether two game versions are the same patch but for the hotfix letter: "0.5.5f" and
     // "0.5.5g" are, "0.5.5f" and "0.5.6" are not.

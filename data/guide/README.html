@@ -82,7 +82,7 @@
 <p class="tagline ru">Рыночные цены с poe.ninja · Ритуал · Останки · Слухи об островах · Сундук · Путевые камни · Плитки</p>
     <p class="tagline de">Marktpreise von poe.ninja · Gaben · Relikte · Inselgerüchte · Truhen-Tabs · Waystones · Tablets</p>
     <!-- The version is written here by tools/build_release.py. -->
-    <p class="meta"><span id="version-label">Version</span> <span id="version">1.5.1</span> · saxe78 · <a href="https://github.com/saxe78/poe2pricer">github.com/saxe78/poe2pricer</a> · MIT</p>
+    <p class="meta"><span id="version-label">Version</span> <span id="version">1.6.0</span> · saxe78 · <a href="https://github.com/saxe78/poe2pricer">github.com/saxe78/poe2pricer</a> · MIT</p>
   </div>
   <div class="switch" role="group" aria-label="Language">
     <button type="button" data-set="en">English</button>
@@ -689,14 +689,14 @@ Einstellungen liegen in <code>%LOCALAPPDATA%\poe2pricer</code>.</p>
 <table class="en">
   <tr><th>Key</th><th>Action</th></tr>
   <tr><td><kbd>Alt</kbd>+<kbd>F</kbd></td><td>Show or hide the prices for the window that is open in the game.</td></tr>
-  <tr><td><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd></td><td>Save a diagnosis (a screenshot and what the program made of it) to <code>%LOCALAPPDATA%\poe2pricer\diagnostics</code>.</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd></td><td>Save a diagnosis (a screenshot and what the program made of it) to <code>%LOCALAPPDATA%\poe2pricer\diagnostics</code>.</td></tr>
   <tr><td><kbd>Alt</kbd>+<kbd>D</kbd></td><td>"Force live price": at a waystone's or tablet's tooltip, ask its price exactly as the item is, every value and every mod, past the profiles, until the mouse or cursor leaves it; also while the live price is switched off.</td></tr>
 </table>
-<table class="ru hotkeys-table"><tr><th>Сочетание</th><th>Действие</th></tr><tr><td><kbd>Alt</kbd>+<kbd>F</kbd></td><td>Показать или скрыть цены для открытого в игре окна.</td></tr><tr><td><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd></td><td>Сохранить диагностику (скриншот и результаты распознавания) в <code>%LOCALAPPDATA%\poe2pricer\diagnostics</code>.</td></tr><tr><td><kbd>Alt</kbd>+<kbd>D</kbd></td><td>«Запросить точную цену»: у подсказки путевого камня или плитки запрашивает цену по всем собственным значениям и модификаторам предмета, без профилей. Действует до ухода мыши или курсора с предмета; работает и при выключенной автоматической цене у подсказки.</td></tr></table>
+<table class="ru hotkeys-table"><tr><th>Сочетание</th><th>Действие</th></tr><tr><td><kbd>Alt</kbd>+<kbd>F</kbd></td><td>Показать или скрыть цены для открытого в игре окна.</td></tr><tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd></td><td>Сохранить диагностику (скриншот и результаты распознавания) в <code>%LOCALAPPDATA%\poe2pricer\diagnostics</code>.</td></tr><tr><td><kbd>Alt</kbd>+<kbd>D</kbd></td><td>«Запросить точную цену»: у подсказки путевого камня или плитки запрашивает цену по всем собственным значениям и модификаторам предмета, без профилей. Действует до ухода мыши или курсора с предмета; работает и при выключенной автоматической цене у подсказки.</td></tr></table>
 <table class="de">
   <tr><th>Taste</th><th>Wirkung</th></tr>
   <tr><td><kbd>Alt</kbd>+<kbd>F</kbd></td><td>Preise für das offene Spielfenster zeigen oder verstecken.</td></tr>
-  <tr><td><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd></td><td>Eine Diagnose (Screenshot und was das Programm daraus gemacht hat) nach <code>%LOCALAPPDATA%\poe2pricer\diagnostics</code> speichern.</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd></td><td>Eine Diagnose (Screenshot und was das Programm daraus gemacht hat) nach <code>%LOCALAPPDATA%\poe2pricer\diagnostics</code> speichern.</td></tr>
   <tr><td><kbd>Alt</kbd>+<kbd>D</kbd></td><td>„Live-Preis erzwingen“: am Tooltip eines Waystones oder Tablets seinen Preis exakt so fragen, wie es ist, jeder Wert und jeder Mod, an den Profilen vorbei, bis Maus oder Cursor es verlassen; auch bei ausgeschaltetem Live-Preis.</td></tr>
 </table>
 <p class="en">All three keys can be changed in the settings window. They work only while the game is in the
@@ -713,6 +713,10 @@ Vordergrund ist.</p>
       (Settings → Prices and display) and the "Stash" switch of the auto-scan, or <kbd>Alt</kbd>+<kbd>F</kbd>. Press
       <kbd>Alt</kbd>+<kbd>F</kbd> once. The log in <code>%LOCALAPPDATA%\poe2pricer\log.txt</code>
       says what the program saw; lines starting with "hidden:" name the reason.</li>
+  <li><strong>A hotkey with Shift does not work in the game.</strong> Since Path of Exile 2 1.0,
+      Shift jumps into the search field of the window that is open. Choose a combination without
+      Shift in Settings → Hotkeys; the standard key for a diagnosis is
+      <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd> since 1.6.0.</li>
   <li><strong>Prices appear late or the game stutters.</strong> Raise the two scan intervals in
       Settings → Auto-scan, or untick the windows you do not need there; <kbd>Alt</kbd>+<kbd>F</kbd>
       still works with all of them off. A look costs about 2 ms with "Capture the game window only"
@@ -741,6 +745,7 @@ Vordergrund ist.</p>
 </ul>
 <ul class="ru">
   <li><strong>Цены не появляются.</strong> Окно должно быть одним из описанных выше; для окон с распознаванием текста нужен английский или немецкий клиент игры. Для подсказок путевых камней и плиток включите цену с торговой площадки («Настройки → Цены и отображение») и автосканирование сундука либо нажмите <kbd>Alt</kbd>+<kbd>F</kbd>. В файле <code>%LOCALAPPDATA%\poe2pricer\log.txt</code> записано, что увидела программа; строки с <code>hidden:</code> называют причину скрытия.</li>
+  <li><strong>Сочетание клавиш с Shift не работает в игре.</strong> Начиная с Path of Exile 2 1.0 клавиша Shift переводит ввод в поле поиска открытого окна. Выберите сочетание без Shift в разделе «Настройки → Горячие клавиши»; с версии 1.6.0 диагностика по умолчанию сохраняется сочетанием <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd>.</li>
   <li><strong>Цены появляются с задержкой или игра подтормаживает.</strong> Увеличьте оба интервала в разделе «Настройки → Автосканирование» либо отключите ненужные типы окон. Сочетание <kbd>Alt</kbd>+<kbd>F</kbd> работает и при выключенном автосканировании. Одна проверка занимает около 2 мс при включённом захвате окна игры и около 8 мс при выключенном.</li>
   <li><strong>В записи нет цен или NVIDIA app не записывает рабочий стол.</strong> При включённом захвате окна игры (Windows 11) цены видны в записях. В Windows 10 или при выключенном захвате окна цены скрываются из снимков экрана; NVIDIA app воспринимает это как защищённое видео. Чтобы записывать только игру, отключите захват рабочего стола: Alt+Z → настройки → Video capture.</li>
   <li><strong>Программа требует распознавание английского текста Windows.</strong> Разрешите программе установить компонент или установите его вручную: Параметры Windows → Время и язык → Язык и регион → Добавить язык → English (United States), выбрав компонент распознавания текста (Text recognition). Если потребуется перезагрузка, выполните её через Параметры → Центр обновления Windows → Перезагрузить сейчас.</li>
@@ -757,6 +762,10 @@ Vordergrund ist.</p>
       Einmal <kbd>Alt</kbd>+<kbd>F</kbd> drücken. Das Protokoll in
       <code>%LOCALAPPDATA%\poe2pricer\log.txt</code> sagt, was das Programm gesehen hat; Zeilen mit
       „hidden:“ nennen den Grund.</li>
+  <li><strong>Eine Taste mit Umschalt wirkt im Spiel nicht.</strong> Seit Path of Exile 2 1.0
+      springt die Umschalttaste (Shift) ins Suchfeld des offenen Fensters. Unter Einstellungen →
+      Tastenkürzel eine Kombination ohne Umschalt wählen; die Standardtaste für die Diagnose ist
+      seit 1.6.0 <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd>.</li>
   <li><strong>Preise kommen spät oder das Spiel ruckelt.</strong> Die beiden Scan-Intervalle in
       Einstellungen → Auto-Scan erhöhen oder dort die Fenster abhaken, die du nicht brauchst;
       <kbd>Alt</kbd>+<kbd>F</kbd> geht auch mit allen aus. Ein Blick kostet etwa 2 ms mit „Nur das
@@ -873,12 +882,12 @@ seinem ersten Start.</p>
 
 <h2 id="bug"><span class="en">Report a bug</span>
 <span class="ru">Сообщить об ошибке</span><span class="de">Fehler melden</span></h2>
-<p class="en">Press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd> while the wrong price is on screen, then
+<p class="en">Press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd> while the wrong price is on screen, then
 open an issue at <a href="https://github.com/saxe78/poe2pricer/issues">github.com/saxe78/poe2pricer/issues</a>
 with the files from <code>%LOCALAPPDATA%\poe2pricer\diagnostics</code> and the relevant lines
 of <code>log.txt</code>. The diagnosis picture shows your game as it was at that moment; the file next to it holds your settings (without file paths) and what was read.</p>
-<p class="ru">Пока неверная цена видна на экране, нажмите <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd>. Затем создайте обращение на <a href="https://github.com/saxe78/poe2pricer/issues">github.com/saxe78/poe2pricer/issues</a> и приложите файлы из <code>%LOCALAPPDATA%\poe2pricer\diagnostics</code> и относящиеся к проблеме строки <code>log.txt</code>. Снимок диагностики показывает игру в момент нажатия; соседний файл содержит настройки без путей к файлам и результаты распознавания. Журналы и диагностические данные сохраняют английский язык, чтобы автору было проще разобрать ошибку.</p>
-<p class="de"><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd> drücken, solange der falsche Preis zu sehen ist,
+<p class="ru">Пока неверная цена видна на экране, нажмите <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd>. Затем создайте обращение на <a href="https://github.com/saxe78/poe2pricer/issues">github.com/saxe78/poe2pricer/issues</a> и приложите файлы из <code>%LOCALAPPDATA%\poe2pricer\diagnostics</code> и относящиеся к проблеме строки <code>log.txt</code>. Снимок диагностики показывает игру в момент нажатия; соседний файл содержит настройки без путей к файлам и результаты распознавания. Журналы и диагностические данные сохраняют английский язык, чтобы автору было проще разобрать ошибку.</p>
+<p class="de"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd> drücken, solange der falsche Preis zu sehen ist,
 dann ein Issue unter <a href="https://github.com/saxe78/poe2pricer/issues">github.com/saxe78/poe2pricer/issues</a>
 anlegen, mit den Dateien aus <code>%LOCALAPPDATA%\poe2pricer\diagnostics</code> und den passenden
 Zeilen aus <code>log.txt</code>. Das Diagnosebild zeigt dein Spiel, wie es in dem Moment war; die Datei daneben enthält deine Einstellungen (ohne Dateipfade) und das Gelesene.</p>

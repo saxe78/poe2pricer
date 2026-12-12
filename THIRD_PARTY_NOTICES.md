@@ -196,9 +196,11 @@ use of its API; everything it prices) and the static item list of the trade site
 (https://www.pathofexile.com/api/trade2/data/static; the currency-like items, priced or not).
 The pictures of currency-like items come from the game's image service at
 https://web.poecdn.com; the pictures of uniques from https://cdn.poe2db.tw, by the art path
-the image service names, because the image service has no unique art at a usable size. The
+the image service names, because the image service has no unique art at a usable size.
+`tools/catalog_add_game.py` adds what poe.ninja does not list yet: uniques with their names
+and pictures from the game files, currency from the trade site's list. The
 names and pictures are material of Grinding Gear Games and are **not** covered by the MIT
-licence of this program; 1219 entries and 1086 pictures, 42 MB, as of 2026-10-30.
+licence of this program; 1323 entries and 1186 pictures, 40 MB, as of 2026-12-12.
 
 ## gazevans-pixel/poe2pricer-ge (fork of this program)
 
@@ -221,7 +223,7 @@ from a Steam installation with poe-dat (SnosMe/poe-dat-viewer, MIT): the tables
 Expedition2Runes, ArchnemesisMods and Mods and the interface textures under
 `Art/Textures/Interface/2D/2DArt/UIImages/InGame/Expedition`. The names, texts and pictures are
 material of Grinding Gear Games and are **not** covered by the MIT licence of this program;
-as of 2026-11-01 (patch 0.5.5e).
+as of 2026-12-12 (patch 1.0.0).
 
 ## Game interface pieces (`data/ui`, game material)
 
@@ -234,6 +236,17 @@ the text recognition left a number out. All of these are material of Grinding Ge
 tooltip lettering is set in the typeface Fontin SmallCaps by Jos Buivenga (exljbris,
 https://www.exljbris.com), which is **not** included: poe2pricer ships no font file of it and
 draws no text with it, only these cut-outs of the game's own rendering.
+
+## Item names and modifier lists (`data/names`, `data/waystones`, `data/tablets`, game data)
+
+`data/names/de.json` holds what the German client calls each item, from the game's tables
+BaseItemTypes and Words as published by https://github.com/repoe-fork/dat-export.
+`data/waystones/mods.json` and `data/tablets/mods.json` hold the modifier lines of waystones and
+tablets in English and German with their value ranges, from the game's own data files
+(`tools/waystone_mods.py`, `tools/tablet_mods.py`), and the ids the trade site filters them by
+(https://www.pathofexile.com/api/trade2/data/stats). Names and texts are material of Grinding
+Gear Games and are **not** covered by the MIT licence of this program; as of 2026-12-12 (patch
+1.0.0).
 
 ## Rumour texts (game data)
 

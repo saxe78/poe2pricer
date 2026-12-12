@@ -78,17 +78,18 @@ public sealed class NinjaClient : IDisposable
     public async Task<PriceBook> PricesAsync(string league, CancellationToken token = default, bool fresh = false)
     {
         var book = new PriceBook(league);
+        var exchange = new Dictionary<string, JsonNode>();
         foreach (var type in ExchangeTypes)
-        {
-            var json = await GetAsync(
+            exchange[type] = await GetAsync(
                 Path.Combine(league, type),
                 $"/poe2/api/economy/exchange/current/overview?league={Uri.EscapeDataString(league)}&type={type}",
                 Prices,
                 token,
                 fresh
             );
-            book.AddExchange(json, type);
-        }
+        book.UseCurrencyRate(exchange["Currency"]);
+        foreach (var type in ExchangeTypes)
+            book.AddExchange(exchange[type], type);
         foreach (var type in UniqueTypes)
         {
             var json = await GetAsync(

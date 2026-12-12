@@ -1,6 +1,6 @@
 {
-  "version": "9283a660ad52a0ed",
-  "retrievedAt": "2026-10-30T10:21:36.515907+00:00",
+  "version": "4711a4e4a84a5630",
+  "retrievedAt": "2026-12-12T06:53:05.681783+00:00",
   "items": [
     {
       "id": "Adaptive_Alloy",
@@ -393,6 +393,19 @@
       "maxStackSize": 10
     },
     {
+      "id": "Ancient_Rune_of_Blades",
+      "nameEn": "Ancient Rune of Blades",
+      "nameKo": "",
+      "kind": "currency",
+      "image": "images/a3f063a9e04687bb349ce991.png",
+      "width": 1,
+      "height": 1,
+      "source": "https://www.pathofexile.com/api/trade2/data/static (Runes)",
+      "imageSource": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvRW5kZ2FtZVJ1bmUyIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/2ffedf320b/EndgameRune2.png",
+      "art": "2DItems/Currency/Expedition2/EndgameRune2",
+      "maxStackSize": null
+    },
+    {
       "id": "Ancient_Rune_of_Control",
       "nameEn": "Ancient Rune of Control",
       "nameKo": "통제의 고대 룬",
@@ -456,6 +469,32 @@
       "imageSource": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvRW5kZ2FtZVJ1bmUyIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/2ffedf320b/EndgameRune2.png",
       "art": "2DItems/Currency/Expedition2/EndgameRune2",
       "maxStackSize": 10
+    },
+    {
+      "id": "Ancient_Rune_of_Extraction",
+      "nameEn": "Ancient Rune of Extraction",
+      "nameKo": "",
+      "kind": "currency",
+      "image": "images/c5329fbe8c2c125bff492e22.png",
+      "width": 1,
+      "height": 1,
+      "source": "https://www.pathofexile.com/api/trade2/data/static (Runes)",
+      "imageSource": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvRW5kZ2FtZVJ1bmUxIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c42839c4a9/EndgameRune1.png",
+      "art": "2DItems/Currency/Expedition2/EndgameRune1",
+      "maxStackSize": null
+    },
+    {
+      "id": "Ancient_Rune_of_Mechanism",
+      "nameEn": "Ancient Rune of Mechanism",
+      "nameKo": "",
+      "kind": "currency",
+      "image": "images/aafbbcabdb3ae5cb42aa3925.png",
+      "width": 1,
+      "height": 1,
+      "source": "https://www.pathofexile.com/api/trade2/data/static (Runes)",
+      "imageSource": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvRW5kZ2FtZVJ1bmUzIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/2f9ef606d4/EndgameRune3.png",
+      "art": "2DItems/Currency/Expedition2/EndgameRune3",
+      "maxStackSize": null
     },
     {
       "id": "Ancient_Rune_of_Prowess",
@@ -796,6 +835,19 @@
       "maxStackSize": 10
     },
     {
+      "id": "Auric_Gold",
+      "nameEn": "Auric Gold",
+      "nameKo": "",
+      "kind": "currency",
+      "image": "images/f9bcbc1a0d0ab3c344a893f1.png",
+      "width": 1,
+      "height": 1,
+      "source": "https://www.pathofexile.com/api/trade2/data/static (Forgemarks)",
+      "imageSource": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ29ucXVlcm9yc29mV3JhZWNsYXN0L1JlZmluZWRWZXJtaWxpb25Hb2xkIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/09fd662c70/RefinedVermilionGold.png",
+      "art": "2DItems/Currency/ConquerorsofWraeclast/RefinedVermilionGold",
+      "maxStackSize": null
+    },
+    {
       "id": "Azmeri_Reliquary_Key",
       "nameEn": "Azmeri Reliquary Key",
       "nameKo": "",
@@ -884,6 +936,71 @@
       "source": "https://www.pathofexile.com/api/trade2/data/static (Expedition)",
       "imageSource": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvQXJjYW5lRmx1eEZpcmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/5894d96668/ArcaneFluxFire.png",
       "art": "2DItems/Currency/Expedition2/ArcaneFluxFire",
+      "maxStackSize": null
+    },
+    {
+      "id": "Bloodstone_of_Sevira",
+      "nameEn": "Bloodstone of Sevira",
+      "nameKo": "",
+      "kind": "currency",
+      "image": "images/36a1f87a2986729bf7007ade.png",
+      "width": 1,
+      "height": 1,
+      "source": "https://www.pathofexile.com/api/trade2/data/static (Forgemarks)",
+      "imageSource": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ29ucXVlcm9yc29mV3JhZWNsYXN0L1ZhbXBpcmVCb3NzQmxvb2RWaWFsMiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/74190aad3b/VampireBossBloodVial2.png",
+      "art": "2DItems/Currency/ConquerorsofWraeclast/VampireBossBloodVial2",
+      "maxStackSize": null
+    },
+    {
+      "id": "Bloodvial_of_Eldra",
+      "nameEn": "Bloodvial of Eldra",
+      "nameKo": "",
+      "kind": "currency",
+      "image": "images/39099e8fc4616ba06925f283.png",
+      "width": 1,
+      "height": 1,
+      "source": "https://www.pathofexile.com/api/trade2/data/static (Forgemarks)",
+      "imageSource": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ29ucXVlcm9yc29mV3JhZWNsYXN0L0V6b215dGVCb3NzQmxvb2RWaWFsIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/3e60aa1a98/EzomyteBossBloodVial.png",
+      "art": "2DItems/Currency/ConquerorsofWraeclast/EzomyteBossBloodVial",
+      "maxStackSize": null
+    },
+    {
+      "id": "Bloodvial_of_Komaki",
+      "nameEn": "Bloodvial of Komaki",
+      "nameKo": "",
+      "kind": "currency",
+      "image": "images/990ce517c3da6999a4d82438.png",
+      "width": 1,
+      "height": 1,
+      "source": "https://www.pathofexile.com/api/trade2/data/static (Forgemarks)",
+      "imageSource": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ29ucXVlcm9yc29mV3JhZWNsYXN0L0thcnVpQm9zc0Jsb29kVmlhbCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/c806420aa9/KaruiBossBloodVial.png",
+      "art": "2DItems/Currency/ConquerorsofWraeclast/KaruiBossBloodVial",
+      "maxStackSize": null
+    },
+    {
+      "id": "Bloodvial_of_Rithva",
+      "nameEn": "Bloodvial of Rithva",
+      "nameKo": "",
+      "kind": "currency",
+      "image": "images/cc7bb7e459fdcdb68114140c.png",
+      "width": 1,
+      "height": 1,
+      "source": "https://www.pathofexile.com/api/trade2/data/static (Forgemarks)",
+      "imageSource": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ29ucXVlcm9yc29mV3JhZWNsYXN0L01hcmFrZXRoQm9zc0Jsb29kVmlhbCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/876a79416d/MarakethBossBloodVial.png",
+      "art": "2DItems/Currency/ConquerorsofWraeclast/MarakethBossBloodVial",
+      "maxStackSize": null
+    },
+    {
+      "id": "Bloodvial_of_Sevira",
+      "nameEn": "Bloodvial of Sevira",
+      "nameKo": "",
+      "kind": "currency",
+      "image": "images/9244ac6c9059996e32105f2c.png",
+      "width": 1,
+      "height": 1,
+      "source": "https://www.pathofexile.com/api/trade2/data/static (Forgemarks)",
+      "imageSource": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ29ucXVlcm9yc29mV3JhZWNsYXN0L1ZhbXBpcmVCb3NzQmxvb2RWaWFsMSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/3402112887/VampireBossBloodVial1.png",
+      "art": "2DItems/Currency/ConquerorsofWraeclast/VampireBossBloodVial1",
       "maxStackSize": null
     },
     {
@@ -1392,6 +1509,58 @@
       "imageSource": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTmV3UnVuZTYiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/677fca20e0/NewRune6.png",
       "art": "2DItems/Currency/Runes/NewRune6",
       "maxStackSize": 10
+    },
+    {
+      "id": "Crimson_Copper",
+      "nameEn": "Crimson Copper",
+      "nameKo": "",
+      "kind": "currency",
+      "image": "images/cc208198460570e8e96bea71.png",
+      "width": 1,
+      "height": 1,
+      "source": "https://www.pathofexile.com/api/trade2/data/static (Forgemarks)",
+      "imageSource": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ29ucXVlcm9yc29mV3JhZWNsYXN0L0NyaW1zb25Db3BwZXIiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/20c1c74385/CrimsonCopper.png",
+      "art": "2DItems/Currency/ConquerorsofWraeclast/CrimsonCopper",
+      "maxStackSize": null
+    },
+    {
+      "id": "Crimson_Iron",
+      "nameEn": "Crimson Iron",
+      "nameKo": "",
+      "kind": "currency",
+      "image": "images/62a784951cd4320015e919a8.png",
+      "width": 1,
+      "height": 1,
+      "source": "https://www.pathofexile.com/api/trade2/data/static (Forgemarks)",
+      "imageSource": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ29ucXVlcm9yc29mV3JhZWNsYXN0L0NyaW1zb25Jcm9uIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/ca5aa71a65/CrimsonIron.png",
+      "art": "2DItems/Currency/ConquerorsofWraeclast/CrimsonIron",
+      "maxStackSize": null
+    },
+    {
+      "id": "Crimson_Leather",
+      "nameEn": "Crimson Leather",
+      "nameKo": "",
+      "kind": "currency",
+      "image": "images/d149a8c7f85fefe1458b6d50.png",
+      "width": 1,
+      "height": 1,
+      "source": "https://www.pathofexile.com/api/trade2/data/static (Forgemarks)",
+      "imageSource": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ29ucXVlcm9yc29mV3JhZWNsYXN0L0NyaW1zb25MZWF0aGVyIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/f8caa0955a/CrimsonLeather.png",
+      "art": "2DItems/Currency/ConquerorsofWraeclast/CrimsonLeather",
+      "maxStackSize": null
+    },
+    {
+      "id": "Crimson_Silver",
+      "nameEn": "Crimson Silver",
+      "nameKo": "",
+      "kind": "currency",
+      "image": "images/cac257aab435246784678ee3.png",
+      "width": 1,
+      "height": 1,
+      "source": "https://www.pathofexile.com/api/trade2/data/static (Forgemarks)",
+      "imageSource": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ29ucXVlcm9yc29mV3JhZWNsYXN0L0NyaW1zb25TaWx2ZXIiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/1ebcd536bf/CrimsonSilver.png",
+      "art": "2DItems/Currency/ConquerorsofWraeclast/CrimsonSilver",
+      "maxStackSize": null
     },
     {
       "id": "Cryptic_Key",
@@ -2003,6 +2172,19 @@
       "imageSource": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvU291bENvcmVzL05ld1NvdWxDb3JlVGltZVNsb3ciLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/c32a5b3a47/NewSoulCoreTimeSlow.png",
       "art": "2DItems/Currency/SoulCores/NewSoulCoreTimeSlow",
       "maxStackSize": 10
+    },
+    {
+      "id": "Eternal_Gold",
+      "nameEn": "Eternal Gold",
+      "nameKo": "",
+      "kind": "currency",
+      "image": "images/536021b63ed38fb81d15b6eb.png",
+      "width": 1,
+      "height": 1,
+      "source": "https://www.pathofexile.com/api/trade2/data/static (Forgemarks)",
+      "imageSource": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ29ucXVlcm9yc29mV3JhZWNsYXN0L1BlcmZlY3RWZXJtaWxpb25Hb2xkIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/7d6fd59d76/PerfectVermilionGold.png",
+      "art": "2DItems/Currency/ConquerorsofWraeclast/PerfectVermilionGold",
+      "maxStackSize": null
     },
     {
       "id": "Exalted_Orb",
@@ -3212,6 +3394,19 @@
       "imageSource": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvVG9ybWVudGVkU3Bpcml0U29ja2V0YWJsZXMvUml0dWFsQ29ycnVwdGVkSWRvbDEiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/cac5e993bc/RitualCorruptedIdol1.png",
       "art": "2DItems/Currency/TormentedSpiritSocketables/RitualCorruptedIdol1",
       "maxStackSize": 10
+    },
+    {
+      "id": "Incurable_Hide",
+      "nameEn": "Incurable Hide",
+      "nameKo": "",
+      "kind": "currency",
+      "image": "images/3837756a25846b072bd72cfc.png",
+      "width": 1,
+      "height": 1,
+      "source": "https://www.pathofexile.com/api/trade2/data/static (Forgemarks)",
+      "imageSource": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ29ucXVlcm9yc29mV3JhZWNsYXN0L1JlZmluZWRTY2FybGV0SGlkZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/f1448df906/RefinedScarletHide.png",
+      "art": "2DItems/Currency/ConquerorsofWraeclast/RefinedScarletHide",
+      "maxStackSize": null
     },
     {
       "id": "Inspiration_Rune",
@@ -6698,6 +6893,19 @@
       "maxStackSize": 10
     },
     {
+      "id": "Raw_Bloodstone",
+      "nameEn": "Raw Bloodstone",
+      "nameKo": "",
+      "kind": "currency",
+      "image": "images/1eba1032674aff26bbcfbc78.png",
+      "width": 1,
+      "height": 1,
+      "source": "https://www.pathofexile.com/api/trade2/data/static (Forgemarks)",
+      "imageSource": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ29ucXVlcm9yc29mV3JhZWNsYXN0L1Jhd0Jsb29kc3RvbmUiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/95008eae0a/RawBloodstone.png",
+      "art": "2DItems/Currency/ConquerorsofWraeclast/RawBloodstone",
+      "maxStackSize": null
+    },
+    {
       "id": "Reaver_Catalyst",
       "nameEn": "Reaver Catalyst",
       "nameKo": "",
@@ -7088,6 +7296,19 @@
       "maxStackSize": 10
     },
     {
+      "id": "Rune_of_Liberation",
+      "nameEn": "Rune of Liberation",
+      "nameKo": "",
+      "kind": "currency",
+      "image": "images/98ca30de5dd1895e3de0df86.png",
+      "width": 1,
+      "height": 1,
+      "source": "https://www.pathofexile.com/api/trade2/data/static (Runes)",
+      "imageSource": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvRWFybHlNeXRoaWNSdW5lMyIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/88b5625697/EarlyMythicRune3.png",
+      "art": "2DItems/Currency/Expedition2/EarlyMythicRune3",
+      "maxStackSize": null
+    },
+    {
       "id": "Rune_of_Reach",
       "nameEn": "Rune of Reach",
       "nameKo": "범위의 룬",
@@ -7218,6 +7439,19 @@
       "maxStackSize": 1
     },
     {
+      "id": "Sanguine_Iron",
+      "nameEn": "Sanguine Iron",
+      "nameKo": "",
+      "kind": "currency",
+      "image": "images/87af51f6585e148b6fca8365.png",
+      "width": 1,
+      "height": 1,
+      "source": "https://www.pathofexile.com/api/trade2/data/static (Forgemarks)",
+      "imageSource": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ29ucXVlcm9yc29mV3JhZWNsYXN0L1JlZmluZWRDcmltc29uSXJvbiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/a64655b8d9/RefinedCrimsonIron.png",
+      "art": "2DItems/Currency/ConquerorsofWraeclast/RefinedCrimsonIron",
+      "maxStackSize": null
+    },
+    {
       "id": "Saqawals_Rune_of_Erosion",
       "nameEn": "Saqawal's Rune of Erosion",
       "nameKo": "사카왈의 침식의 룬",
@@ -7255,6 +7489,19 @@
       "imageSource": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvUnVuZXMvTmV3UnVuZTIiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/7c3f68cf1c/NewRune2.png",
       "art": "2DItems/Currency/Runes/NewRune2",
       "maxStackSize": 10
+    },
+    {
+      "id": "Scarlet_Hide",
+      "nameEn": "Scarlet Hide",
+      "nameKo": "",
+      "kind": "currency",
+      "image": "images/edfd545caf83a9a1d4f29bed.png",
+      "width": 1,
+      "height": 1,
+      "source": "https://www.pathofexile.com/api/trade2/data/static (Forgemarks)",
+      "imageSource": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ29ucXVlcm9yc29mV3JhZWNsYXN0L1NjYXJsZXRIaWRlIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/f101a11bb8/ScarletHide.png",
+      "art": "2DItems/Currency/ConquerorsofWraeclast/ScarletHide",
+      "maxStackSize": null
     },
     {
       "id": "Scroll_of_Wisdom",
@@ -7307,6 +7554,45 @@
       "imageSource": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvR2FtZVdhcnBSdW5lMiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/4a1b9c272c/GameWarpRune2.png",
       "art": "2DItems/Currency/Expedition2/GameWarpRune2",
       "maxStackSize": 10
+    },
+    {
+      "id": "Seviras_First_Signet",
+      "nameEn": "Sevira's First Signet",
+      "nameKo": "",
+      "kind": "currency",
+      "image": "images/ebbe0be64a177026e30ee7f3.png",
+      "width": 1,
+      "height": 1,
+      "source": "https://www.pathofexile.com/api/trade2/data/static (Fragments)",
+      "imageSource": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ29ucXVlcm9yc29mV3JhZWNsYXN0L1NldmlyYXNGaXJzdFNpZ25ldCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/abb6616271/SevirasFirstSignet.png",
+      "art": "2DItems/Currency/ConquerorsofWraeclast/SevirasFirstSignet",
+      "maxStackSize": null
+    },
+    {
+      "id": "Seviras_Second_Signet",
+      "nameEn": "Sevira's Second Signet",
+      "nameKo": "",
+      "kind": "currency",
+      "image": "images/a7e0addfd15b02c9af9cda7d.png",
+      "width": 1,
+      "height": 1,
+      "source": "https://www.pathofexile.com/api/trade2/data/static (Fragments)",
+      "imageSource": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ29ucXVlcm9yc29mV3JhZWNsYXN0L1NldmlyYXNTZWNvbmRTaWduZXQiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/bf66a3a111/SevirasSecondSignet.png",
+      "art": "2DItems/Currency/ConquerorsofWraeclast/SevirasSecondSignet",
+      "maxStackSize": null
+    },
+    {
+      "id": "Seviras_Third_Signet",
+      "nameEn": "Sevira's Third Signet",
+      "nameKo": "",
+      "kind": "currency",
+      "image": "images/2ae1a7db0ee539c5aa38cb21.png",
+      "width": 1,
+      "height": 1,
+      "source": "https://www.pathofexile.com/api/trade2/data/static (Fragments)",
+      "imageSource": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ29ucXVlcm9yc29mV3JhZWNsYXN0L1NldmlyYXNUaGlyZFNpZ25ldCIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/158e2d6465/SevirasThirdSignet.png",
+      "art": "2DItems/Currency/ConquerorsofWraeclast/SevirasThirdSignet",
+      "maxStackSize": null
     },
     {
       "id": "Sibilant_Catalyst",
@@ -7606,6 +7892,19 @@
       "imageSource": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvQWxsb3kxIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/34231c4ea8/Alloy1.png",
       "art": "2DItems/Currency/Expedition2/Alloy1",
       "maxStackSize": 10
+    },
+    {
+      "id": "Sovereign_Iron",
+      "nameEn": "Sovereign Iron",
+      "nameKo": "",
+      "kind": "currency",
+      "image": "images/91af8529cb6609bacaf49cab.png",
+      "width": 1,
+      "height": 1,
+      "source": "https://www.pathofexile.com/api/trade2/data/static (Forgemarks)",
+      "imageSource": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ29ucXVlcm9yc29mV3JhZWNsYXN0L1BlcmZlY3RDcmltc29uSXJvbiIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/a552191766/PerfectCrimsonIron.png",
+      "art": "2DItems/Currency/ConquerorsofWraeclast/PerfectCrimsonIron",
+      "maxStackSize": null
     },
     {
       "id": "Stag_Idol",
@@ -8999,6 +9298,19 @@
       "maxStackSize": null
     },
     {
+      "id": "Undying_Hide",
+      "nameEn": "Undying Hide",
+      "nameKo": "",
+      "kind": "currency",
+      "image": "images/b9c156fabb0d589b212501e9.png",
+      "width": 1,
+      "height": 1,
+      "source": "https://www.pathofexile.com/api/trade2/data/static (Forgemarks)",
+      "imageSource": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ29ucXVlcm9yc29mV3JhZWNsYXN0L1BlcmZlY3RTY2FybGV0SGlkZSIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/e9881fff5b/PerfectScarletHide.png",
+      "art": "2DItems/Currency/ConquerorsofWraeclast/PerfectScarletHide",
+      "maxStackSize": null
+    },
+    {
       "id": "Uromotis_Soul_Core_of_Attenuation",
       "nameEn": "Uromoti's Soul Core of Attenuation",
       "nameKo": "우로모티의 감쇠의 영혼 핵",
@@ -9191,6 +9503,19 @@
       "source": "https://www.pathofexile.com/api/trade2/data/static (Verisium)",
       "imageSource": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvRXhwZWRpdGlvbjIvUmVmaW5lZFZlcmlzaXVtIiwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/35616acb9f/RefinedVerisium.png",
       "art": "2DItems/Currency/Expedition2/RefinedVerisium",
+      "maxStackSize": null
+    },
+    {
+      "id": "Vermilion_Gold",
+      "nameEn": "Vermilion Gold",
+      "nameKo": "",
+      "kind": "currency",
+      "image": "images/547887cc152b9f5e5424fe50.png",
+      "width": 1,
+      "height": 1,
+      "source": "https://www.pathofexile.com/api/trade2/data/static (Forgemarks)",
+      "imageSource": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ29ucXVlcm9yc29mV3JhZWNsYXN0L1Zlcm1pbGlvbkdvbGQiLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/8cf864d795/VermilionGold.png",
+      "art": "2DItems/Currency/ConquerorsofWraeclast/VermilionGold",
       "maxStackSize": null
     },
     {
@@ -10052,6 +10377,19 @@
       "maxStackSize": null
     },
     {
+      "id": "Abyssus",
+      "nameEn": "Abyssus",
+      "nameKo": "깊은 심연",
+      "kind": "unique",
+      "image": "images/01545fb57996d01fe15ffde2.png",
+      "width": 2,
+      "height": 2,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Armours/Helmets/Uniques/Abyssus.dds",
+      "art": "2DItems/Armours/Helmets/Uniques/Abyssus",
+      "maxStackSize": null
+    },
+    {
       "id": "Adonias_Ego",
       "nameEn": "Adonia's Ego",
       "nameKo": "아도니아의 자아",
@@ -10065,16 +10403,16 @@
       "maxStackSize": null
     },
     {
-      "id": "Aerisvanes_Wings",
-      "nameEn": "Aerisvane's Wings",
-      "nameKo": "아이리스베인의 날개",
+      "id": "Aegis_Aurora",
+      "nameEn": "Aegis Aurora",
+      "nameKo": "비호의 오로라",
       "kind": "unique",
-      "image": "images/6cedc1dabbae6b741f700c78.png",
+      "image": "images/dc73ab7d7bc17eddcd7013e9.png",
       "width": 2,
-      "height": 2,
-      "source": "poe.ninja UniqueArmours (Forbidden Rites)",
-      "imageSource": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/Gloves/Uniques/AerisvanesWings.webp",
-      "art": "2DItems/Armours/Gloves/Uniques/AerisvanesWings",
+      "height": 3,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Offhand/Shields/Uniques/AegisAurora.dds",
+      "art": "2DItems/Offhand/Shields/Uniques/AegisAurora",
       "maxStackSize": null
     },
     {
@@ -10088,6 +10426,32 @@
       "source": "poe.ninja UniqueJewels (Forbidden Rites)",
       "imageSource": "https://cdn.poe2db.tw/image/Art/2DItems/Jewels/SanctumJewel.webp",
       "art": "2DItems/Jewels/SanctumJewel",
+      "maxStackSize": null
+    },
+    {
+      "id": "Agnar",
+      "nameEn": "Agnar",
+      "nameKo": "아그나",
+      "kind": "unique",
+      "image": "images/042a70f917685980f3e8fd7e.png",
+      "width": 2,
+      "height": 4,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Unique/Agnar.dds",
+      "art": "2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Unique/Agnar",
+      "maxStackSize": null
+    },
+    {
+      "id": "Akos_Answer",
+      "nameEn": "Ako's Answer",
+      "nameKo": "아코의 대답",
+      "kind": "unique",
+      "image": "images/b1bcdb948cf02d23542f52b2.png",
+      "width": 2,
+      "height": 4,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Weapons/TwoHandWeapons/WarStaves/Uniques/AkosAnswer.dds",
+      "art": "2DItems/Weapons/TwoHandWeapons/WarStaves/Uniques/AkosAnswer",
       "maxStackSize": null
     },
     {
@@ -10127,6 +10491,19 @@
       "source": "poe.ninja UniqueWeapons (Forbidden Rites)",
       "imageSource": "https://cdn.poe2db.tw/image/Art/2DItems/Offhand/Talismans/Uniques/AmorMandragora.webp",
       "art": "2DItems/Offhand/Talismans/Uniques/AmorMandragora",
+      "maxStackSize": null
+    },
+    {
+      "id": "Ancestral_Arbalest",
+      "nameEn": "Ancestral Arbalest",
+      "nameKo": "선대의 쇠뇌",
+      "kind": "unique",
+      "image": "images/eeca77ba10146dd0becd20a2.png",
+      "width": 2,
+      "height": 4,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Weapons/TwoHandWeapons/Crossbows/Uniques/IronCommander.dds",
+      "art": "2DItems/Weapons/TwoHandWeapons/Crossbows/Uniques/IronCommander",
       "maxStackSize": null
     },
     {
@@ -10192,6 +10569,19 @@
       "source": "poe.ninja UniqueArmours (Forbidden Rites)",
       "imageSource": "https://cdn.poe2db.tw/image/Art/2DItems/Offhand/Shields/Uniques/ArvilsWheel.webp",
       "art": "2DItems/Offhand/Shields/Uniques/ArvilsWheel",
+      "maxStackSize": null
+    },
+    {
+      "id": "Ashcaller",
+      "nameEn": "Ashcaller",
+      "nameKo": "재 소환사",
+      "kind": "unique",
+      "image": "images/5553502d41d30376d83ef51d.png",
+      "width": 1,
+      "height": 3,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Weapons/OneHandWeapons/Wands/Uniques/Ashcaller.dds",
+      "art": "2DItems/Weapons/OneHandWeapons/Wands/Uniques/Ashcaller",
       "maxStackSize": null
     },
     {
@@ -10403,6 +10793,45 @@
       "maxStackSize": null
     },
     {
+      "id": "Belmunds_Bandolier",
+      "nameEn": "Belmund's Bandolier",
+      "nameKo": "벨문드의 탄띠",
+      "kind": "unique",
+      "image": "images/a3954b704f667a131b10f64b.png",
+      "width": 2,
+      "height": 1,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Belts/Uniques/BelmundsBandolier.dds",
+      "art": "2DItems/Belts/Uniques/BelmundsBandolier",
+      "maxStackSize": null
+    },
+    {
+      "id": "Belmunds_Bane",
+      "nameEn": "Belmund's Bane",
+      "nameKo": "벨문드의 파멸",
+      "kind": "unique",
+      "image": "images/51707b9d5e379e860f68bb70.png",
+      "width": 1,
+      "height": 3,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Weapons/OneHandWeapons/Daggers/Uniques/BelmundsBane.dds",
+      "art": "2DItems/Weapons/OneHandWeapons/Daggers/Uniques/BelmundsBane",
+      "maxStackSize": null
+    },
+    {
+      "id": "Benevolence",
+      "nameEn": "Benevolence",
+      "nameKo": "자애",
+      "kind": "unique",
+      "image": "images/0285395844d506d7881eb898.png",
+      "width": 2,
+      "height": 3,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Weapons/OneHandWeapons/OneHandSwords/Uniques/ChayulasSword.dds",
+      "art": "2DItems/Weapons/OneHandWeapons/OneHandSwords/Uniques/ChayulasSword",
+      "maxStackSize": null
+    },
+    {
       "id": "Bereks_Grip",
       "nameEn": "Berek's Grip",
       "nameKo": "베렉의 손아귀",
@@ -10572,6 +11001,19 @@
       "maxStackSize": null
     },
     {
+      "id": "Blessed_Bonds",
+      "nameEn": "Blessed Bonds",
+      "nameKo": "축복받은 유대",
+      "kind": "unique",
+      "image": "images/46d3dffe60b2413efd085dcd.png",
+      "width": 2,
+      "height": 2,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Armours/Gloves/Uniques/BlessedBonds.dds",
+      "art": "2DItems/Armours/Gloves/Uniques/BlessedBonds",
+      "maxStackSize": null
+    },
+    {
       "id": "Blistering_Bond",
       "nameEn": "Blistering Bond",
       "nameKo": "물집을 잡는 결속",
@@ -10647,6 +11089,19 @@
       "source": "poe.ninja UniqueWeapons (Forbidden Rites)",
       "imageSource": "https://cdn.poe2db.tw/image/Art/2DItems/Weapons/OneHandWeapons/OneHandSwords/Uniques/Bluetongue.webp",
       "art": "2DItems/Weapons/OneHandWeapons/OneHandSwords/Uniques/Bluetongue",
+      "maxStackSize": null
+    },
+    {
+      "id": "Bonemeld",
+      "nameEn": "Bonemeld",
+      "nameKo": "뼈결합",
+      "kind": "unique",
+      "image": "images/50d6b905cee08f0882348181.png",
+      "width": 1,
+      "height": 1,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Amulets/Uniques/Bonemeld.dds",
+      "art": "2DItems/Amulets/Uniques/Bonemeld",
       "maxStackSize": null
     },
     {
@@ -11157,6 +11612,19 @@
       "maxStackSize": null
     },
     {
+      "id": "Cradle_of_Blood",
+      "nameEn": "Cradle of Blood",
+      "nameKo": "피의 요람",
+      "kind": "unique",
+      "image": "images/1a85fdca27a86481c5b679e1.png",
+      "width": 1,
+      "height": 2,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Flasks/Uniques/CradleOfBlood.dds",
+      "art": "2DItems/Flasks/Uniques/CradleOfBlood",
+      "maxStackSize": null
+    },
+    {
       "id": "Crest_of_Ardura",
       "nameEn": "Crest of Ardura",
       "nameKo": "아르듀라의 문양",
@@ -11261,6 +11729,19 @@
       "maxStackSize": null
     },
     {
+      "id": "Daressos_Defiance",
+      "nameEn": "Daresso's Defiance",
+      "nameKo": "다레소의 저항",
+      "kind": "unique",
+      "image": "images/f85a07617ff868fd69e9eb6e.png",
+      "width": 2,
+      "height": 3,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Armours/BodyArmours/Uniques/DaressosDefiance.dds",
+      "art": "2DItems/Armours/BodyArmours/Uniques/DaressosDefiance",
+      "maxStackSize": null
+    },
+    {
       "id": "Darkness_Enthroned",
       "nameEn": "Darkness Enthroned",
       "nameKo": "어둠에 대한 경외",
@@ -11310,6 +11791,19 @@
       "source": "poe.ninja UniqueAccessories (Forbidden Rites)",
       "imageSource": "https://cdn.poe2db.tw/image/Art/2DItems/Rings/Uniques/DeathRush.webp",
       "art": "2DItems/Rings/Uniques/DeathRush",
+      "maxStackSize": null
+    },
+    {
+      "id": "Deaths_Hand",
+      "nameEn": "Death's Hand",
+      "nameKo": "죽음의 손길",
+      "kind": "unique",
+      "image": "images/9e1fe4502a57a276700e8aad.png",
+      "width": 2,
+      "height": 3,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Weapons/OneHandWeapons/Scepters/Uniques/DeathsHand.dds",
+      "art": "2DItems/Weapons/OneHandWeapons/Scepters/Uniques/DeathsHand",
       "maxStackSize": null
     },
     {
@@ -11547,6 +12041,19 @@
       "maxStackSize": null
     },
     {
+      "id": "Dreadroar",
+      "nameEn": "Dreadroar",
+      "nameKo": "불안의 포효",
+      "kind": "unique",
+      "image": "images/7917b947af361b4afb981670.png",
+      "width": 1,
+      "height": 1,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Amulets/Uniques/Dreadroar.dds",
+      "art": "2DItems/Amulets/Uniques/Dreadroar",
+      "maxStackSize": null
+    },
+    {
       "id": "Dream_Fragments",
       "nameEn": "Dream Fragments",
       "nameKo": "꿈의 조각",
@@ -11557,6 +12064,19 @@
       "source": "poe.ninja UniqueAccessories (Forbidden Rites)",
       "imageSource": "https://cdn.poe2db.tw/image/Art/2DItems/Rings/Uniques/DreamFragments.webp",
       "art": "2DItems/Rings/Uniques/DreamFragments",
+      "maxStackSize": null
+    },
+    {
+      "id": "Dreamers_Benediction",
+      "nameEn": "Dreamer's Benediction",
+      "nameKo": "몽상가의 축도",
+      "kind": "unique",
+      "image": "images/859100003ac597aac2d475c6.png",
+      "width": 2,
+      "height": 2,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Armours/Gloves/Uniques/HandOfTheLords.dds",
+      "art": "2DItems/Armours/Gloves/Uniques/HandOfTheLords",
       "maxStackSize": null
     },
     {
@@ -11612,6 +12132,19 @@
       "maxStackSize": null
     },
     {
+      "id": "Duskblight",
+      "nameEn": "Duskblight",
+      "nameKo": "황혼의 황폐",
+      "kind": "unique",
+      "image": "images/899436c44a024e190791da50.png",
+      "width": 2,
+      "height": 2,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Armours/Boots/Uniques/Duskblight.dds",
+      "art": "2DItems/Armours/Boots/Uniques/Duskblight",
+      "maxStackSize": null
+    },
+    {
       "id": "Dustbloom",
       "nameEn": "Dustbloom",
       "nameKo": "황혼꽃",
@@ -11635,6 +12168,19 @@
       "source": "poe.ninja UniqueWeapons (Forbidden Rites)",
       "imageSource": "https://cdn.poe2db.tw/image/Art/2DItems/Weapons/TwoHandWeapons/Staves/Uniques/Earthbound.webp",
       "art": "2DItems/Weapons/TwoHandWeapons/Staves/Uniques/Earthbound",
+      "maxStackSize": null
+    },
+    {
+      "id": "Edge_of_Confluence",
+      "nameEn": "Edge of Confluence",
+      "nameKo": "합류의 칼날",
+      "kind": "unique",
+      "image": "images/9a1065b9cdb1f59948db3e02.png",
+      "width": 2,
+      "height": 4,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Unique/EdgeOfConfluence.dds",
+      "art": "2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Unique/EdgeOfConfluence",
       "maxStackSize": null
     },
     {
@@ -11674,6 +12220,19 @@
       "source": "poe.ninja UniqueArmours (Forbidden Rites)",
       "imageSource": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/Helmets/Uniques/Elevore.webp",
       "art": "2DItems/Armours/Helmets/Uniques/Elevore",
+      "maxStackSize": null
+    },
+    {
+      "id": "Elysium",
+      "nameEn": "Elysium",
+      "nameKo": "극락",
+      "kind": "unique",
+      "image": "images/bee404c6b3017a8761b46f60.png",
+      "width": 2,
+      "height": 3,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Weapons/OneHandWeapons/OneHandSwords/Uniques/WarpedHorizon.dds",
+      "art": "2DItems/Weapons/OneHandWeapons/OneHandSwords/Uniques/WarpedHorizon",
       "maxStackSize": null
     },
     {
@@ -11726,6 +12285,19 @@
       "source": "poe.ninja UniqueArmours (Forbidden Rites)",
       "imageSource": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/Helmets/Uniques/GrimrotCoif.webp",
       "art": "2DItems/Armours/Helmets/Uniques/GrimrotCoif",
+      "maxStackSize": null
+    },
+    {
+      "id": "Ervigs_Cane",
+      "nameEn": "Ervig's Cane",
+      "nameKo": "에르빅의 지팡이",
+      "kind": "unique",
+      "image": "images/2d4a4dbe7b0fd036a5797cf6.png",
+      "width": 1,
+      "height": 4,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Weapons/TwoHandWeapons/Staves/Uniques/ErvigsRuin.dds",
+      "art": "2DItems/Weapons/TwoHandWeapons/Staves/Uniques/ErvigsRuin",
       "maxStackSize": null
     },
     {
@@ -11872,6 +12444,32 @@
       "maxStackSize": null
     },
     {
+      "id": "Fellflight",
+      "nameEn": "Fellflight",
+      "nameKo": "지옥비행",
+      "kind": "unique",
+      "image": "images/501519222feccd92a6b5397f.png",
+      "width": 1,
+      "height": 1,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Amulets/Uniques/Fellflight.dds",
+      "art": "2DItems/Amulets/Uniques/Fellflight",
+      "maxStackSize": null
+    },
+    {
+      "id": "Fidelio",
+      "nameEn": "Fidelio",
+      "nameKo": "피델리오",
+      "kind": "unique",
+      "image": "images/2fd38a591e126847bdd7dc33.png",
+      "width": 2,
+      "height": 2,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Armours/Helmets/Uniques/Fidelio.dds",
+      "art": "2DItems/Armours/Helmets/Uniques/Fidelio",
+      "maxStackSize": null
+    },
+    {
       "id": "Fireflower",
       "nameEn": "Fireflower",
       "nameKo": "화염꽃",
@@ -11898,6 +12496,19 @@
       "maxStackSize": null
     },
     {
+      "id": "Flesh_Crucible",
+      "nameEn": "Flesh Crucible",
+      "nameKo": "살점 도가니",
+      "kind": "unique",
+      "image": "images/13374dd10b8972c8ecd3e1a7.png",
+      "width": 1,
+      "height": 1,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Jewels/Uniques/Vivisection.dds",
+      "art": "2DItems/Jewels/Uniques/Vivisection",
+      "maxStackSize": null
+    },
+    {
       "id": "Font_of_Power",
       "nameEn": "Font of Power",
       "nameKo": "힘의 샘",
@@ -11921,6 +12532,19 @@
       "source": "poe.ninja UniqueCharms (Forbidden Rites)",
       "imageSource": "https://cdn.poe2db.tw/image/Art/2DItems/Charms/Uniques/StoneUniqueCharm.webp",
       "art": "2DItems/Charms/Uniques/StoneUniqueCharm",
+      "maxStackSize": null
+    },
+    {
+      "id": "Forbidden_Gaze",
+      "nameEn": "Forbidden Gaze",
+      "nameKo": "금단의 응시",
+      "kind": "unique",
+      "image": "images/b4eeefc514c56dc7d7ec1ad1.png",
+      "width": 2,
+      "height": 2,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Armours/Helmets/Uniques/ForbiddenGaze.dds",
+      "art": "2DItems/Armours/Helmets/Uniques/ForbiddenGaze",
       "maxStackSize": null
     },
     {
@@ -11973,6 +12597,19 @@
       "source": "poe.ninja UniqueTablets (Forbidden Rites)",
       "imageSource": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/PrecursorTablets/PrecursorTabletRitualUnique1.webp",
       "art": "2DItems/Currency/PrecursorTablets/PrecursorTabletRitualUnique1",
+      "maxStackSize": null
+    },
+    {
+      "id": "From_Nothing",
+      "nameEn": "From Nothing",
+      "nameKo": "허무의 산물",
+      "kind": "unique",
+      "image": "images/463931e3f8a1c0c5c0d8f690.png",
+      "width": 1,
+      "height": 1,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Jewels/RitualJewel.dds",
+      "art": "2DItems/Jewels/RitualJewel",
       "maxStackSize": null
     },
     {
@@ -12158,6 +12795,19 @@
       "maxStackSize": null
     },
     {
+      "id": "Grasp_of_Undeath",
+      "nameEn": "Grasp of Undeath",
+      "nameKo": "불사의 손아귀",
+      "kind": "unique",
+      "image": "images/58b7ddef18ca3caba3eca6de.png",
+      "width": 1,
+      "height": 3,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Weapons/OneHandWeapons/Wands/Uniques/RodOfEnervation.dds",
+      "art": "2DItems/Weapons/OneHandWeapons/Wands/Uniques/RodOfEnervation",
+      "maxStackSize": null
+    },
+    {
       "id": "Gravebind",
       "nameEn": "Gravebind",
       "nameKo": "무덤의 속박",
@@ -12171,6 +12821,19 @@
       "maxStackSize": null
     },
     {
+      "id": "Graveturn_Bell",
+      "nameEn": "Graveturn Bell",
+      "nameKo": "무덤회전 종",
+      "kind": "unique",
+      "image": "images/21770d10ee59124225451f6a.png",
+      "width": 1,
+      "height": 3,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Weapons/OneHandWeapons/Wands/Uniques/DeadRinger.dds",
+      "art": "2DItems/Weapons/OneHandWeapons/Wands/Uniques/DeadRinger",
+      "maxStackSize": null
+    },
+    {
       "id": "Greeds_Embrace",
       "nameEn": "Greed's Embrace",
       "nameKo": "탐욕의 포옹",
@@ -12181,6 +12844,19 @@
       "source": "poe.ninja UniqueArmours (Forbidden Rites)",
       "imageSource": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/BodyArmours/Uniques/GreedsEmbrace.webp",
       "art": "2DItems/Armours/BodyArmours/Uniques/GreedsEmbrace",
+      "maxStackSize": null
+    },
+    {
+      "id": "Greentusk",
+      "nameEn": "Greentusk",
+      "nameKo": "초록엄니",
+      "kind": "unique",
+      "image": "images/fb31a716aa1950b2b84240c1.png",
+      "width": 2,
+      "height": 3,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Weapons/OneHandWeapons/OneHandSwords/Uniques/Greentusk.dds",
+      "art": "2DItems/Weapons/OneHandWeapons/OneHandSwords/Uniques/Greentusk",
       "maxStackSize": null
     },
     {
@@ -12259,6 +12935,19 @@
       "source": "poe.ninja UniqueWeapons (Forbidden Rites)",
       "imageSource": "https://cdn.poe2db.tw/image/Art/2DItems/Weapons/OneHandWeapons/Scepters/Uniques/GuidingPalmLightning.webp",
       "art": "2DItems/Weapons/OneHandWeapons/Scepters/Uniques/GuidingPalmLightning",
+      "maxStackSize": null
+    },
+    {
+      "id": "Hand_of_Weeping_Black",
+      "nameEn": "Hand of Weeping Black",
+      "nameKo": "검은 눈물의 손",
+      "kind": "unique",
+      "image": "images/76bd5225fe363d9402b49d95.png",
+      "width": 2,
+      "height": 3,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Weapons/OneHandWeapons/Scepters/Uniques/ArmOfSaresh.dds",
+      "art": "2DItems/Weapons/OneHandWeapons/Scepters/Uniques/ArmOfSaresh",
       "maxStackSize": null
     },
     {
@@ -12353,6 +13042,19 @@
       "maxStackSize": null
     },
     {
+      "id": "Hiltless",
+      "nameEn": "Hiltless",
+      "nameKo": "고통의 검",
+      "kind": "unique",
+      "image": "images/ac2c03aa53e09609bfc89085.png",
+      "width": 2,
+      "height": 4,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Unique/Hiltless.dds",
+      "art": "2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Unique/Hiltless",
+      "maxStackSize": null
+    },
+    {
       "id": "Hinekoras_Sight",
       "nameEn": "Hinekora's Sight",
       "nameKo": "히네코라의 통찰력",
@@ -12363,6 +13065,19 @@
       "source": "poe.ninja UniqueAccessories (Forbidden Rites)",
       "imageSource": "https://cdn.poe2db.tw/image/Art/2DItems/Amulets/Uniques/HinekorasSight.webp",
       "art": "2DItems/Amulets/Uniques/HinekorasSight",
+      "maxStackSize": null
+    },
+    {
+      "id": "Hinekoras_Will",
+      "nameEn": "Hinekora's Will",
+      "nameKo": "히네코라의 의지",
+      "kind": "unique",
+      "image": "images/812721c388f42c2db9c0954f.png",
+      "width": 1,
+      "height": 1,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Amulets/Uniques/HinekorasFarsight.dds",
+      "art": "2DItems/Amulets/Uniques/HinekorasFarsight",
       "maxStackSize": null
     },
     {
@@ -12379,9 +13094,9 @@
       "maxStackSize": null
     },
     {
-      "id": "Horns_of_Bynden",
-      "nameEn": "Horns of Bynden",
-      "nameKo": "빈덴의 뿔",
+      "id": "Horns_of_Brynden",
+      "nameEn": "Horns of Brynden",
+      "nameKo": "브린덴의 뿔",
       "kind": "unique",
       "image": "images/19037eedb559200fe6b24beb.png",
       "width": 2,
@@ -12665,6 +13380,19 @@
       "maxStackSize": null
     },
     {
+      "id": "Kaoms_Roots",
+      "nameEn": "Kaom's Roots",
+      "nameKo": "카옴의 근본",
+      "kind": "unique",
+      "image": "images/1153b6346b1d485e5bbeadfd.png",
+      "width": 2,
+      "height": 2,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Armours/Boots/Uniques/KaomsRoots.dds",
+      "art": "2DItems/Armours/Boots/Uniques/KaomsRoots",
+      "maxStackSize": null
+    },
+    {
       "id": "Keelhaul",
       "nameEn": "Keelhaul",
       "nameKo": "용골쓸기",
@@ -12701,19 +13429,6 @@
       "source": "poe.ninja UniqueArmours (Forbidden Rites)",
       "imageSource": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/Gloves/Uniques/Killjoy.webp",
       "art": "2DItems/Armours/Gloves/Uniques/Killjoy",
-      "maxStackSize": null
-    },
-    {
-      "id": "Kingsguard",
-      "nameEn": "Kingsguard",
-      "nameKo": "왕의 보호구",
-      "kind": "unique",
-      "image": "images/94d6aea44e519dd62e0fe2ea.png",
-      "width": 2,
-      "height": 3,
-      "source": "poe.ninja UniqueArmours (Forbidden Rites)",
-      "imageSource": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/BodyArmours/Uniques/Kingsguard.webp",
-      "art": "2DItems/Armours/BodyArmours/Uniques/Kingsguard",
       "maxStackSize": null
     },
     {
@@ -12938,6 +13653,19 @@
       "maxStackSize": null
     },
     {
+      "id": "Makoto",
+      "nameEn": "Makoto",
+      "nameKo": "마코토",
+      "kind": "unique",
+      "image": "images/1a0cce4b0edf7ae90c809ba6.png",
+      "width": 2,
+      "height": 4,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Unique/Makoto.dds",
+      "art": "2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Unique/Makoto",
+      "maxStackSize": null
+    },
+    {
       "id": "Maligaros_Virtuosity",
       "nameEn": "Maligaro's Virtuosity",
       "nameKo": "말리가로의 기교",
@@ -13016,6 +13744,19 @@
       "maxStackSize": null
     },
     {
+      "id": "Megalomaniac",
+      "nameEn": "Megalomaniac",
+      "nameKo": "과대망상",
+      "kind": "unique",
+      "image": "images/5b883d65bff28f30d4299fd2.png",
+      "width": 1,
+      "height": 1,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Jewels/DeliriumJewel.dds",
+      "art": "2DItems/Jewels/DeliriumJewel",
+      "maxStackSize": null
+    },
+    {
       "id": "Meginords_Girdle",
       "nameEn": "Meginord's Girdle",
       "nameKo": "메기노드의 허리띠",
@@ -13039,6 +13780,19 @@
       "source": "poe.ninja UniqueFlasks (Forbidden Rites)",
       "imageSource": "https://cdn.poe2db.tw/image/Art/2DItems/Flasks/Uniques/MeltingMaelstrom.webp",
       "art": "2DItems/Flasks/Uniques/MeltingMaelstrom",
+      "maxStackSize": null
+    },
+    {
+      "id": "Merit_of_Service",
+      "nameEn": "Merit of Service",
+      "nameKo": "근정훈장",
+      "kind": "unique",
+      "image": "images/c5471cf2d84f03c0bfeaea81.png",
+      "width": 2,
+      "height": 3,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Offhand/Shields/Uniques/MeritOfService.dds",
+      "art": "2DItems/Offhand/Shields/Uniques/MeritOfService",
       "maxStackSize": null
     },
     {
@@ -13104,6 +13858,19 @@
       "source": "poe.ninja UniqueWeapons (Forbidden Rites)",
       "imageSource": "https://cdn.poe2db.tw/image/Art/2DItems/Weapons/OneHandWeapons/OneHandMaces/Uniques/Mjolner.webp",
       "art": "2DItems/Weapons/OneHandWeapons/OneHandMaces/Uniques/Mjolner",
+      "maxStackSize": null
+    },
+    {
+      "id": "Molten_Tenet",
+      "nameEn": "Molten Tenet",
+      "nameKo": "녹아내린 신조",
+      "kind": "unique",
+      "image": "images/6b1ec068dd04926658de20e8.png",
+      "width": 2,
+      "height": 1,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Belts/Uniques/Infernoclasp.dds",
+      "art": "2DItems/Belts/Uniques/Infernoclasp",
       "maxStackSize": null
     },
     {
@@ -13224,6 +13991,19 @@
       "maxStackSize": null
     },
     {
+      "id": "Nighthowl",
+      "nameEn": "Nighthowl",
+      "nameKo": "밤의 울부짖음",
+      "kind": "unique",
+      "image": "images/d4b7b6a45afe006259df315d.png",
+      "width": 1,
+      "height": 1,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Amulets/Uniques/Nighthowl.dds",
+      "art": "2DItems/Amulets/Uniques/Nighthowl",
+      "maxStackSize": null
+    },
+    {
       "id": "Nightscale",
       "nameEn": "Nightscale",
       "nameKo": "밤비늘",
@@ -13234,6 +14014,19 @@
       "source": "poe.ninja UniqueArmours (Forbidden Rites)",
       "imageSource": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/Gloves/Uniques/Nightscale.webp",
       "art": "2DItems/Armours/Gloves/Uniques/Nightscale",
+      "maxStackSize": null
+    },
+    {
+      "id": "Nightwalker",
+      "nameEn": "Nightwalker",
+      "nameKo": "밤의 방랑자",
+      "kind": "unique",
+      "image": "images/28c407d6f3555f98013fd4c4.png",
+      "width": 2,
+      "height": 2,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Armours/Boots/Uniques/Shadowstep.dds",
+      "art": "2DItems/Armours/Boots/Uniques/Shadowstep",
       "maxStackSize": null
     },
     {
@@ -13341,6 +14134,19 @@
       "maxStackSize": null
     },
     {
+      "id": "Oros_Sacrifice",
+      "nameEn": "Oro's Sacrifice",
+      "nameKo": "오로의 희생",
+      "kind": "unique",
+      "image": "images/b6a85ecf59053efb69f5e240.png",
+      "width": 2,
+      "height": 4,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Unique/OrosSacrifice.dds",
+      "art": "2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Unique/OrosSacrifice",
+      "maxStackSize": null
+    },
+    {
       "id": "Overseer_Tablet",
       "nameEn": "Overseer Tablet",
       "nameKo": "",
@@ -13367,6 +14173,32 @@
       "maxStackSize": null
     },
     {
+      "id": "Pale_Sovereigns_Demand",
+      "nameEn": "Pale Sovereign's Demand",
+      "nameKo": "창백한 군주의 요구",
+      "kind": "unique",
+      "image": "images/4cf96fc59f94789c6efe7fc0.png",
+      "width": 1,
+      "height": 1,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Jewels/Uniques/ConquerorsDemand.dds",
+      "art": "2DItems/Jewels/Uniques/ConquerorsDemand",
+      "maxStackSize": null
+    },
+    {
+      "id": "Palm_of_the_Dreamer",
+      "nameEn": "Palm of the Dreamer",
+      "nameKo": "몽상가의 손바닥",
+      "kind": "unique",
+      "image": "images/515e56e22d9bfdbacee28166.png",
+      "width": 2,
+      "height": 3,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Weapons/OneHandWeapons/Scepters/Uniques/OpenPalmOfTheDreamer.dds",
+      "art": "2DItems/Weapons/OneHandWeapons/Scepters/Uniques/OpenPalmOfTheDreamer",
+      "maxStackSize": null
+    },
+    {
       "id": "Pariahs_Embrace",
       "nameEn": "Pariah's Embrace",
       "nameKo": "부랑자의 포옹",
@@ -13377,6 +14209,19 @@
       "source": "poe.ninja UniqueArmours (Forbidden Rites)",
       "imageSource": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/BodyArmours/Uniques/PariahsEmbrace.webp",
       "art": "2DItems/Armours/BodyArmours/Uniques/PariahsEmbrace",
+      "maxStackSize": null
+    },
+    {
+      "id": "Penance",
+      "nameEn": "Penance",
+      "nameKo": "속죄",
+      "kind": "unique",
+      "image": "images/dd7331159585c2dedcb30a57.png",
+      "width": 2,
+      "height": 4,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Weapons/TwoHandWeapons/Crossbows/Uniques/VampiricCrossbow.dds",
+      "art": "2DItems/Weapons/TwoHandWeapons/Crossbows/Uniques/VampiricCrossbow",
       "maxStackSize": null
     },
     {
@@ -13445,6 +14290,19 @@
       "maxStackSize": null
     },
     {
+      "id": "Pledge_of_Absolution",
+      "nameEn": "Pledge of Absolution",
+      "nameKo": "면죄의 맹약",
+      "kind": "unique",
+      "image": "images/6cedc1dabbae6b741f700c78.png",
+      "width": 2,
+      "height": 2,
+      "source": "poe.ninja UniqueArmours (Forbidden Rites)",
+      "imageSource": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/Gloves/Uniques/AerisvanesWings.webp",
+      "art": "2DItems/Armours/Gloves/Uniques/AerisvanesWings",
+      "maxStackSize": null
+    },
+    {
       "id": "Polcirkeln",
       "nameEn": "Polcirkeln",
       "nameKo": "폴시르켈른",
@@ -13507,6 +14365,19 @@
       "source": "poe.ninja UniqueArmours (Forbidden Rites)",
       "imageSource": "https://cdn.poe2db.tw/image/Art/2DItems/Offhand/Shields/Uniques/PrismGuardian.webp",
       "art": "2DItems/Offhand/Shields/Uniques/PrismGuardian",
+      "maxStackSize": null
+    },
+    {
+      "id": "Prism_of_Belief",
+      "nameEn": "Prism of Belief",
+      "nameKo": "믿음의 분광기",
+      "kind": "unique",
+      "image": "images/1ce92215c407f76487c5333c.png",
+      "width": 1,
+      "height": 1,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Jewels/Uniques/PrismOfBelief.dds",
+      "art": "2DItems/Jewels/Uniques/PrismOfBelief",
       "maxStackSize": null
     },
     {
@@ -13679,6 +14550,32 @@
       "maxStackSize": null
     },
     {
+      "id": "Reins_of_the_Lord",
+      "nameEn": "Reins of the Lord",
+      "nameKo": "군주의 고삐",
+      "kind": "unique",
+      "image": "images/9b981927bae5a9b28a06c126.png",
+      "width": 1,
+      "height": 1,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Amulets/Uniques/ReinsOfTheLord.dds",
+      "art": "2DItems/Amulets/Uniques/ReinsOfTheLord",
+      "maxStackSize": null
+    },
+    {
+      "id": "Requiem",
+      "nameEn": "Requiem",
+      "nameKo": "진혼곡",
+      "kind": "unique",
+      "image": "images/bee404c6b3017a8761b46f60.png",
+      "width": 2,
+      "height": 3,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Weapons/OneHandWeapons/OneHandSwords/Uniques/WarpedHorizon.dds",
+      "art": "2DItems/Weapons/OneHandWeapons/OneHandSwords/Uniques/WarpedHorizon",
+      "maxStackSize": null
+    },
+    {
       "id": "Revered_Resin",
       "nameEn": "Revered Resin",
       "nameKo": "신성한 수지",
@@ -13702,6 +14599,19 @@
       "source": "poe.ninja UniqueArmours (Forbidden Rites)",
       "imageSource": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/BodyArmours/Uniques/HuskOfDreams.webp",
       "art": "2DItems/Armours/BodyArmours/Uniques/HuskOfDreams",
+      "maxStackSize": null
+    },
+    {
+      "id": "Riptide",
+      "nameEn": "Riptide",
+      "nameKo": "역류",
+      "kind": "unique",
+      "image": "images/84cb8f4529294fd471fce614.png",
+      "width": 1,
+      "height": 4,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Weapons/OneHandWeapons/OneHandSpears/Uniques/Depthcharge.dds",
+      "art": "2DItems/Weapons/OneHandWeapons/OneHandSpears/Uniques/Depthcharge",
       "maxStackSize": null
     },
     {
@@ -13793,6 +14703,19 @@
       "source": "poe.ninja UniqueAccessories (Forbidden Rites)",
       "imageSource": "https://cdn.poe2db.tw/image/Art/2DItems/Belts/Uniques/RyslathasCoil.webp",
       "art": "2DItems/Belts/Uniques/RyslathasCoil",
+      "maxStackSize": null
+    },
+    {
+      "id": "Sable_Edge",
+      "nameEn": "Sable Edge",
+      "nameKo": "흑담비 칼날",
+      "kind": "unique",
+      "image": "images/18641cdb5ccd56598bfe5c13.png",
+      "width": 2,
+      "height": 4,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Unique/ReachOfNight.dds",
+      "art": "2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Unique/ReachOfNight",
       "maxStackSize": null
     },
     {
@@ -13939,6 +14862,19 @@
       "maxStackSize": null
     },
     {
+      "id": "Screamcatcher",
+      "nameEn": "Screamcatcher",
+      "nameKo": "비명을 잡는 그물",
+      "kind": "unique",
+      "image": "images/09aaab9e92cbfcafd3239aaa.png",
+      "width": 1,
+      "height": 4,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Weapons/TwoHandWeapons/Staves/Uniques/Screamcatcher.dds",
+      "art": "2DItems/Weapons/TwoHandWeapons/Staves/Uniques/Screamcatcher",
+      "maxStackSize": null
+    },
+    {
       "id": "Sculpted_Suffering",
       "nameEn": "Sculpted Suffering",
       "nameKo": "조각된 고통",
@@ -14030,6 +14966,32 @@
       "maxStackSize": null
     },
     {
+      "id": "Seskes_Spoon",
+      "nameEn": "Seske's Spoon",
+      "nameKo": "세스케의 숟가락",
+      "kind": "unique",
+      "image": "images/eb24c8312cc947cb211e3140.png",
+      "width": 1,
+      "height": 3,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Weapons/OneHandWeapons/Daggers/Uniques/Headscrambler.dds",
+      "art": "2DItems/Weapons/OneHandWeapons/Daggers/Uniques/Headscrambler",
+      "maxStackSize": null
+    },
+    {
+      "id": "Seven-League_Step",
+      "nameEn": "Seven-League Step",
+      "nameKo": "바람의 걸음",
+      "kind": "unique",
+      "image": "images/35fb032275ab90cb32dbc511.png",
+      "width": 2,
+      "height": 2,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Armours/Boots/Uniques/SevenLeagueStep.dds",
+      "art": "2DItems/Armours/Boots/Uniques/SevenLeagueStep",
+      "maxStackSize": null
+    },
+    {
       "id": "Shackles_of_the_Wretched",
       "nameEn": "Shackles of the Wretched",
       "nameKo": "불운아의 족쇄",
@@ -14056,6 +15018,19 @@
       "maxStackSize": null
     },
     {
+      "id": "Shattered_Moon",
+      "nameEn": "Shattered Moon",
+      "nameKo": "조각난 달",
+      "kind": "unique",
+      "image": "images/5345e784bf1eed49c31c8424.png",
+      "width": 1,
+      "height": 3,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Weapons/OneHandWeapons/Wands/Uniques/ShatteredMoon.dds",
+      "art": "2DItems/Weapons/OneHandWeapons/Wands/Uniques/ShatteredMoon",
+      "maxStackSize": null
+    },
+    {
       "id": "Shavronnes_Satchel",
       "nameEn": "Shavronne's Satchel",
       "nameKo": "샤브론의 가방",
@@ -14069,6 +15044,19 @@
       "maxStackSize": null
     },
     {
+      "id": "Shiversting",
+      "nameEn": "Shiversting",
+      "nameKo": "오한의 검",
+      "kind": "unique",
+      "image": "images/c2d0c8a182affa7be1063823.png",
+      "width": 2,
+      "height": 4,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Unique/Shiversting.dds",
+      "art": "2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Unique/Shiversting",
+      "maxStackSize": null
+    },
+    {
       "id": "Shyaba",
       "nameEn": "Shyaba",
       "nameKo": "샤바",
@@ -14079,6 +15067,19 @@
       "source": "poe.ninja UniqueWeapons (Forbidden Rites)",
       "imageSource": "https://cdn.poe2db.tw/image/Art/2DItems/Weapons/TwoHandWeapons/TwoHandMaces/Uniques/Shyaba.webp",
       "art": "2DItems/Weapons/TwoHandWeapons/TwoHandMaces/Uniques/Shyaba",
+      "maxStackSize": null
+    },
+    {
+      "id": "Siegebreaker",
+      "nameEn": "Siegebreaker",
+      "nameKo": "공성분쇄기",
+      "kind": "unique",
+      "image": "images/d1c30ef1f192549f05c53d4d.png",
+      "width": 2,
+      "height": 1,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Belts/Uniques/Siegebreaker.dds",
+      "art": "2DItems/Belts/Uniques/Siegebreaker",
       "maxStackSize": null
     },
     {
@@ -14212,6 +15213,19 @@
       "maxStackSize": null
     },
     {
+      "id": "Solerais_Radiance",
+      "nameEn": "Solerai's Radiance",
+      "nameKo": "솔레라이의 광휘",
+      "kind": "unique",
+      "image": "images/56372d8f61aa85413b75c0db.png",
+      "width": 2,
+      "height": 1,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Belts/Uniques/SoleraisRadiance.dds",
+      "art": "2DItems/Belts/Uniques/SoleraisRadiance",
+      "maxStackSize": null
+    },
+    {
       "id": "Solus_Ipse",
       "nameEn": "Solus Ipse",
       "nameKo": "솔루스 입세",
@@ -14222,6 +15236,19 @@
       "source": "poe.ninja UniqueArmours (Forbidden Rites)",
       "imageSource": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/Helmets/Uniques/SolusIpse.webp",
       "art": "2DItems/Armours/Helmets/Uniques/SolusIpse",
+      "maxStackSize": null
+    },
+    {
+      "id": "Sorrowshroud",
+      "nameEn": "Sorrowshroud",
+      "nameKo": "슬픔의 연막",
+      "kind": "unique",
+      "image": "images/b078fad876e6275527916b6b.png",
+      "width": 2,
+      "height": 3,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Armours/BodyArmours/Uniques/Sorrowshroud.dds",
+      "art": "2DItems/Armours/BodyArmours/Uniques/Sorrowshroud",
       "maxStackSize": null
     },
     {
@@ -14248,6 +15275,19 @@
       "source": "poe.ninja UniqueAccessories (Forbidden Rites)",
       "imageSource": "https://cdn.poe2db.tw/image/Art/2DItems/Belts/Uniques/SoulTether.webp",
       "art": "2DItems/Belts/Uniques/SoulTether",
+      "maxStackSize": null
+    },
+    {
+      "id": "Spinehail",
+      "nameEn": "Spinehail",
+      "nameKo": "가시우박",
+      "kind": "unique",
+      "image": "images/461164e440b26798292e9bb1.png",
+      "width": 2,
+      "height": 3,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Quivers/Uniques/Spinehail.dds",
+      "art": "2DItems/Quivers/Uniques/Spinehail",
       "maxStackSize": null
     },
     {
@@ -14300,6 +15340,32 @@
       "source": "poe.ninja UniqueWeapons (Forbidden Rites)",
       "imageSource": "https://cdn.poe2db.tw/image/Art/2DItems/Weapons/TwoHandWeapons/Bows/Uniques/Splinterheart.webp",
       "art": "2DItems/Weapons/TwoHandWeapons/Bows/Uniques/Splinterheart",
+      "maxStackSize": null
+    },
+    {
+      "id": "Split_Personality",
+      "nameEn": "Split Personality",
+      "nameKo": "이중 인격",
+      "kind": "unique",
+      "image": "images/a31ba09b06428a9bf45b5e52.png",
+      "width": 1,
+      "height": 1,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Jewels/Uniques/SplitPersonality.dds",
+      "art": "2DItems/Jewels/Uniques/SplitPersonality",
+      "maxStackSize": null
+    },
+    {
+      "id": "Stalwart_Ode",
+      "nameEn": "Stalwart Ode",
+      "nameKo": "견고한 찬가",
+      "kind": "unique",
+      "image": "images/d0e551475b752ea37df0b5b9.png",
+      "width": 2,
+      "height": 2,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Offhand/Shields/Uniques/Mageguard.dds",
+      "art": "2DItems/Offhand/Shields/Uniques/Mageguard",
       "maxStackSize": null
     },
     {
@@ -14485,6 +15551,19 @@
       "maxStackSize": null
     },
     {
+      "id": "The_Adorned",
+      "nameEn": "The Adorned",
+      "nameKo": "치장한 자",
+      "kind": "unique",
+      "image": "images/d493b993121ed351c991d1d5.png",
+      "width": 1,
+      "height": 1,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Jewels/TrialmasterJewel.dds",
+      "art": "2DItems/Jewels/TrialmasterJewel",
+      "maxStackSize": null
+    },
+    {
       "id": "The_Anvil",
       "nameEn": "The Anvil",
       "nameKo": "모루",
@@ -14521,6 +15600,19 @@
       "source": "poe.ninja UniqueArmours (Forbidden Rites)",
       "imageSource": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/BodyArmours/Uniques/TheBarrowDweller.webp",
       "art": "2DItems/Armours/BodyArmours/Uniques/TheBarrowDweller",
+      "maxStackSize": null
+    },
+    {
+      "id": "The_Biting_Gale",
+      "nameEn": "The Biting Gale",
+      "nameKo": "살을 에는 강풍",
+      "kind": "unique",
+      "image": "images/94d6aea44e519dd62e0fe2ea.png",
+      "width": 2,
+      "height": 3,
+      "source": "poe.ninja UniqueArmours (Forbidden Rites)",
+      "imageSource": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/BodyArmours/Uniques/Kingsguard.webp",
+      "art": "2DItems/Armours/BodyArmours/Uniques/Kingsguard",
       "maxStackSize": null
     },
     {
@@ -14641,6 +15733,19 @@
       "maxStackSize": null
     },
     {
+      "id": "The_Celestial_Brace",
+      "nameEn": "The Celestial Brace",
+      "nameKo": "천공의 죔쇠",
+      "kind": "unique",
+      "image": "images/9bf283ae8fecb0d52bf694ce.png",
+      "width": 2,
+      "height": 2,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Armours/Gloves/Uniques/TheCelestialBrace.dds",
+      "art": "2DItems/Armours/Gloves/Uniques/TheCelestialBrace",
+      "maxStackSize": null
+    },
+    {
       "id": "The_Changing_Seasons",
       "nameEn": "The Changing Seasons",
       "nameKo": "변화하는 계절",
@@ -14680,19 +15785,6 @@
       "maxStackSize": null
     },
     {
-      "id": "The_Dancing_Mirage",
-      "nameEn": "The Dancing Mirage",
-      "nameKo": "춤추는 신기루",
-      "kind": "unique",
-      "image": "images/97f2aec29c614ab338a0a4e8.png",
-      "width": 2,
-      "height": 3,
-      "source": "poe.ninja UniqueArmours (Forbidden Rites)",
-      "imageSource": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/BodyArmours/Uniques/TheDancingMirage.webp",
-      "art": "2DItems/Armours/BodyArmours/Uniques/TheDancingMirage",
-      "maxStackSize": null
-    },
-    {
       "id": "The_Dark_Defiler",
       "nameEn": "The Dark Defiler",
       "nameKo": "어둠의 모독자",
@@ -14703,6 +15795,19 @@
       "source": "poe.ninja UniqueWeapons (Forbidden Rites)",
       "imageSource": "https://cdn.poe2db.tw/image/Art/2DItems/Weapons/OneHandWeapons/Scepters/Uniques/DarkDefiler.webp",
       "art": "2DItems/Weapons/OneHandWeapons/Scepters/Uniques/DarkDefiler",
+      "maxStackSize": null
+    },
+    {
+      "id": "The_Deepest_Tower",
+      "nameEn": "The Deepest Tower",
+      "nameKo": "가장 깊은 탑",
+      "kind": "unique",
+      "image": "images/5fca58f98b3d835dc790bf17.png",
+      "width": 2,
+      "height": 2,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Armours/Helmets/Uniques/TheDeepestTower.dds",
+      "art": "2DItems/Armours/Helmets/Uniques/TheDeepestTower",
       "maxStackSize": null
     },
     {
@@ -14784,6 +15889,32 @@
       "maxStackSize": null
     },
     {
+      "id": "The_Fallen_Formation",
+      "nameEn": "The Fallen Formation",
+      "nameKo": "몰락자 진형",
+      "kind": "unique",
+      "image": "images/274d851226417d3c08e0e665.png",
+      "width": 2,
+      "height": 3,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Armours/BodyArmours/Uniques/FallenFormation.dds",
+      "art": "2DItems/Armours/BodyArmours/Uniques/FallenFormation",
+      "maxStackSize": null
+    },
+    {
+      "id": "The_Flame_of_Hope",
+      "nameEn": "The Flame of Hope",
+      "nameKo": "희망의 불길",
+      "kind": "unique",
+      "image": "images/7598b4254f9edccdf6d115a9.png",
+      "width": 2,
+      "height": 4,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Weapons/TwoHandWeapons/Bows/Uniques/TheFlameOfHope.dds",
+      "art": "2DItems/Weapons/TwoHandWeapons/Bows/Uniques/TheFlameOfHope",
+      "maxStackSize": null
+    },
+    {
       "id": "The_Flesh_Poppet",
       "nameEn": "The Flesh Poppet",
       "nameKo": "살점 귀염둥이",
@@ -14823,6 +15954,19 @@
       "maxStackSize": null
     },
     {
+      "id": "The_Hallowed_Monarch",
+      "nameEn": "The Hallowed Monarch",
+      "nameKo": "거룩한 국왕",
+      "kind": "unique",
+      "image": "images/3daece41d62bcfbfed947f93.png",
+      "width": 2,
+      "height": 2,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Armours/Helmets/Uniques/TheHallowedMonarch.dds",
+      "art": "2DItems/Armours/Helmets/Uniques/TheHallowedMonarch",
+      "maxStackSize": null
+    },
+    {
       "id": "The_Hammer_of_Faith",
       "nameEn": "The Hammer of Faith",
       "nameKo": "신념의 망치",
@@ -14846,6 +15990,19 @@
       "source": "poe.ninja UniqueArmours (Forbidden Rites)",
       "imageSource": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/Helmets/Uniques/MaskOfTheHollow.webp",
       "art": "2DItems/Armours/Helmets/Uniques/MaskOfTheHollow",
+      "maxStackSize": null
+    },
+    {
+      "id": "The_Honoured_Dead",
+      "nameEn": "The Honoured Dead",
+      "nameKo": "칭송받는 망자",
+      "kind": "unique",
+      "image": "images/f307c46235df1f10e2abc8b1.png",
+      "width": 2,
+      "height": 2,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Armours/Helmets/Uniques/DevotionHelm.dds",
+      "art": "2DItems/Armours/Helmets/Uniques/DevotionHelm",
       "maxStackSize": null
     },
     {
@@ -14911,6 +16068,19 @@
       "source": "poe.ninja UniqueArmours (Forbidden Rites)",
       "imageSource": "https://cdn.poe2db.tw/image/Art/2DItems/Quivers/Uniques/TheLethalDraw.webp",
       "art": "2DItems/Quivers/Uniques/TheLethalDraw",
+      "maxStackSize": null
+    },
+    {
+      "id": "The_Leviathan",
+      "nameEn": "The Leviathan",
+      "nameKo": "레비아탄",
+      "kind": "unique",
+      "image": "images/b3b5a48d5ba6b4eaf894ece7.png",
+      "width": 2,
+      "height": 3,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Armours/BodyArmours/Uniques/TheLeviathan.dds",
+      "art": "2DItems/Armours/BodyArmours/Uniques/TheLeviathan",
       "maxStackSize": null
     },
     {
@@ -15018,6 +16188,32 @@
       "maxStackSize": null
     },
     {
+      "id": "The_Road_Warrior",
+      "nameEn": "The Road Warrior",
+      "nameKo": "도로의 전사",
+      "kind": "unique",
+      "image": "images/0a2d61cb3d5f75c38af42e9e.png",
+      "width": 2,
+      "height": 3,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Armours/BodyArmours/Uniques/TheRoadWarrior.dds",
+      "art": "2DItems/Armours/BodyArmours/Uniques/TheRoadWarrior",
+      "maxStackSize": null
+    },
+    {
+      "id": "The_Sands_of_Time",
+      "nameEn": "The Sands of Time",
+      "nameKo": "시간의 모래",
+      "kind": "unique",
+      "image": "images/8d47af16590ecebfd98c96d0.png",
+      "width": 2,
+      "height": 3,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Weapons/OneHandWeapons/Scepters/Uniques/TheSandsOfTime.dds",
+      "art": "2DItems/Weapons/OneHandWeapons/Scepters/Uniques/TheSandsOfTime",
+      "maxStackSize": null
+    },
+    {
       "id": "The_Searing_Touch",
       "nameEn": "The Searing Touch",
       "nameKo": "이글거리는 손길",
@@ -15096,6 +16292,19 @@
       "maxStackSize": null
     },
     {
+      "id": "The_Thaumic_Draw",
+      "nameEn": "The Thaumic Draw",
+      "nameKo": "마력 깃든 활시위",
+      "kind": "unique",
+      "image": "images/c270bb1b61c34450298d325c.png",
+      "width": 2,
+      "height": 3,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Quivers/Uniques/TheThaumicDraw.dds",
+      "art": "2DItems/Quivers/Uniques/TheThaumicDraw",
+      "maxStackSize": null
+    },
+    {
       "id": "The_Three_Dragons",
       "nameEn": "The Three Dragons",
       "nameKo": "세 마리의 용",
@@ -15158,6 +16367,45 @@
       "source": "poe.ninja UniqueArmours (Forbidden Rites)",
       "imageSource": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/Helmets/Uniques/TheVileKnight.webp",
       "art": "2DItems/Armours/Helmets/Uniques/TheVileKnight",
+      "maxStackSize": null
+    },
+    {
+      "id": "The_Wailing_Wall",
+      "nameEn": "The Wailing Wall",
+      "nameKo": "울부짖는 벽",
+      "kind": "unique",
+      "image": "images/7be9ab250e5a72929126ff45.png",
+      "width": 2,
+      "height": 4,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Offhand/Shields/Uniques/TheWailingWall.dds",
+      "art": "2DItems/Offhand/Shields/Uniques/TheWailingWall",
+      "maxStackSize": null
+    },
+    {
+      "id": "The_Wanderer",
+      "nameEn": "The Wanderer",
+      "nameKo": "방랑자",
+      "kind": "unique",
+      "image": "images/d1c987ff8ce3d8802afc736e.png",
+      "width": 2,
+      "height": 3,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Armours/BodyArmours/Uniques/TheWanderer.dds",
+      "art": "2DItems/Armours/BodyArmours/Uniques/TheWanderer",
+      "maxStackSize": null
+    },
+    {
+      "id": "The_Watcher_in_the_Dark",
+      "nameEn": "The Watcher in the Dark",
+      "nameKo": "어둠 속의 감시자",
+      "kind": "unique",
+      "image": "images/c97cce998b1077fa86130d48.png",
+      "width": 1,
+      "height": 4,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Weapons/TwoHandWeapons/Staves/Uniques/ScullStaff.dds",
+      "art": "2DItems/Weapons/TwoHandWeapons/Staves/Uniques/ScullStaff",
       "maxStackSize": null
     },
     {
@@ -15239,6 +16487,19 @@
       "maxStackSize": null
     },
     {
+      "id": "Thunderstep",
+      "nameEn": "Thunderstep",
+      "nameKo": "우레걸음",
+      "kind": "unique",
+      "image": "images/0cb5825a4104db6af6e84315.png",
+      "width": 2,
+      "height": 2,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Armours/Boots/Uniques/ThunderousSilence.dds",
+      "art": "2DItems/Armours/Boots/Uniques/ThunderousSilence",
+      "maxStackSize": null
+    },
+    {
       "id": "Tidebreaker",
       "nameEn": "Tidebreaker",
       "nameKo": "물결 분쇄기",
@@ -15262,6 +16523,19 @@
       "source": "poe.ninja UniqueArmours (Forbidden Rites)",
       "imageSource": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/BodyArmours/Uniques/TitanrotCataphract.webp",
       "art": "2DItems/Armours/BodyArmours/Uniques/TitanrotCataphract",
+      "maxStackSize": null
+    },
+    {
+      "id": "Torchoak_Step",
+      "nameEn": "Torchoak Step",
+      "nameKo": "횃불 참나무 층계",
+      "kind": "unique",
+      "image": "images/6183712c7f79926a7f7c6091.png",
+      "width": 2,
+      "height": 2,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Armours/Boots/Uniques/TorchoakStep.dds",
+      "art": "2DItems/Armours/Boots/Uniques/TorchoakStep",
       "maxStackSize": null
     },
     {
@@ -15512,6 +16786,32 @@
       "maxStackSize": null
     },
     {
+      "id": "Vile_Communion",
+      "nameEn": "Vile Communion",
+      "nameKo": "끔찍한 성찬식",
+      "kind": "unique",
+      "image": "images/b0263076209dfe91772acecf.png",
+      "width": 1,
+      "height": 1,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Amulets/Uniques/VileCommunion.dds",
+      "art": "2DItems/Amulets/Uniques/VileCommunion",
+      "maxStackSize": null
+    },
+    {
+      "id": "Vipers_Pledge",
+      "nameEn": "Viper's Pledge",
+      "nameKo": "독사의 서약",
+      "kind": "unique",
+      "image": "images/2ac560dcb3bc3769e29f9fbd.png",
+      "width": 1,
+      "height": 3,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Weapons/OneHandWeapons/Daggers/Uniques/TheRiver.dds",
+      "art": "2DItems/Weapons/OneHandWeapons/Daggers/Uniques/TheRiver",
+      "maxStackSize": null
+    },
+    {
       "id": "Vis_Mortis",
       "nameEn": "Vis Mortis",
       "nameKo": "비스 모티스",
@@ -15551,6 +16851,19 @@
       "maxStackSize": null
     },
     {
+      "id": "Voices",
+      "nameEn": "Voices",
+      "nameKo": "목소리",
+      "kind": "unique",
+      "image": "images/2ba915190578e0ea81cdd1f1.png",
+      "width": 1,
+      "height": 1,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Jewels/Uniques/Voices.dds",
+      "art": "2DItems/Jewels/Uniques/Voices",
+      "maxStackSize": null
+    },
+    {
       "id": "Volls_Protector",
       "nameEn": "Voll's Protector",
       "nameKo": "볼의 보호자",
@@ -15574,6 +16887,19 @@
       "source": "poe.ninja UniqueWeapons (Forbidden Rites)",
       "imageSource": "https://cdn.poe2db.tw/image/Art/2DItems/Weapons/TwoHandWeapons/Bows/Uniques/VoltaxicRift.webp",
       "art": "2DItems/Weapons/TwoHandWeapons/Bows/Uniques/VoltaxicRift",
+      "maxStackSize": null
+    },
+    {
+      "id": "Vow_of_Naoma",
+      "nameEn": "Vow of Naoma",
+      "nameKo": "나오마의 맹세",
+      "kind": "unique",
+      "image": "images/97f2aec29c614ab338a0a4e8.png",
+      "width": 2,
+      "height": 3,
+      "source": "poe.ninja UniqueArmours (Forbidden Rites)",
+      "imageSource": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/BodyArmours/Uniques/TheDancingMirage.webp",
+      "art": "2DItems/Armours/BodyArmours/Uniques/TheDancingMirage",
       "maxStackSize": null
     },
     {
@@ -15694,6 +17020,19 @@
       "maxStackSize": null
     },
     {
+      "id": "Windripper",
+      "nameEn": "Windripper",
+      "nameKo": "윈드리퍼",
+      "kind": "unique",
+      "image": "images/575f67a28d6bf5df77b679db.png",
+      "width": 2,
+      "height": 4,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Weapons/TwoHandWeapons/Bows/Uniques/Windripper.dds",
+      "art": "2DItems/Weapons/TwoHandWeapons/Bows/Uniques/Windripper",
+      "maxStackSize": null
+    },
+    {
       "id": "Windscream",
       "nameEn": "Windscream",
       "nameKo": "바람의 괴성",
@@ -15769,6 +17108,19 @@
       "source": "poe.ninja UniqueArmours (Forbidden Rites)",
       "imageSource": "https://cdn.poe2db.tw/image/Art/2DItems/Offhand/Shields/Uniques/Wulfsbane.webp",
       "art": "2DItems/Offhand/Shields/Uniques/Wulfsbane",
+      "maxStackSize": null
+    },
+    {
+      "id": "Wylunds_Stake",
+      "nameEn": "Wylund's Stake",
+      "nameKo": "와일룬드의 말뚝",
+      "kind": "unique",
+      "image": "images/0abd8e6e6f7cbfef01a8230e.png",
+      "width": 2,
+      "height": 3,
+      "source": "Path of Exile 2 (UniqueStashLayout)",
+      "imageSource": "Path of Exile 2: Art/2DItems/Weapons/OneHandWeapons/OneHandMaces/Uniques/TheStake.dds",
+      "art": "2DItems/Weapons/OneHandWeapons/OneHandMaces/Uniques/TheStake",
       "maxStackSize": null
     },
     {

@@ -162,6 +162,15 @@ public static class Tuning
         // just short of 1 / CoveredBelow). Too early costs one more read, nothing else.
         public const double DoubtfulBrighter = 1.5;
 
+        // An item whose picture the game has not loaded yet: right after the window opens the
+        // ground, the frames and the numbers are there and the pictures come a moment later
+        // (12.12.2026, after the 1.0 patch). The share of item ground in a cell's middle (the
+        // cell without BareMargin on each side). Measured on that pair: without its picture at
+        // least .90, with it at most .66 where an item lies in the one cell; corner cells of a
+        // large item stay at 1.00, and nothing happens there.
+        public const double BareGround = .80;
+        public const double BareMargin = .20;
+
         // A place still shows what was stored of it when the picture's structure holds
         // (correlation of the grey values at least SameStructure): a cell of the grid, the
         // reroll button (RerollMark). Measured on picture pairs of the same roll: cells .96–1.00

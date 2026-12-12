@@ -258,7 +258,7 @@
     "de": [
      "Monster erhalten:",
      "Chance, bei Treffer zu vergiften",
-     "Erzeugt Giftige Explosionen bei Tod",
+     "Chance, bei Tod Giftige Explosionen zu erzeugen",
      "Sämtlicher Schaden trägt zur Magnitude der Chance auf Vergiften bei"
     ],
     "ru": [
@@ -446,7 +446,7 @@
      "All Damage can Shock",
      "All Damage can Chill",
      "All Damage can Ignite",
-     "All Elemental Resistance"
+     "Increased Elemental Resistances"
     ],
     "de": [
      "Monster erhalten:",
@@ -460,7 +460,7 @@
      "Весь урон может наложить шок",
      "Весь урон может охладить",
      "Весь урон может поджечь",
-     "Сопротивление всем стихиям"
+     "Повышенное сопротивление стихиям"
     ]
    }
   },
@@ -809,15 +809,15 @@
    "effect": {
     "en": [
      "Monsters gain:",
-     "A Monster summons Allies"
+     "May spawn a Monster that summons Allies"
     ],
     "de": [
      "Monster erhalten:",
-     "Ein Monster beschwört Verbündete"
+     "Kann ein Monster erzeugen, das Verbündete beschwört"
     ],
     "ru": [
      "Монстры получают:",
-     "Монстр призывает союзников"
+     "Может породить монстра, призывающего союзников"
     ]
    }
   },

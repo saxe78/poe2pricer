@@ -265,7 +265,11 @@ public sealed class Recognizer
             .ToArray();
         if (candidates.Length == 0)
             return null;
-        var lead = candidates[0].Score - (candidates.Length > 1 ? candidates[1].Score : 0);
+        // Two items drawn with the same picture (Elysium and Requiem, PoE2 1.0) tie: the lead is
+        // the one over the next picture. The tie stays in the margin, so the item is uncertain and
+        // gets no price, but it is not cut up into smaller ones.
+        string Picture(Candidate c) => group.First(r => r.Item.Id == c.Id).Item.Image;
+        var lead = candidates[0].Score - (candidates.Skip(1).FirstOrDefault(c => Picture(c) != Picture(candidates[0]))?.Score ?? 0);
         return w * h == 1 || candidates[0].Score >= Tune.MinimumMultiCellScore && lead >= Tune.MinimumMultiCellMargin
             ? new(x, y, w, h, candidates, candidates[0].Score)
             : null;

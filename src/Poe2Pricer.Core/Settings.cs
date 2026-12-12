@@ -8,7 +8,14 @@ public sealed record Settings
     // null: the current softcore league (first non-HC, non-permanent league on poe.ninja).
     public string? League { get; init; }
     public string ToggleKey { get; init; } = "Alt+F";
-    public string DiagnoseKey { get; init; } = "Alt+Shift+F";
+    // Without Shift: since PoE2 1.0 the game takes Shift, pressed over an open window, for a jump
+    // into that window's search field.
+    public string DiagnoseKey { get; init; } = "Ctrl+Alt+F";
+
+    // Which standard keys the file was written with. 2: since 1.6.0. A file without it still
+    // holds the old standard of the diagnosis key, chosen or not, and gets the new one (Load);
+    // Alt+Shift+F chosen after that stays.
+    public int KeysVersion { get; init; } = 2;
 
     // At a waystone's or tablet's tooltip: its price asked exactly as it is, past the profiles
     // (TooltipGameWindow.Exact).
@@ -162,7 +169,9 @@ public sealed record Settings
         {
             var text = File.ReadAllText(file);
             var settings = JsonSerializer.Deserialize<Settings>(text, JsonFiles.Options) ?? new Settings();
-            return OneExpeditionSwitch(text) is { } both ? settings with { AutoRumours = both, AutoRemnant = both } : settings;
+            if (OneExpeditionSwitch(text) is { } both)
+                settings = settings with { AutoRumours = both, AutoRemnant = both };
+            return WithoutShift(text, settings);
         }
         catch (JsonException)
         {
@@ -196,6 +205,19 @@ public sealed record Settings
             return null;
         var old = node.FirstOrDefault(p => p.Key.Equals("autoExpedition", StringComparison.OrdinalIgnoreCase)).Value;
         return old?.GetValueKind() is JsonValueKind.True or JsonValueKind.False ? old.GetValue<bool>() : null;
+    }
+
+    private const string DiagnoseKeyBefore = "Alt+Shift+F";
+
+    // The old standard of the diagnosis key becomes the new one, in a file from before 1.6.0 and
+    // unless another key is set to that already.
+    private static Settings WithoutShift(string json, Settings s)
+    {
+        string now = new Settings().DiagnoseKey;
+        static bool Same(string? key, string other) => string.Equals(key, other, StringComparison.OrdinalIgnoreCase);
+        bool old = System.Text.Json.Nodes.JsonNode.Parse(json) is System.Text.Json.Nodes.JsonObject node
+            && !node.Any(p => p.Key.Equals(nameof(KeysVersion), StringComparison.OrdinalIgnoreCase));
+        return old && Same(s.DiagnoseKey, DiagnoseKeyBefore) && !Same(s.ToggleKey, now) && !Same(s.ExactKey, now) ? s with { DiagnoseKey = now } : s;
     }
 
     public void Save() => Save(FilePath);

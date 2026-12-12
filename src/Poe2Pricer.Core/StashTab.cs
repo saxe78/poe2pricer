@@ -9,7 +9,8 @@ public sealed record StashTabWindow(string Kind, UiMode Mode, int OffsetX, int O
 // Present: the slot shows the item on the blue cell ground; an empty slot shows a grey
 // silhouette of its item on a dark ground. Name: from the tab's table, else from the symbol
 // comparison (StashIdentifier); null = unknown, no label. Free: a slot that takes any item.
-// Alternatives: items that share the slot (Ritual: Head of the King or Petition Splinter).
+// Alternatives: items that share the slot (none at present; until PoE2 1.0 Head of the King and
+// Petition Splinter on the Ritual tab).
 // Covered: a popup (tooltip, "Inspect" box, the help text over the top row) lies on the slot's
 // lower edge, where its label goes.
 public sealed record StashSlot(int Index, string? Name, Box Bounds, bool Present, double Blue, bool Free = false, string? NamedBy = null, string[]? Alternatives = null, bool Covered = false);
@@ -26,7 +27,9 @@ public sealed class StashTabReader
 {
     private sealed record Region(int X, int Y, int Width, int Height);
 
-    private sealed record SlotSpec(double X, double Y, int W, int H, string? Name, bool Free, string[]? Alternatives);
+    // HiddenEmpty: the game draws the slot, frame and all, only with something in it (game
+    // data, ShowIfEmpty); while empty the tab's own art lies there.
+    private sealed record SlotSpec(double X, double Y, int W, int H, string? Name, bool Free, string[]? Alternatives, bool HiddenEmpty = false);
 
     // Other: one inactive button (Breach, Tablets); Others: several (Socketable has five).
     private sealed record SubtabSpec(Region Active, Region? Other, Region[]? Others);
@@ -175,7 +178,8 @@ public sealed class StashTabReader
     }
 
     // The part of the picture that tells whether a tab is still open and which one: the
-    // tab's area at this window's place and the sub-tab buttons of every tab.
+    // tab's area at this window's place and the sub-tab buttons of every tab; and the tab's
+    // slots, where hints and tooltips are looked for (the Vision Runes lie below the area).
     public Box LookArea(StashTabWindow window)
     {
         var a = layout.TemplateArea;
@@ -184,6 +188,8 @@ public sealed class StashTabReader
             if (tab.Spec.ActiveSubtab is { } sub)
                 foreach (var button in (Region[])[sub.Active, .. sub.Others ?? [sub.Other!]])
                     area = area.Union(new Box(button.X + window.OffsetX, button.Y + window.OffsetY, button.Width, button.Height));
+        foreach (var s in tabs.First(t => t.Spec.Kind == window.Kind).Spec.Slots)
+            area = area.Union(new Box((int)Math.Round(s.X) + window.OffsetX - s.W / 2, (int)Math.Round(s.Y) + window.OffsetY - s.H / 2, s.W, s.H));
         return area;
     }
 
@@ -312,7 +318,7 @@ public sealed class StashTabReader
             int cx = (int)Math.Round(s.X) + window.OffsetX,
                 cy = (int)Math.Round(s.Y) + window.OffsetY;
             var inner = new Rect(cx - s.W / 2 + Tune.SlotInset, cy - s.H / 2 + Tune.SlotInset, s.W - 2 * Tune.SlotInset, s.H - 2 * Tune.SlotInset);
-            var (blue, ground) = RingGround(bgr, inner);
+            var (blue, ground) = RingGround(bgr, inner, red: !s.HiddenEmpty);
             bool present = blue >= Tune.MinimumBlue && Bright(bgr, inner) >= Tune.MinimumBright;
             // The lower side of the ring, where the label goes, and the ring itself, both without
             // the game's lettering (GameText): at a larger UI Text Size the tier mark's backing
@@ -372,7 +378,10 @@ public sealed class StashTabReader
     // Cell ground in the ring along the edge of `area` (ItemGround: blue, red, or green under
     // the mouse — without green the price under the mouse would vanish): its share of the
     // ring and how bright it is (median of the brightest channel).
-    private static (double Share, double Brightness) RingGround(Mat bgr, Rect area)
+    // red: whether the red ground of an item the character cannot use counts. Not in a slot
+    // that is hidden while empty: the red drawing on the Ritual tab's wall passed for a filled
+    // one there (Petition Splinter, 12.12.2026), and currency has no requirements to fail.
+    private static (double Share, double Brightness) RingGround(Mat bgr, Rect area, bool red)
     {
         area = area.Intersect(new Rect(0, 0, bgr.Width, bgr.Height));
         if (area.Width <= 2 * Ring || area.Height <= 2 * Ring)
@@ -386,7 +395,7 @@ public sealed class StashTabReader
                 continue;
             all++;
             var p = bgr.At<Vec3b>(y, x);
-            if (ItemGround.Any(p))
+            if (red ? ItemGround.Any(p) : ItemGround.Blue(p) || ItemGround.Green(p))
                 ground.Add(Math.Max(p.Item0, Math.Max(p.Item1, p.Item2)));
         }
         ground.Sort();
