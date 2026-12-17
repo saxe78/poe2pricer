@@ -32,10 +32,9 @@ Art dazukommt. Das Programm selbst liest nur die fertigen PNG-Dateien; wer es be
 weder das Skript noch dessen Werkzeuge.
 
 Voraussetzungen (auf dem Entwicklungsrechner):
-  - das npm-Paket `pathofexile-dat` (liest die Bundles der Steam-Installation), hier aus der
-    Werkzeugkiste: ~/.claude/tools/poe-dat/node_modules
-  - ImageMagick 7 (`magick`), wandelt die DDS-Dateien des Spiels in PNG
-    (unter Windows: winget install ImageMagick.ImageMagick)
+  - `poe-dat` aus der Werkzeugkiste (~/.claude/tools/poe-dat/poe-dat.mjs), liest die Bundles der
+    Steam-Installation und schneidet die Bilder zu
+  - Pillow (`python3 -m pip install --user pillow`)
 
 Aufruf (aus WSL, im Projektordner):
   tools/tooltip_headers.py [--spiel <Spielordner>] [--ziel data/ui] [--alle]
@@ -47,14 +46,13 @@ Ausmessen, nicht fürs Repository.
 Die Bilder sind Material von Grinding Gear Games.
 """
 import argparse
-import glob
-import json
 import os
 import shutil
-import stat
 import subprocess
 import sys
 import tempfile
+
+from PIL import Image
 
 # Art der Leiste im Spiel → Name der Vorlage (data/ui/tooltip-header-<name>-left|right.png).
 STYLES = {
@@ -79,87 +77,54 @@ CROPPED = {
     "tooltip-header-gem-left.png": ("SmartHover/GemHoverTitle", 30),
 }
 SPRITES = "Art/2DArt/UIImages/InGame/"
-PACKAGE = os.path.expanduser("~/.claude/tools/poe-dat/node_modules/pathofexile-dat/dist/cli/run.js")
-GAME = "/mnt/e/Steam/steamapps/common/Path of Exile 2"
-
-
-def magick():
-    found = shutil.which("magick") or next(iter(sorted(glob.glob("/mnt/c/Program Files/ImageMagick*/magick.exe"), reverse=True)), None)
-    if not found:
-        sys.exit("ImageMagick (magick) not found.")
-    return found
+TOOL = os.path.expanduser("~/.claude/tools/poe-dat/poe-dat.mjs")
 
 
 def export(game, names, work):
-    """pathofexile-dat ruft `magick dds:- -crop … <Ziel>` auf; unter WSL ist das die Windows-
-    Fassung, die den Zielpfad in Windows-Schreibweise braucht."""
-    binary = magick()
-    wrapper = os.path.join(work, "bin", "magick")
-    os.makedirs(os.path.dirname(wrapper))
-    with open(wrapper, "w", encoding="utf-8") as f:
-        if binary.endswith(".exe"):
-            f.write(
-                "#!/bin/bash\n"
-                'args=("$@"); last=$((${#args[@]}-1)); out="${args[$last]}"\n'
-                'mkdir -p "$(dirname "$out")"\n'
-                'args[$last]="$(wslpath -w "$(realpath "$(dirname "$out")")")\\\\$(basename "$out")"\n'
-                f'exec "{binary}" "${{args[@]}}"\n'
-            )
-        else:
-            f.write(f'#!/bin/bash\nexec "{binary}" "$@"\n')
-    os.chmod(wrapper, os.stat(wrapper).st_mode | stat.S_IEXEC)
-    with open(os.path.join(work, "config.json"), "w", encoding="utf-8") as f:
-        json.dump({"steam": game, "translations": ["English"], "tables": [], "files": names}, f)
-    env = dict(os.environ, PATH=os.path.dirname(wrapper) + os.pathsep + os.environ["PATH"])
-    done = subprocess.run(["node", PACKAGE], cwd=work, env=env, capture_output=True, text=True)
+    """Die Bilder (und Dateien) unter ihrem Pfad nach work; ein Bildname wird <name>.png."""
+    spiel = ["--spiel", game] if game else []
+    done = subprocess.run(["node", TOOL, "dateien", work, *names, *spiel], capture_output=True, text=True)
     if done.returncode != 0:
-        sys.exit("pathofexile-dat: " + (done.stderr or done.stdout).strip())
-    return os.path.join(work, "files")
+        sys.exit("poe-dat: " + (done.stderr or done.stdout).strip())
+    return work
 
 
-def native(path):
-    """Pfad, wie ihn das gefundene ImageMagick braucht (unter WSL die Windows-Fassung)."""
-    path = os.path.realpath(path)
-    return subprocess.run(["wslpath", "-w", path], capture_output=True, text=True, check=True).stdout.strip() if magick().endswith(".exe") else path
+def picture(files, sprite):
+    path = os.path.join(files, SPRITES + sprite + ".png")
+    if not os.path.exists(path):
+        sys.exit(f"not delivered: {SPRITES + sprite}")
+    return Image.open(path).convert("RGBA")
 
 
 def compose(files, target):
+    # Bis 12.12.2026 vergrößerte ImageMagick (Catrom), jetzt Pillow: die ausgelieferte Vorlage
+    # stammt noch von dort, eine neue weicht um höchstens 16 Stufen ab (Korrelation .9999,
+    # Tooltip-Tests grün) und steht deshalb nach einem Lauf als geändert im git diff.
     for name, (base, over, factor, x, y) in COMPOSED.items():
-        source = lambda sprite: native(os.path.join(files, (SPRITES + sprite).replace("/", "@") + ".png"))
-        size = f"{factor * 100}%"
-        done = subprocess.run(
-            [magick(), source(base), "-filter", "Catrom", "-resize", size, "(", source(over), "-filter", "Catrom", "-resize", size, ")", "-geometry", f"+{x}+{y}", "-composite", native(target) + (chr(92) if magick().endswith(".exe") else "/") + name],
-            capture_output=True,
-            text=True,
-        )
-        if done.returncode != 0:
-            sys.exit("magick: " + done.stderr.strip())
+        larger = lambda image: image.resize((image.width * factor, image.height * factor), Image.BICUBIC)
+        whole = larger(picture(files, base))
+        whole.alpha_composite(larger(picture(files, over)), (x, y))
+        whole.save(os.path.join(target, name))
 
 
 def crop(files, target):
     for name, (sprite, columns) in CROPPED.items():
-        source = native(os.path.join(files, (SPRITES + sprite).replace("/", "@") + ".png"))
-        done = subprocess.run(
-            [magick(), source, "-crop", f"{columns}x+0+0", "+repage", native(target) + (chr(92) if magick().endswith(".exe") else "/") + name],
-            capture_output=True,
-            text=True,
-        )
-        if done.returncode != 0:
-            sys.exit("magick: " + done.stderr.strip())
+        image = picture(files, sprite)
+        image.crop((0, 0, columns, image.height)).save(os.path.join(target, name))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    parser.add_argument("--spiel", default=os.environ.get("POE2_DIR", GAME))
+    parser.add_argument("--spiel", default=os.environ.get("POE2_DIR"))
     parser.add_argument("--ziel", default="data/ui")
     parser.add_argument("--alle", action="store_true")
     args = parser.parse_args()
-    if not os.path.exists(PACKAGE):
-        sys.exit(f"pathofexile-dat is missing: {PACKAGE}")
+    if not os.path.exists(TOOL):
+        sys.exit(f"poe-dat is missing: {TOOL}")
     with tempfile.TemporaryDirectory() as work:
         if args.alle:
             index = export(args.spiel, ["Art/UIImages1.txt"], os.path.join(work, "index"))
-            with open(os.path.join(index, "Art@UIImages1.txt"), "rb") as f:
+            with open(os.path.join(index, "Art/UIImages1.txt"), "rb") as f:
                 listed = [line.split('"')[1] for line in f.read().decode("utf-16-le").splitlines() if line.startswith('"')]
             names = [n for n in listed if n.startswith(SPRITES + "ItemsHeader") or n.startswith(SPRITES + "RunicItemsHeader") or n.startswith(SPRITES + "HardmodeItemsHeader")]
             names = [n for n in names if n.endswith("Left") or n.endswith("Right")]
@@ -179,7 +144,7 @@ def main():
             compose(files, target)
             crop(files, target)
         for sprite in names:
-            source = os.path.join(files, sprite.replace("/", "@") + ".png")
+            source = os.path.join(files, sprite + ".png")
             if not os.path.exists(source):
                 sys.exit(f"not delivered: {sprite}")
             shutil.copyfile(source, os.path.join(target, rename(sprite)))

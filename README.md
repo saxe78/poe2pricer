@@ -32,9 +32,10 @@ the newest release from github.com.
 - **Rune chain** of the remnants: the rune a row passes on to the later packs of the explosive
   chain gets a dot in the colour of its class (gold: good for the loot) and a ✗ when the chain
   carries it already; the chain, the runes your chosen remnants pass on in this map, stands at
-  the top of the screen. The link is the row you click or confirm; Esc or the cancel button
-  closes the list without one. With a controller, the name and effect of the row's rune stand
-  above the list; the mouse on a chain tile shows the same. A map with several expeditions
+  the top of the screen while the remnant list is open. The link is the row you click or
+  confirm; Esc or the cancel button closes the list without one. With a controller, the name
+  and effect of the row's rune stand above the list; the mouse on a chain tile shows the
+  same. A map with several expeditions
   gets a row per expedition: once the game's explosives counter says all of one are placed,
   its row goes faint with a green check, and the next remnant starts a new row (the counter
   is read at window heights 1080, 1440 and 2160; a logbook is one expedition, one row). The
@@ -102,7 +103,7 @@ under 0.2 div, yellow under 1 div, orange from 1 div; the best item of a window 
 | `…` `–` `⏳` | Waystone or tablet tooltip: the trade site is being asked, has no listing, is busy or not reachable. |
 | dot under a rune | Remnant list: the rune the row passes on, in the colour of its class. Gold: good for the loot (more rarity or more rares). Green: more monsters. Red: harder monsters. White: neither. |
 | red `✗` on a rune | Remnant list: the rune chain carries this rune already, choosing the row carries nothing new. Hollow while the link is provisional. |
-| framed tiles at the top | The rune chain of this map: one tile per rune in the order chosen, framed in the class colour, one row per expedition. A thin frame is a provisional link (neither Esc nor the gamepad could be read). A faint row with a green `✓` is an expedition whose explosives are all placed. The mouse on a tile shows its name and effect. |
+| framed tiles at the top | While the remnant list is open, the rune chain of this map: one tile per rune in the order chosen, framed in the class colour, one row per expedition. A thin frame is a provisional link (neither Esc nor the gamepad could be read). A faint row with a green `✓` is an expedition whose explosives are all placed. The mouse on a tile shows its name and effect. |
 
 ## Download and install
 
@@ -274,7 +275,7 @@ here, about 23,000 lines of C#; the files that talk to the network are
   only" off or on Windows 10, the same area of the screen by GDI) and draws over it. It presses no keys, clicks nothing and touches no other process. It reads two game files: the
   game's own settings file, for the popup size, the text size and the client's language, and
   the game's `logs\Client.txt`, only for the lines that name the area you enter, so that the
-  rune chain can start anew with each map; nothing else of that file is read, kept or sent.
+  rune chain can start anew with each map, and the one that names the game's version; nothing else of that file is read, kept or sent.
 - It sends nothing about you. Its requests go to a fixed set of hosts, all HTTPS: poe.ninja (prices), web.poecdn.com (item art, only paths below that host whatever the
   price answer names), poe.gnejs.app and docs.google.com (rumour ratings; the sheet download is
   redirected to googleusercontent.com), api.github.com and github.com (the update check and the

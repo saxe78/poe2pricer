@@ -24,7 +24,7 @@ dazu:
   tools/tablet_mods.py [--work <ordner>] [--stats <trade-stats.json>]
 
 Wie waystone_mods.py: --work ein Ordner mit fertigem Export (tables/English/*.json,
-files/*.csd), --stats die Antwort der Trade-Seite aus einer Datei.
+files/data/statdescriptions/*.csd), --stats die Antwort der Trade-Seite aus einer Datei.
 """
 import json
 import os

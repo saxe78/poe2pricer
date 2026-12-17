@@ -3,6 +3,14 @@
 All notable changes to poe2pricer, newest first. The release notes on GitHub say the same
 with more words: https://github.com/saxe78/poe2pricer/releases
 
+## 1.6.1 — 2026-12-17
+
+Built and tested against Path of Exile 2 1.0.0.
+
+### Changed
+- Rune chain: the tiles at the top of the screen show only while the remnant list is open, so
+  they no longer cover the life bar of a boss or rare.
+
 ## 1.6.0 — 2026-12-12
 
 Built and tested against Path of Exile 2 1.0.0.

@@ -9,7 +9,7 @@ namespace Poe2Pricer.Core;
 // What the overlay draws now. Screen: the game's part of the screen. Labels and Rumours are in
 // the coordinates of the reference picture (GameView); Scale: screen pixels per pixel of it.
 // Marks: drawn as well, no prices (Picture.Marks); Shown leaves them out. Strip: the rune
-// chain of this map at the top of the screen, with or without a window (OverlayEngine.Standing).
+// chain of this map at the top of the screen, while the remnant list is open (OverlayEngine.Standing).
 public sealed record Scene(Box Screen, Label[] Labels, (Box Panel, RumourLine[] Lines, IslandSummary? Island)? Rumours, double Scale = 1, Label[]? Marks = null, RuneStrip? Strip = null)
 {
     // Everything to draw: the labels, then the marks over them.
@@ -99,8 +99,6 @@ public sealed class OverlayEngine : IDisposable
     private IOpenWindow? open;
     private Label[] lastLabels = [];
     private Label[] lastMarks = [];
-    // Where the game was on the screen when it was last captured: the strip alone stands there.
-    private (Box Screen, double Scale)? standingScreen;
     // The mouse as the last picture saw it, and the game's language: for the tile of the rune
     // chain under the mouse and its caption.
     private (int X, int Y)? pointer;
@@ -191,22 +189,18 @@ public sealed class OverlayEngine : IDisposable
     private async Task ChainChangedAsync()
     {
         if (open is not null)
-        {
             await RebindAsync();
-            return;
-        }
-        if (!busy)
-            Stand();
     }
 
     // The strip at the top of the screen: the runes the chain carries, in the order they were
-    // chosen, each in its class colour.
+    // chosen, each in its class colour. Only while the remnant list is open, where the next rune
+    // is chosen: standing all the time it covered the life bar of bosses and rares (issue #8).
     // With the mouse on a tile, that rune's name and effect in the game's words. Null while the
     // chain is empty — then nothing of it is drawn. width: the reference picture's width, for
     // where the tiles are; null: no mouse looked up.
     private RuneStrip? Standing(double? width = null)
     {
-        if (chain is null || chain.InHaven || RuneStrip.Of(chain.Rows, n => Texts.Get("OverlayRuneChain", n)) is not { } made)
+        if (open?.Window is not RemnantGameWindow || chain is null || chain.InHaven || RuneStrip.Of(chain.Rows, n => Texts.Get("OverlayRuneChain", n)) is not { } made)
             return null;
         var (strip, runes) = made;
         if (width is not { } w || strip.TileAt(pointer, w) is not { } hover)
@@ -265,23 +259,8 @@ public sealed class OverlayEngine : IDisposable
             return;
         pointer = frame.Pointer;
         language = frame.Language;
-        if (Standing() is null)
-            return;
-        if (open is not null && visible && lastScreen is { } b)
+        if (Standing() is not null && visible && lastScreen is { } b)
             Show(new Scene(b, lastLabels, lastRumours, lastScale, lastMarks));
-        else if (open is null)
-            Stand();
-    }
-
-    // With no window open: the strip alone when the chain has links and the game is in front,
-    // else nothing. The strip comes and goes with the automatic scan's turns (ShowAsync).
-    private void Stand()
-    {
-        bool standing = Standing() is not null && !hiddenByKey && screen.InFront;
-        if (standing && standingScreen is { } s)
-            Show(new Scene(s.Screen, [], null, s.Scale));
-        else if (!standing && visible && open is null)
-            HideOverlay();
     }
 
     public void Diagnose(string folder) => Enqueue(() => DiagnoseAsync(folder));
@@ -593,14 +572,11 @@ public sealed class OverlayEngine : IDisposable
             showStarted = total;
             if (frame is not null)
             {
-                standingScreen = (frame.ScreenBounds, frame.Scale);
                 pointer = frame.Pointer;
                 language = frame.Language;
             }
             if (frame is null || found is null)
             {
-                if (quiet && frame is not null && started == generation)
-                    Stand();
                 frame?.Dispose();
                 if (!quiet)
                     Status?.Invoke(new(Texts.Get(frame is null ? "GameNotFound" : "NoWindowDetected")));
@@ -865,12 +841,7 @@ public sealed class OverlayEngine : IDisposable
     private void OnForeground()
     {
         if (open is null)
-        {
-            // The strip alone: it goes with the game; the automatic scan brings it back.
-            if (!screen.InFront && visible)
-                HideOverlay();
             return;
-        }
         if (!screen.InFront)
         {
             if (visible)
@@ -1095,11 +1066,7 @@ public sealed class OverlayEngine : IDisposable
         exactAsked = false;
         follow.Change(Timeout.InfiniteTimeSpan, Timeout.InfiniteTimeSpan);
         glance.Change(Timeout.InfiniteTimeSpan, Timeout.InfiniteTimeSpan);
-        // The strip stays when the chain has links: the window goes, the chain does not.
-        if (Standing() is not null && !hiddenByKey && screen.InFront && standingScreen is { } s)
-            Show(new Scene(s.Screen, [], null, s.Scale));
-        else
-            HideOverlay();
+        HideOverlay();
         open = null;
         // Nothing of this window may come back with a foreground change while the next one is
         // still being labelled (code review).

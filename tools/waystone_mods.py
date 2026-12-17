@@ -19,12 +19,12 @@ Trade-Seite danach filtert. Die Liste entsteht aus drei Quellen, alle von Grindi
     `explicit`, wortgleich.
 
 Dieses Skript läuft nur bei uns, wenn ein Patch die Mods ändert. Voraussetzungen wie in
-tooltip_headers.py: `pathofexile-dat` aus der Werkzeugkiste, die Steam-Installation von PoE 2,
+tooltip_headers.py: `poe-dat` aus der Werkzeugkiste, die Steam-Installation von PoE 2,
 Netz für die Trade-Kennungen. Spieldaten selbst wandern nicht ins Repository, nur die Liste.
 
   tools/waystone_mods.py [--work <ordner>] [--stats <trade-stats.json>]
 
---work: ein Ordner mit fertigem Export (tables/English/*.json, files/…csd) aus einem früheren
+--work: ein Ordner mit fertigem Export (tables/English/*.json, files/data/statdescriptions/*.csd) aus einem früheren
 Lauf, statt die Bundles neu zu lesen. --stats: die Antwort der Trade-Seite aus einer Datei.
 """
 import json
@@ -36,8 +36,7 @@ import tempfile
 import urllib.request
 from collections import defaultdict
 
-PACKAGE = os.path.expanduser("~/.claude/tools/poe-dat/node_modules/pathofexile-dat/dist/cli/run.js")
-GAME = "/mnt/e/Steam/steamapps/common/Path of Exile 2"
+TOOL = os.path.expanduser("~/.claude/tools/poe-dat/poe-dat.mjs")
 CSD = "data/statdescriptions/stat_descriptions.csd"
 TRADE_STATS = "https://www.pathofexile.com/api/trade2/data/stats"
 TARGET = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "waystones", "mods.json")
@@ -52,14 +51,18 @@ AREA = 6
 PREFIX, SUFFIX = 1, 2
 
 
-def export(work, files=(CSD,), tables=TABLES):
-    config = {"steam": GAME, "translations": ["English", "German"], "files": list(files),
-              "tables": [{"name": n, "columns": c} for n, c in tables.items()]}
-    with open(os.path.join(work, "config.json"), "w", encoding="utf-8") as f:
-        json.dump(config, f)
-    done = subprocess.run(["node", PACKAGE], cwd=work, capture_output=True, text=True)
+def poe_dat(*args):
+    """Der Aufruf des Werkzeugs, nicht des Pakets dahinter: dessen Datei-Export bricht seit
+    PoE2 1.0 an einer Sprite-Liste ab, die es im Spiel nicht mehr gibt (12.12.2026)."""
+    done = subprocess.run(["node", TOOL, *args], capture_output=True, text=True)
     if done.returncode != 0:
-        sys.exit("pathofexile-dat: " + (done.stderr or done.stdout).strip())
+        sys.exit("poe-dat: " + (done.stderr or done.stdout).strip())
+
+
+def export(work, files=(CSD,), tables=TABLES):
+    poe_dat("export", os.path.join(work, "tables"), "--sprache", "English", "--sprache", "German",
+            *(f"{name}:{','.join(columns)}" for name, columns in tables.items()))
+    poe_dat("dateien", os.path.join(work, "files"), *files)
 
 
 def table(work, name, language="English"):
@@ -73,7 +76,7 @@ def descriptions(work, csd=CSD, language=None):
     language: die Zeilen dieser Sprache (`lang "German"`-Block nach den englischen); ein Stat
     ohne solchen Block fehlt dann. Der deutsche Client zeigt die deutschen Zeilen, und der
     Tooltip wird an ihnen gelesen (21.10.2026)."""
-    with open(os.path.join(work, "files", csd.replace("/", "@")), "rb") as f:
+    with open(os.path.join(work, "files", csd), "rb") as f:
         text = f.read().decode("utf-16").replace("\r", "")
     lines = text.split("\n")
     found = {}
