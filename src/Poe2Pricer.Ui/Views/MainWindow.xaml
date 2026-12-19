@@ -302,6 +302,7 @@
                 <ColumnDefinition Width="Auto"/>
               </Grid.ColumnDefinitions>
               <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/> <!-- League and capture -->
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
@@ -329,6 +330,14 @@
                 <ComboBox Width="80" Margin="8,0,0,0" ItemsSource="{Binding Units}" SelectedItem="{Binding Unit}"/>
                 <ContentControl Style="{StaticResource InfoIcon}"
                                 ToolTip="{views:Text TipFloor}"/>
+              </StackPanel>
+              <StackPanel Grid.Row="3" Grid.Column="1" Style="{StaticResource Row}">
+                <CheckBox x:Name="highlightDefer" Content="{views:Text HighlightDefer}"
+                          IsChecked="{Binding HighlightDefer}" Style="{StaticResource Check}"/>
+                <TextBox x:Name="deferAbove" Width="62" Margin="8,0,0,0" Style="{StaticResource Input}"
+                         Text="{Binding DeferAbove, UpdateSourceTrigger=PropertyChanged}" views:Field.Invalid="{Binding DeferInvalid}"/>
+                <TextBlock Text="ex" Margin="5,0,0,0" Style="{StaticResource RowText}"/>
+                <ContentControl Style="{StaticResource InfoIcon}" ToolTip="{views:Text TipDefer}"/>
               </StackPanel>
               <StackPanel Grid.Row="1" Grid.Column="1" Style="{StaticResource Row}">
                 <CheckBox Content="{views:Text LiveTradePrice}" IsChecked="{Binding LiveTradePrice}" Style="{StaticResource Check}"/>

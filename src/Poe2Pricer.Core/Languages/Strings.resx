@@ -116,6 +116,15 @@
   <data name="CloseHint" xml:space="preserve">
     <value>Closing the window minimizes to tray. Use Exit to quit.</value>
   </data>
+  <data name="HighlightDefer" xml:space="preserve">
+    <value>Ritual outline above</value>
+  </data>
+  <data name="TipDefer" xml:space="preserve">
+    <value>A green outline marks Ritual rewards above this value in Exalted Orbs. The comparison uses the league rate before rounding. You still defer items manually.</value>
+  </data>
+  <data name="InvalidDefer" xml:space="preserve">
+    <value>Enter a Ritual threshold of zero or more in Exalted Orbs.</value>
+  </data>
   <data name="TipFloor" xml:space="preserve">
     <value>Applies to Favours, Remnant rewards (value of the whole row) and stash tabs (price per item). Below the threshold, Favours and stash items show a grey "&lt;"; Remnants show nothing. Does not affect the green top-price highlight.</value>
   </data>

@@ -28,7 +28,8 @@ public sealed record Label(
     // Bounds' width), framed in the Frame colour — the effect of the row the controller's cursor
     // is on.
     [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] string? Frame = null,
-    [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] string? Caption = null
+    [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] string? Caption = null,
+    [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)] bool Defer = false
 );
 
 public static class Labels
@@ -188,7 +189,12 @@ public static class Labels
         return labels.ToArray();
     }
 
-    public static Label[] For(IEnumerable<ItemMatch> items, PriceBook prices, decimal floorDivine, string unit = "ex")
+    // Ritual: the outline uses the full quote in ex, independent of how the price is written.
+    public static Label[] For(IEnumerable<ItemMatch> items, PriceBook prices, Settings settings) =>
+        For(items, prices, FloorInDivine(settings.FloorValue, settings.FloorUnit, prices), settings.PriceUnit,
+            settings.HighlightDefer ? settings.DeferAboveExalted : null);
+
+    public static Label[] For(IEnumerable<ItemMatch> items, PriceBook prices, decimal floorDivine, string unit = "ex", decimal? deferAbove = null)
     {
         var labels = new List<(Label Label, decimal Divine)>();
         foreach (var item in items)
@@ -206,13 +212,14 @@ public static class Labels
                 labels.Add((new(item.Bounds, null, "?", "ex", Tier.Normal, false), -1));
                 continue;
             }
+            bool defer = deferAbove is { } threshold && price.Exalted > threshold;
             // Below the floor: "<" (recognised, cheap); not competing for the top price.
             if (BelowFloor(price, floorDivine, unit))
             {
-                labels.Add((new(item.Bounds, null, "<", "ex", Tier.Low, false), -1));
+                labels.Add((new(item.Bounds, null, "<", "ex", Tier.Low, false, Defer: defer), -1));
                 continue;
             }
-            labels.Add((new(item.Bounds, price.TextIn(unit), null, price.UnitIn(unit), TierOf(price.Divine), false), price.Divine));
+            labels.Add((new(item.Bounds, price.TextIn(unit), null, price.UnitIn(unit), TierOf(price.Divine), false, Defer: defer), price.Divine));
         }
         // All items at the top price are green (several copies of one omen are common), also a
         // single one.
