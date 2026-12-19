@@ -31,6 +31,10 @@
         <MenuItem Header="{views:Text Copy}" Click="CopyText"/>
       </ContextMenu>
 
+      <DataTemplate x:Key="IconSize">
+        <TextBlock Text="{Binding StringFormat={}{0}%}"/>
+      </DataTemplate>
+
       <!-- A language of the window: its flag, drawn here (Windows has no flag symbols in its
            fonts), and its country code. English is the flag of the United Kingdom, the
            language's home, simplified to what 24 × 12 can show. -->
@@ -305,6 +309,8 @@
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
               </Grid.RowDefinitions>
               <!-- The league as a row like the two below it (caption, list in the field column,
                    the refresh as the small arrow where the info marks stand), 23.10.2026. -->
@@ -337,6 +343,20 @@
               <StackPanel Grid.Row="2" Grid.Column="1" Style="{StaticResource Row}">
                 <CheckBox Content="{views:Text TradeInPerson}" IsChecked="{Binding TradeInPerson}" Style="{StaticResource Check}"/>
                 <ContentControl Style="{StaticResource InfoIcon}" ToolTip="{views:Text TipTradeInPerson}"/>
+              </StackPanel>
+              <StackPanel Grid.Row="3" Grid.Column="0" Style="{StaticResource Row}">
+                <TextBlock Text="{views:Text CurrencyIconSize}" Style="{StaticResource RowCaption}"/>
+                <ComboBox x:Name="currencySize" Width="158" ItemsSource="{Binding IconSizes}"
+                          SelectedItem="{Binding CurrencyIconSize}" ItemTemplate="{StaticResource IconSize}"/>
+              </StackPanel>
+              <StackPanel Grid.Row="4" Grid.Column="0" Style="{StaticResource Row}">
+                <TextBlock Text="{views:Text DivineIconSize}" Style="{StaticResource RowCaption}"/>
+                <ComboBox x:Name="divineSize" Width="158" ItemsSource="{Binding IconSizes}"
+                          SelectedItem="{Binding DivineIconSize}" ItemTemplate="{StaticResource IconSize}"/>
+              </StackPanel>
+              <StackPanel Grid.Row="4" Grid.Column="1" Style="{StaticResource Row}">
+                <CheckBox x:Name="divineBorder" Content="{views:Text DivineIconBorder}"
+                          IsChecked="{Binding DivineIconBorder}" Style="{StaticResource Check}"/>
               </StackPanel>
             </Grid>
           </GroupBox>

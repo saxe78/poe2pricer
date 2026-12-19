@@ -77,6 +77,15 @@
   <data name="PricesIn" xml:space="preserve">
     <value>Prices in</value>
   </data>
+  <data name="CurrencyIconSize" xml:space="preserve">
+    <value>Exalted / Chaos icon</value>
+  </data>
+  <data name="DivineIconSize" xml:space="preserve">
+    <value>Divine icon</value>
+  </data>
+  <data name="DivineIconBorder" xml:space="preserve">
+    <value>Red border around Divine Orbs</value>
+  </data>
   <data name="TipPriceUnit" xml:space="preserve">
     <value>The unit prices are written in: Exalted or Chaos Orbs. From one Divine Orb on they are always in Divine. The price floor above has its own unit.</value>
   </data>

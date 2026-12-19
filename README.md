@@ -163,6 +163,10 @@ resets the program.
   in the settings, its price stands at the title bar after a moment (the marks are explained
   under Features). The search text of the tab goes into the search box of the stash tab and
   highlights the items that match the profile.
+- In Settings you can enlarge the Exalted and Chaos icons together and the Divine icon
+  separately. Both start at 100% (20 px). At 175% the icon covers a quarter of a regular
+  slot. Small slots and list rows limit the size. You can also give Divine Orbs a red
+  border at any size. Save to apply the changes.
 - "Refresh prices" and "Exit" are in the settings window.
 
 All three keys can be changed in the settings window.

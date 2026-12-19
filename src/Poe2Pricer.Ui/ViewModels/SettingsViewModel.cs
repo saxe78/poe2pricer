@@ -49,6 +49,9 @@ public sealed class SettingsViewModel : ObservableObject
     private string floor;
     private string? unit;
     private string priceUnit;
+    private int currencyIconSize;
+    private int divineIconSize;
+    private bool divineIconBorder;
     private bool startWithWindows;
     private bool extendedDiagnostics;
     private bool tradeInPerson;
@@ -81,6 +84,9 @@ public sealed class SettingsViewModel : ObservableObject
         // A saved unit the list does not know is shown as none and saved as "ex".
         unit = Units.Contains(settings.FloorUnit) ? settings.FloorUnit : null;
         priceUnit = PriceUnits.Contains(settings.PriceUnit) ? settings.PriceUnit : "ex";
+        currencyIconSize = settings.CurrencyIconSize;
+        divineIconSize = settings.DivineIconSize;
+        divineIconBorder = settings.DivineIconBorder;
         Switches = AutoSwitch.All.Select(a => new AutoSwitchViewModel(a, a.Get(settings))).ToArray();
         startWithWindows = settings.StartWithWindows;
         extendedDiagnostics = settings.ExtendedDiagnostics;
@@ -231,6 +237,26 @@ public sealed class SettingsViewModel : ObservableObject
     {
         get => priceUnit;
         set => SetProperty(ref priceUnit, value);
+    }
+
+    public IReadOnlyList<int> IconSizes => Settings.IconSizes;
+
+    public int CurrencyIconSize
+    {
+        get => currencyIconSize;
+        set => SetProperty(ref currencyIconSize, value);
+    }
+
+    public int DivineIconSize
+    {
+        get => divineIconSize;
+        set => SetProperty(ref divineIconSize, value);
+    }
+
+    public bool DivineIconBorder
+    {
+        get => divineIconBorder;
+        set => SetProperty(ref divineIconBorder, value);
     }
 
     public bool StartWithWindows
@@ -464,6 +490,9 @@ public sealed class SettingsViewModel : ObservableObject
             FloorValue = floorValue,
             FloorUnit = Unit ?? "ex",
             PriceUnit = PriceUnit,
+            CurrencyIconSize = CurrencyIconSize,
+            DivineIconSize = DivineIconSize,
+            DivineIconBorder = DivineIconBorder,
             StartWithWindows = StartWithWindows,
             ExtendedDiagnostics = ExtendedDiagnostics,
             TradeInPerson = TradeInPerson,
