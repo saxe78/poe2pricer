@@ -184,12 +184,24 @@ public sealed class CellMemory
             var like = Place(other);
             int w = Math.Min(at.Width, like.Width),
                 h = Math.Min(at.Height, like.Height);
-            var deviations = new int[w * h];
-            for (int y = 0; y < h; y++)
-            for (int x = 0; x < w; x++)
-                deviations[y * w + x] = Math.Abs(now.Pixels[(at.Top + y) * now.Width + at.Left + x] - pixels[(like.Top + y) * now.Width + like.Left + x]);
+            // A dark tooltip can be as dark as the empty tile. Require the tile's
+            // ornament too, ignoring the grid lines common to both pictures.
+            int inset = Math.Min(w, h) / 10;
+            int length = (w - inset * 2) * (h - inset * 2);
+            var deviations = new int[length];
+            var seen = new byte[length];
+            var empty = new byte[length];
+            int n = 0;
+            for (int y = inset; y < h - inset; y++)
+            for (int x = inset; x < w - inset; x++)
+            {
+                seen[n] = now.Pixels[(at.Top + y) * now.Width + at.Left + x];
+                empty[n] = pixels[(like.Top + y) * now.Width + like.Left + x];
+                deviations[n] = Math.Abs(seen[n] - empty[n]);
+                n++;
+            }
             Array.Sort(deviations);
-            if (deviations[deviations.Length / 2] <= Tune.EmptyDeviation)
+            if (deviations[length / 2] <= Tune.EmptyDeviation && !CellLook.Between(empty, seen).Replaced)
                 return true;
         }
         return false;

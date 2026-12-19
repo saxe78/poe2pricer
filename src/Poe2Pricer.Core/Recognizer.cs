@@ -168,7 +168,7 @@ public sealed class Recognizer
         return mask;
     }
 
-    public Recognition Recognize(Mat bgr, FavoursGrid grid)
+    public Recognition Recognize(Mat bgr, FavoursGrid grid, RarityCorners? corners = null)
     {
         var watch = Stopwatch.StartNew();
         var c = grid.CellSize;
@@ -211,24 +211,24 @@ public sealed class Recognizer
             for (int dy = 0; dy < p.H; dy++)
             for (int dx = 0; dx < p.W; dx++)
                 used[p.Y + dy, p.X + dx] = true;
-            var item = byId[p.Candidates[0].Id];
-            // Score is similarity, not a calibrated probability.
-            var margin = p.Candidates.Length > 1 ? p.Score - p.Candidates[1].Score : 1;
-            items.Add(
-                new(
-                    p.X,
-                    p.Y,
-                    p.W,
-                    p.H,
-                    FavoursLocator.CellBox(grid, p.X, p.Y, p.W, p.H),
-                    item.Id,
-                    item.NameEn,
-                    p.Score,
-                    p.Score < Tune.MinimumScore || margin < Tune.MinimumMargin,
-                    p.Candidates
-                )
-            );
+            var item = Match(grid, p);
+            if (item.Uncertain && p.Score >= Tune.MinimumMultiCellScore && p.W == 1 && p.H == 1
+                && p.Candidates.Length > 1 && p.Candidates.Take(2).All(c => c.Id.StartsWith("Omen_")))
+                item = Align(bgr, grid, item, groups.First(g => g.Key == (1, 1)));
+            items.Add(item);
         }
+        if (corners is not null)
+            foreach (var (x, y, height) in corners.Weapons(bgr, items).ToArray())
+            {
+                var group = groups.FirstOrDefault(g => g.Key == (1, height));
+                if (group is null)
+                    continue;
+                // The ornaments establish the slot, not the name. Never price a piece of it
+                // when even the unobstructed ends cannot settle the match.
+                var match = Propose(bgr, grid, x, y, group, ends: true);
+                items.RemoveAll(i => i.Column == x && i.Row >= y && i.Row < y + height);
+                items.Add(Match(grid, match ?? new Proposal(x, y, 1, height, [], 0)));
+            }
         int unassigned = 0;
         for (int y = 0; y < Rows; y++)
         for (int x = 0; x < Columns; x++)
@@ -237,14 +237,54 @@ public sealed class Recognizer
         return new(grid, items.OrderBy(i => i.Row).ThenBy(i => i.Column).ToArray(), unassigned, watch.Elapsed.TotalMilliseconds);
     }
 
-    private static Proposal? Propose(Mat bgr, FavoursGrid grid, int x, int y, IGrouping<(int, int), Reference> group)
+    // Rounding a scaled cell by one pixel can hide the spark colour that separates two
+    // omens. Keep the original bounds. Only accept two independent directions agreeing
+    // on the original winner at the usual margin and with no confident contradiction.
+    private static ItemMatch Align(Mat bgr, FavoursGrid grid, ItemMatch item, IGrouping<(int, int), Reference> group)
+    {
+        int votes = 0;
+        var best = item;
+        foreach (var (dx, dy) in new[] { (-1, 0), (1, 0), (0, -1), (0, 1) })
+        {
+            var bounds = grid.Bounds;
+            var shifted = grid with { Bounds = bounds with { X = bounds.X + dx, Y = bounds.Y + dy } };
+            if (!Within(FavoursLocator.CellBox(shifted, item.Column, item.Row, 1, 1), bgr)
+                || Propose(bgr, shifted, item.Column, item.Row, group) is not { } proposal)
+                continue;
+            var match = Match(grid, proposal);
+            if (match.Uncertain || match.Score < Tune.LearnedMinimumScore)
+                continue;
+            if (match.CatalogId != item.CatalogId)
+                return item;
+            votes++;
+            if (best.Uncertain || match.Score > best.Score)
+                best = match;
+        }
+        return votes >= 2 ? best : item;
+    }
+
+    private static ItemMatch Match(FavoursGrid grid, Proposal p)
+    {
+        var best = p.Candidates.FirstOrDefault();
+        // Score is similarity, not a calibrated probability.
+        var margin = p.Candidates.Length > 1 ? p.Score - p.Candidates[1].Score : 1;
+        return new(
+            p.X, p.Y, p.W, p.H,
+            FavoursLocator.CellBox(grid, p.X, p.Y, p.W, p.H),
+            best?.Id, best?.Name ?? "", p.Score,
+            best is null || p.Score < Tune.MinimumScore || margin < Tune.MinimumMargin,
+            p.Candidates
+        );
+    }
+
+    private static Proposal? Propose(Mat bgr, FavoursGrid grid, int x, int y, IGrouping<(int, int), Reference> group, bool ends = false)
     {
         var (w, h) = group.Key;
         var box = FavoursLocator.CellBox(grid, x, y, w, h);
         using var roi = new Mat(bgr, box.Rect());
         var (g, e) = Describe(roi);
         var color = ColorPixels(roi);
-        var scored = group.Select(r => (Reference: r, Score: Score(r, g, e, color))).ToArray();
+        var scored = group.Select(r => (Reference: r, Score: Score(ends ? Ends(r) : r, g, e, color))).ToArray();
         var learned = scored
             .Where(r => r.Reference.Trained)
             .GroupBy(r => r.Reference.Item.Id)
@@ -335,6 +375,14 @@ public sealed class Recognizer
         }
         double n = Math.Ceiling(crop.Rows / 2.0) * Math.Ceiling(crop.Cols / 2.0);
         return blue / n > Tune.BlueShare || red / n > Tune.RedShare || green / n > Tune.GreenShare || bright / n > Tune.BrightShare;
+    }
+
+    // Compare the outer quarters, clear of sockets and their rims. Never alter shared templates.
+    private static Reference Ends(Reference reference)
+    {
+        var mask = reference.Mask.ToArray();
+        Array.Clear(mask, mask.Length / 4, mask.Length / 2);
+        return reference with { Mask = mask };
     }
 
     private static double Score(Reference reference, float[] gray, float[] edge, float[] color)
