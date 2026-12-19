@@ -25,7 +25,10 @@ the newest release from github.com.
 ### In the game
 
 - **Ritual window** (Favours): a price at every item in the grid, the best one marked. Items
-  under a tooltip or a notification are left alone until it is gone.
+  under a tooltip or a notification are left alone until it is gone. A green outline marks
+  each reward worth more than 20 Exalted Orbs. In Settings, change **Ritual outline above**
+  or untick it to turn the outline off. The comparison uses the league's exchange rate before
+  rounding, even for prices in Chaos or Divine Orbs. You still defer items manually.
 - **Expedition remnant list** (Runeshape Combinations): a price at every reward row, with the
   stack ("3x Exalted Orb" is priced as three), and an arrow to the best reward when it is
   scrolled out of view. Skill rows ("Skill Level 20: …") have no market and get none.

@@ -19,6 +19,7 @@ public sealed class LabelLayer : FrameworkElement
     private static readonly Brush LightPlate = Frozen(new SolidColorBrush(Color.FromArgb(235, 240, 234, 220)));
     private static readonly Brush Unique = Frozen(new SolidColorBrush(Color.FromRgb(223, 142, 60)));
     private static readonly Pen Outline = new(Brushes.Black, 2) { LineJoin = PenLineJoin.Round };
+    private static readonly Pen DeferBorder = FrozenPen(Color.FromRgb(44, 255, 94), 3);
     private static readonly Typeface Face = new(new FontFamily("Segoe UI"), FontStyles.Normal, FontWeights.Bold, FontStretches.Normal);
 
     public Label[] Labels { get; set; } = [];
@@ -94,6 +95,12 @@ public sealed class LabelLayer : FrameworkElement
             {
                 DrawRow(dc, l);
                 continue;
+            }
+            if (l.Defer)
+            {
+                // Inset the stroke so neighbouring rewards keep their own edges.
+                double line = DeferBorder.Thickness;
+                dc.DrawRectangle(null, DeferBorder, new Rect(b.X + line / 2, b.Y + line / 2, b.Width - line, b.Height - line));
             }
             if (l.Mark is "<" or "?")
             {
