@@ -295,6 +295,11 @@ public static class Tuning
         // .79–.88. Nothing in between.
         public const double Minimum = .66;
 
+        // Only when paired with a strong opposite corner. A partly hidden bottom
+        // ornament on a narrow weapon measured .62, its intact top corner .90.
+        public const double Strong = .85;
+        public const double Paired = .60;
+
         // What the catalog calls everything that is no unique.
         public const string CurrencyKind = "currency";
     }

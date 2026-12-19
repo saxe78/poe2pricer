@@ -79,7 +79,7 @@ public sealed class Pipeline : IDisposable
     }
 
     // The grid is known already: the window stays where it was read (FavoursGameWindow).
-    public Recognition Scan(Mat frame, FavoursGrid grid) => Corners.Unmask(frame, Groups.MarkGreyed(frame, Recognizer.Recognize(frame, grid)));
+    public Recognition Scan(Mat frame, FavoursGrid grid) => Corners.Unmask(frame, Groups.MarkGreyed(frame, Recognizer.Recognize(frame, grid, Corners)));
 
     public void Dispose()
     {

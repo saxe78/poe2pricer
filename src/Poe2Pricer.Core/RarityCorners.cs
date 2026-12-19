@@ -90,6 +90,37 @@ public sealed class RarityCorners
     // A cell with the ornament at either corner.
     public bool At(Mat bgr, Box cell) => TopLeft(bgr, cell) >= Tune.Minimum || BottomRight(bgr, cell) >= Tune.Minimum;
 
+    // A socket can split a narrow weapon into apparent single items. Only pair a lone
+    // opening corner with a lone closing one. Gaps, other corners and already recognised
+    // multi-cell neighbours break the run.
+    public IEnumerable<(int X, int Y, int Height)> Weapons(Mat bgr, IEnumerable<ItemMatch> items)
+    {
+        foreach (var column in items.Where(i => i.Columns == 1 && i.Rows == 1).GroupBy(i => i.Column))
+        {
+            int? start = null;
+            double opening = 0;
+            int previous = -1;
+            foreach (var item in column.OrderBy(i => i.Row))
+            {
+                if (item.Row != previous + 1)
+                    start = null;
+                previous = item.Row;
+                double top = TopLeft(bgr, item.Bounds);
+                if (top >= Tune.Minimum)
+                {
+                    start = item.Row;
+                    opening = top;
+                }
+                if (start is not { } row || BottomRight(bgr, item.Bounds) < (opening >= Tune.Strong ? Tune.Paired : Tune.Minimum))
+                    continue;
+                int height = item.Row - row + 1;
+                if (height is 3 or 4)
+                    yield return (item.Column, row, height);
+                start = null;
+            }
+        }
+    }
+
     // The correlation of the ornament's points with the picture under them, at the best of
     // the places around (x, y). Counted by hand: OpenCV's masked comparison takes seven times
     // as long for these few points (measured: 0.45 ms per item for both corners against

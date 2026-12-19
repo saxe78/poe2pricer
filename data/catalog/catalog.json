@@ -1,5 +1,5 @@
 {
-  "version": "4711a4e4a84a5630",
+  "version": "b425531224332694",
   "retrievedAt": "2026-12-12T06:53:05.681783+00:00",
   "items": [
     {
@@ -11297,6 +11297,19 @@
       "source": "poe.ninja UniqueArmours (Forbidden Rites)",
       "imageSource": "https://cdn.poe2db.tw/image/Art/2DItems/Quivers/Uniques/PerandusTurnstile.webp",
       "art": "2DItems/Quivers/Uniques/PerandusTurnstile",
+      "maxStackSize": null
+    },
+    {
+      "id": "Caged_Mammoth",
+      "nameEn": "Caged Mammoth",
+      "nameKo": null,
+      "kind": "unique",
+      "image": "images/2b1aceefbb59a77203a54399.png",
+      "width": 2,
+      "height": 2,
+      "source": "poe.ninja UniqueArmours (Conquerors of Wraeclast)",
+      "imageSource": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9HbG92ZXMvQmFzZXR5cGVzL0dsb3Zlc1N0cjA3IiwidyI6MiwiaCI6Miwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/92aa3d93b7/GlovesStr07.png",
+      "art": "2DItems/Armours/Gloves/Basetypes/GlovesStr07",
       "maxStackSize": null
     },
     {
