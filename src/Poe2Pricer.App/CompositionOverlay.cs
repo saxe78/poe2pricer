@@ -24,7 +24,7 @@ namespace Poe2Pricer.App;
 // UI thread, whose message loop (WPF's) serves this window too; ExcludeFromCapture from any.
 public sealed unsafe class CompositionOverlay : IOverlay, IDisposable
 {
-    private readonly LabelLayer layer = new();
+    private readonly LabelLayer layer;
     private readonly nint hwnd;
     private bool visible;
     private bool excluded = true;
@@ -42,12 +42,10 @@ public sealed unsafe class CompositionOverlay : IOverlay, IDisposable
     // timed: whether extended diagnostics are on (Settings.ExtendedDiagnostics, as last saved);
     // then one log line per Tuning.Control.DiagnosticsEvery pictures with the time a picture
     // takes (Measured).
-    public CompositionOverlay(ImageSource? divine, ImageSource? exalted, ImageSource? chaos, Func<bool> timed)
+    public CompositionOverlay(LabelLayer layer, Func<bool> timed)
     {
         this.timed = timed;
-        layer.Divine = divine;
-        layer.Exalted = exalted;
-        layer.Chaos = chaos;
+        this.layer = layer;
         hwnd = CreateWindow();
         try
         {

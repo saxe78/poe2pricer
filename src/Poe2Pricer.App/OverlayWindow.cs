@@ -18,11 +18,11 @@ namespace Poe2Pricer.App;
 // Window styles as in Dev-Jahn/poe2-ritual-checker Overlay.cs (MIT).
 public sealed class OverlayWindow : Window, IOverlay
 {
-    private readonly LabelLayer layer = new();
+    private readonly LabelLayer layer;
     private bool excluded = true;
     private nint hwnd;
 
-    public OverlayWindow(ImageSource? divine, ImageSource? exalted, ImageSource? chaos)
+    public OverlayWindow(LabelLayer layer)
     {
         WindowStyle = WindowStyle.None;
         AllowsTransparency = true;
@@ -32,9 +32,7 @@ public sealed class OverlayWindow : Window, IOverlay
         Topmost = true;
         IsHitTestVisible = false;
         Content = layer;
-        layer.Divine = divine;
-        layer.Exalted = exalted;
-        layer.Chaos = chaos;
+        this.layer = layer;
         SourceInitialized += (_, _) =>
         {
             var hwnd = new WindowInteropHelper(this).Handle;

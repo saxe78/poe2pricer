@@ -72,6 +72,15 @@
   <data name="PricesIn" xml:space="preserve">
     <value>Валюта цен</value>
   </data>
+  <data name="CurrencyIconSize" xml:space="preserve">
+    <value>Иконка Exalted / Chaos</value>
+  </data>
+  <data name="DivineIconSize" xml:space="preserve">
+    <value>Иконка Divine</value>
+  </data>
+  <data name="DivineIconBorder" xml:space="preserve">
+    <value>Красная рамка у Divine</value>
+  </data>
   <data name="TipPriceUnit" xml:space="preserve">
     <value>Цены отображаются в сферах возвышения или хаоса. Начиная с одной божественной сферы — всегда в божественных сферах. У порога цены выше своя валюта.</value>
   </data>

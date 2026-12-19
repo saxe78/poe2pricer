@@ -1,4 +1,3 @@
-using System.Windows.Media;
 using Poe2Pricer.Core;
 using Poe2Pricer.Core.Runes;
 using Poe2Pricer.Core.Market;
@@ -10,18 +9,18 @@ namespace Poe2Pricer.App;
 public static class Overlays
 {
     // timed: see CompositionOverlay (the WPF window is not timed).
-    public static IOverlay Create(ImageSource? divine, ImageSource? exalted, ImageSource? chaos, Func<bool> timed)
+    public static IOverlay Create(LabelLayer layer, Func<bool> timed)
     {
         try
         {
-            var composition = new CompositionOverlay(divine, exalted, chaos, timed);
+            var composition = new CompositionOverlay(layer, timed);
             FileLog.Write("Overlay: composition window");
-            return new Guarded(composition, () => new OverlayWindow(divine, exalted, chaos));
+            return new Guarded(composition, () => new OverlayWindow(layer));
         }
         catch (Exception e)
         {
             FileLog.Write($"Overlay: composition window not available ({e.Message}), WPF window");
-            return new OverlayWindow(divine, exalted, chaos);
+            return new OverlayWindow(layer);
         }
     }
 

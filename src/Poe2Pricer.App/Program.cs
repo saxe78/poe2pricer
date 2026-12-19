@@ -182,7 +182,14 @@ public static class Program
         // The settings as they were last saved, for what asks them at the moment (the overlay's
         // timing, which listings count at the trade site).
         var savedSettings = settings;
-        var overlay = Overlays.Create(Orb("Divine_Orb"), Orb("Exalted_Orb"), Orb("Chaos_Orb"), () => savedSettings.ExtendedDiagnostics);
+        var layer = new LabelLayer
+        {
+            Options = settings,
+            Divine = Orb("Divine_Orb"),
+            Exalted = Orb("Exalted_Orb"),
+            Chaos = Orb("Chaos_Orb"),
+        };
+        var overlay = Overlays.Create(layer, () => savedSettings.ExtendedDiagnostics);
         var gameConfig = new GameConfig(settings.GameConfigFile);
         using var screen = new WindowsGameScreen(gameConfig);
         using var prices = new NinjaPrices(settings);
@@ -504,6 +511,7 @@ public static class Program
         model.Settings.Saved += s =>
         {
             Texts.Language = s.Language;
+            layer.Options = s;
             gameConfig.Use(s.GameConfigFile);
             engine.Apply(s);
             ApplyCapture(s);
@@ -833,7 +841,7 @@ public static class Program
 
         var background = new BitmapImage(new Uri(Path.GetFullPath(input)));
         // Drawn onto the picture as it is: at the game's part of it, at the picture's scale.
-        var layer = new LabelLayer { Labels = labels, Divine = divine, Exalted = exalted, Chaos = chaos, Rumours = rumours, PixelScale = shot.Scale, Origin = new System.Windows.Point(shot.ScreenBounds.X, shot.ScreenBounds.Y) };
+        var layer = new LabelLayer { Options = settings, Labels = labels, Divine = divine, Exalted = exalted, Chaos = chaos, Rumours = rumours, PixelScale = shot.Scale, Origin = new System.Windows.Point(shot.ScreenBounds.X, shot.ScreenBounds.Y) };
         // The rune chain's strip as the overlay draws it (OverlayEngine.Standing).
         if (RuneStrip.Of(chain.Rows, n => Texts.Get("OverlayRuneChain", n)) is { } made)
         {

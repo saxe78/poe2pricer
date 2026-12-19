@@ -65,6 +65,12 @@ public sealed record Settings
     // then the unit traders use (asked for on reddit, 19.10.2026).
     public string PriceUnit { get; init; } = "ex";
 
+    // Percent of the original 20 px icon in a regular slot.
+    public static IReadOnlyList<int> IconSizes { get; } = [100, 120, 140, 160, 175];
+    public int CurrencyIconSize { get; init => field = IconSizes.Contains(value) ? value : 100; } = 100;
+    public int DivineIconSize { get; init => field = IconSizes.Contains(value) ? value : 100; } = 100;
+    public bool DivineIconBorder { get; init; }
+
     // Start with Windows (Autostart); off by default.
     public bool StartWithWindows { get; init; }
 

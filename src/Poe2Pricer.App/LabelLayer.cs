@@ -10,7 +10,7 @@ using Poe2Pricer.Core.Runes;
 namespace Poe2Pricer.App;
 
 // Draws the price labels: number on a dark plate centred on the item's bottom edge, the
-// currency orb small in the top right corner of the item on a plate of its own; "!" large, "?"
+// currency orb in the top right corner of the item on a plate of its own; "!" large, "?"
 // and "<" small, also at the bottom. Coordinates are physical pixels relative to the game
 // client area.
 public sealed class LabelLayer : FrameworkElement
@@ -22,6 +22,7 @@ public sealed class LabelLayer : FrameworkElement
     private static readonly Typeface Face = new(new FontFamily("Segoe UI"), FontStyles.Normal, FontWeights.Bold, FontStretches.Normal);
 
     public Label[] Labels { get; set; } = [];
+    public Settings Options { get; set; } = new();
 
     // Rumour table beside the "Uncharted Waters" panel, like PoeAncientsPriceHelper shows it:
     // Rumour, Map, Mods, Rating; one row per rumour, level with its line in the panel.
@@ -124,29 +125,50 @@ public sealed class LabelLayer : FrameworkElement
                 text = Format(number, --size, ColourOf(l));
             // Centred on the bottom edge: the top left holds the stack size in the stash, the
             // top right the orb (for every window alike).
-            double pw = text.Width + 12,
-                ph = size + 8,
-                py = b.Bottom - 3 - ph / 2;
+            // The orb belongs to one slot even on a large unique. On small stash tabs
+            // reclaim the outer padding first, leaving a gap above the number.
+            double cell = Math.Min(Tuning.Favours.Cell, Math.Min(b.Width, b.Height));
+            double side = Math.Max(OrbSize, Math.Round(OrbSize * Percent(l) / 100 * cell / Tuning.Favours.Cell));
+            double space = b.Height - side - 1,
+                pw = text.Width + 12,
+                pad = side == OrbSize ? 3 : Math.Clamp(Math.Floor((space - size - 8) / 2), 1, 3),
+                ph = side == OrbSize ? size + 8 : Math.Min(size + 8, space - 2 * pad),
+                py = b.Bottom - pad - ph / 2;
             dc.DrawRoundedRectangle(Plate, null, new Rect(cx - pw / 2, py - ph / 2, pw, ph), 5, 5);
             Draw(dc, text, cx - text.Width / 2, py - text.Height / 2);
-            var orb = OrbOf(l);
-            if (orb is not null)
-            {
-                double s = OrbSize;
-                dc.DrawRoundedRectangle(Plate, null, new Rect(b.Right - s - 5, b.Y + 3, s + 2, s + 2), 4, 4);
-                dc.DrawImage(orb, new Rect(b.Right - s - 4, b.Y + 4, s, s));
-            }
+            double inset = side == OrbSize ? 4 : pad;
+            DrawOrb(dc, l, new Rect(b.Right - side - inset, b.Y + inset, side, side));
         }
         dc.Pop();
         dc.Pop();
     }
 
-    // One size for every price of the overlay — on a small item, on a large one and beside a
-    // list row — and one for the orb beside it. 18 is the largest size at which five
-    // characters ("116.7") fit the narrowest field (64 px); no price is longer.
     private const double PriceSize = 18;
     private const double SmallestPriceSize = 12;
     private const double OrbSize = 20;
+    private static readonly Pen DivineBorder = FrozenPen(Color.FromRgb(255, 38, 38), 2);
+
+    private int Percent(Label label) => label.Unit == "div" ? Options.DivineIconSize : Options.CurrencyIconSize;
+
+    private void DrawOrb(DrawingContext dc, Label label, Rect bounds)
+    {
+        if (OrbOf(label) is not { } orb)
+            return;
+        if (!label.Row)
+        {
+            var plate = bounds;
+            if (bounds.Width == OrbSize)
+                plate.Inflate(1, 1);
+            dc.DrawRoundedRectangle(Plate, null, plate, 4, 4);
+        }
+        dc.DrawImage(orb, bounds);
+        if (Options.DivineIconBorder && label.Unit == "div")
+        {
+            // Centre the stroke inside the icon so it never reaches the next slot.
+            bounds.Inflate(-DivineBorder.Thickness / 2, -DivineBorder.Thickness / 2);
+            dc.DrawRoundedRectangle(null, DivineBorder, bounds, 4, 4);
+        }
+    }
 
     // Beside a list row: plate with the orb left and the number right of it; anchored at the
     // left edge, or at the right edge when AlignRight.
@@ -176,19 +198,29 @@ public sealed class LabelLayer : FrameworkElement
         if (l.Text is null)
             return;
         string number = l.Text.Replace(" div", "").Replace(" ex", "").Replace(" chaos", "");
-        var text = Format(number, PriceSize, l.Light ? DarkColourOf(l) : ColourOf(l));
+        var ink = l.Light ? DarkColourOf(l) : ColourOf(l);
         // The best reward lies out of view: an arrow that way before the orb.
-        var arrow = l.Arrow is null ? null : Format(l.Arrow, 18, l.Light ? DarkColourOf(l) : ColourOf(l));
-        double s = OrbSize,
-            lead = arrow is null ? 0 : arrow.Width + 6,
-            w = 6 + lead + s + 6 + text.Width + 8,
+        var arrow = l.Arrow is null ? null : Format(l.Arrow, PriceSize, ink);
+        // Rows have room for 28 px at most. Keep the original spacing at 100%.
+        double s = OrbSize + Math.Round((Percent(l) - 100) / 10.0);
+        bool compact = arrow is not null && s > OrbSize;
+        double gap = compact ? 3 : 6,
+            lead = arrow is null ? 0 : arrow.Width + gap,
+            fixedWidth = 6 + lead + s + gap + (compact ? 4 : 8),
+            size = PriceSize;
+        var text = Format(number, size, ink);
+        while (s > OrbSize && fixedWidth + text.Width > b.Width && size > SmallestPriceSize)
+            text = Format(number, --size, ink);
+        double w = fixedWidth + text.Width,
             x = l.AlignRight ? b.Right - w : b.X;
         dc.DrawRoundedRectangle(plate, null, new Rect(x, cy - 16, w, 32), 5, 5);
         if (arrow is not null)
             Draw(dc, arrow, x + 6, cy - arrow.Height / 2, outline: !l.Light);
-        if (OrbOf(l) is { } orb)
-            dc.DrawImage(orb, new Rect(x + 6 + lead, cy - s / 2, s, s));
-        Draw(dc, text, x + 6 + lead + s + 6, cy - text.Height / 2, outline: !l.Light);
+        var icon = new Rect(x + 6 + lead, cy - s / 2, s, s);
+        if (s > OrbSize || Options.DivineIconBorder && l.Unit == "div")
+            icon.Location = new Point(Math.Round(icon.X), Math.Round(icon.Y));
+        DrawOrb(dc, l, icon);
+        Draw(dc, text, x + 6 + lead + s + gap, cy - text.Height / 2, outline: !l.Light);
     }
 
     private static readonly Typeface Regular = new(new FontFamily("Segoe UI"), FontStyles.Normal, FontWeights.Normal, FontStretches.Normal);
@@ -318,8 +350,8 @@ public sealed class LabelLayer : FrameworkElement
 
     // The crowned rune of a remnant row: a small black square on the tile's bottom edge with a
     // dot in the colour of the rune's class (Label.Frame) — loot in the program's gold, danger
-    // red, weaker green, neutral white. The square is the size of the orb beside a price
-    // (OrbSize; half of it was too small in the game, 02.11.2026 evening). 01.11.2026: a
+    // red, weaker green, neutral white. The square stays 20 px wide regardless of the orb
+    // size (half of it was too small in the game, 02.11.2026 evening). 01.11.2026: a
     // bar, not a frame; 02.11.: a dot, not a bar — a bar under
     // every crowned rune was too much on a list where the price decides. The class colours also
     // frame the tiles of the rune chain (FramePens, CaptionPens).
