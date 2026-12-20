@@ -583,8 +583,12 @@ public static class Tuning
         public const int LabelSpotWidth = 56;
         public const int LabelSpotHeight = 31;
 
-        // And bright art: 95th percentile of the brightest channel, measured filled at least
-        // 147, empty at most 115 (violet rune rows pass the blue test).
+        // Dark Rabbit and Panther Idols measured 121–127, with at least 14 outlined
+        // white pixels in the stack corner. Require several pixels to reject a glint.
+        public const int MinimumIdolDigitPixels = 6;
+
+        // Bright art: 95th percentile of the brightest channel. Empty slots measured
+        // at most 115 (violet rune rows pass the blue test).
         public const int MinimumBright = 130;
         public const int BrightPercentileShare = 20; // top 1/20 = 95th percentile
 
