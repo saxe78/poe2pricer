@@ -327,6 +327,10 @@ public sealed class StashTabReader
             if (seen.Width > 2 * Ring && seen.Height > 2 * Ring)
             {
                 using var roi = new Mat(bgr, seen);
+                // Dark idols can miss the art brightness test even when the game draws
+                // a stack number. Require both the slot ground and the outlined digits.
+                if (!present && blue >= Tune.MinimumBlue && window.Kind == "Socketable Idole")
+                    present = HasStackNumber(roi);
                 using var lettering = GameText.Surround(roi);
                 strips[i] = Darkest(roi, new Rect(0, roi.Height - Ring, roi.Width, Ring), lettering);
                 rings[i] = RingBrightness(roi, lettering);
@@ -352,6 +356,13 @@ public sealed class StashTabReader
         {
             Covered = slot.Present && (strips[i] < usual || rings[i] >= 0 && rings[i] < usual * Tune.RingCoveredBelow),
         }).ToArray();
+    }
+
+    private static bool HasStackNumber(Mat slot)
+    {
+        using var glyphs = GameText.Surround(slot, surround: 0);
+        using var number = new Mat(glyphs, new Rect(0, 0, (int)(slot.Width * Tune.NumberRight), (int)(slot.Height * Tune.NumberBottom)));
+        return number.CountNonZero() >= Tune.MinimumIdolDigitPixels;
     }
 
     // 95th percentile of max(R, G, B) inside `area`.
