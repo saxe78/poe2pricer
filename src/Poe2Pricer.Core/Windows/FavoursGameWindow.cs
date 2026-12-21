@@ -8,11 +8,10 @@ namespace Poe2Pricer.Core;
 // What was read once stays. Every cell is remembered as it looked when
 // it was read (CellMemory), and each later frame is compared with that: a covered cell loses its
 // label and keeps its name, a greyed-out or deferred one keeps both, a bought item leaves the
-// empty cell, a cell that was covered when it was read is read once it is free. Only another
-// roll reads everything again, and a roll is what the game says it is: another number on the
-// reroll button (RerollMark). The look of the cells is no measure of a new roll: frames coming
-// and going around deferred items, greying and the cursor together pass for one, everything
-// would be read again, and a greyed-out omen named by its tooltip would be "!" once more.
+// empty cell, a cell that was covered when it was read is read once it is free. The reroll
+// number normally signals a new roll. If that signal is missed, a changed grid only prompts
+// a check. Multiple newly identified items must contradict the remembered roll before it is
+// replaced. Defer frames, greying and the cursor can change many cells on their own.
 // Where a tooltip lies is guessed from its outline (OccluderDetector) only at the first look,
 // for cells that have no picture yet: the guess breaks over a bright scene, under the
 // performance overlay and on the title bar of Vaal uniques.
@@ -416,11 +415,32 @@ public sealed class FavoursGameWindow(Pipeline pipeline) : IGameWindow
                 FirstLook?.Dispose();
                 return await Kind.ReadAsync(frame, grid ?? known);
             }
-            // The button was covered when the window was read: its number is taken as soon as
-            // no popup lies on it. A roll before that cannot be told.
+            // The button may have been covered, or have the same count on a new roll.
+            // Compare item identities before ReadFreed treats old cells as purchases.
+            if (grid is not null && Replacements(frame.Image, looks))
+            {
+                var fresh = await Kind.ReadAsync(frame, grid);
+                var changed = fresh.Scan.Items.Where(i => Certain(i) && CellsOf(i).Any(c => looks[c] is { Replaced: true })).ToArray();
+                if (Agreement(this, changed).Other.Length >= Tune.SameRollItems)
+                {
+                    context.Log("new roll detected, rescanning (replaced rewards)");
+                    FirstLook?.Dispose();
+                    return fresh;
+                }
+            }
+            // Take a missing button reference as soon as it becomes visible.
             if (Number is null)
                 now = now with { Number = Mark(frame.Image, known, Pipeline.Occluders.Detect(frame.Image, known, frame.Popup, frame.TextSize)) };
             return now.ReadFreed(frame, picture, looks, context);
+        }
+
+        // Two separate old items must have lost their art to occupied cells. An empty
+        // space after a purchase or several changed cells of one large item do not count.
+        private bool Replacements(Mat frame, CellLook?[] looks)
+        {
+            var occupied = Occupancy(frame, Scan.Grid!);
+            return Scan.Items.Where(i => CellsOf(i).Any(c => looks[c] is { Replaced: true } && occupied(c)))
+                .Take(Tune.SameRollItems).Count() == Tune.SameRollItems;
         }
 
         // A roll was once told before the player rolled, and the real roll after it was not
