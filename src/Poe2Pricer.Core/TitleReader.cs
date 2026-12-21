@@ -69,9 +69,10 @@ public sealed class TitleReader
 
     // Any screen region, enlarged 2× before OCR; returns lines with their vertical centre and
     // where they begin and end (screen coordinates). prep: how the picture is prepared.
-    public async Task<(string Text, double CenterY, double Left, double Right)[]> ReadRegionAsync(Mat bgr, Rect region, double scale = 2, TextPrep prep = TextPrep.Plain)
+    public async Task<(string Text, double CenterY, double Left, double Right)[]> ReadRegionAsync(Mat bgr, Rect region, double scale = 2, TextPrep prep = TextPrep.Plain, string language = GameLanguage.English)
     {
-        var (area, result) = await RecognizeRegionAsync(bgr, region, scale, prep);
+        var (area, result) = await RecognizeRegionAsync(bgr, region, scale, prep, language);
+
         if (result is null)
             return [];
         return result
@@ -104,7 +105,7 @@ public sealed class TitleReader
             .ToArray();
     }
 
-    private async Task<(Rect Area, OcrResult? Result)> RecognizeRegionAsync(Mat bgr, Rect region, double scale, TextPrep prep)
+    private async Task<(Rect Area, OcrResult? Result)> RecognizeRegionAsync(Mat bgr, Rect region, double scale, TextPrep prep, string language = GameLanguage.English)
     {
         // What of the region lies in the picture; the lines are placed from there, so that a
         // region cut at the left or upper edge places its lines right. A region outside the
@@ -128,7 +129,7 @@ public sealed class TitleReader
             Cv2.Threshold(gray, gray, 0, 255, ThresholdTypes.Binary | ThresholdTypes.Otsu);
             Cv2.CvtColor(gray, large, ColorConversionCodes.GRAY2BGR);
         }
-        return (area, await TextAsync(large));
+        return (area, await TextAsync(large, language));
     }
 
     // Only the pixels brighter than anything behind a tooltip (Tune.Undimmed), in their
@@ -158,7 +159,7 @@ public sealed class TitleReader
     private async Task<string[]> RecognizeAsync(Mat image) => (await TextAsync(image)).Lines.Select(l => l.Text).ToArray();
 
     // The picture as Windows' text recognition takes it: by way of a PNG in memory.
-    private async Task<OcrResult> TextAsync(Mat image)
+    private async Task<OcrResult> TextAsync(Mat image, string language = GameLanguage.English)
     {
         Cv2.ImEncode(".png", image, out byte[] bytes);
         using var stream = new InMemoryRandomAccessStream();
@@ -174,7 +175,8 @@ public sealed class TitleReader
         await one.WaitAsync();
         try
         {
-            return await engine.RecognizeAsync(bitmap);
+            var activeEngine = language == GameLanguage.Russian && russianEngine is not null ? russianEngine : engine;
+            return await activeEngine.RecognizeAsync(bitmap);
         }
         finally
         {
