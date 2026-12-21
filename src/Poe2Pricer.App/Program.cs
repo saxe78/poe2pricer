@@ -190,6 +190,7 @@ public static class Program
         // The trade site, asked for waystone prices with poe.ninja's rates for the currencies.
         using var trade = new TradeClient(() => prices.Ready, FileLog.Write);
         trade.InPerson = () => savedSettings.TradeInPerson;
+        using var gems = new GemPrices(trade, Path.Combine(Settings.Folder, "expedition-gems.json"), FileLog.Write, () => savedSettings.LiveTradePrice);
         // The rune chain of the map: learned from the remnant lists and the bars above the
         // remnants, forgotten with the next map (ChainTracker reads the game's Client.txt; until
         // it is found the chain stays off).
@@ -197,7 +198,7 @@ public static class Program
         // The game's explosives counter, for the chain's expedition boundaries (RuneChain.Complete).
         using var explosives = new ExplosivesReader(ui);
         FileLog.Write($"Rune chain: the explosives counter's digits are known for screens {string.Join(", ", explosives.DigitHeights)} px high (the controller block's line and the keyboard button's box)");
-        using var engine = new OverlayEngine(GameWindows.Standard(pipeline, trade, chain), screen, prices, () => rumourBook, settings, TimeProvider.System, FileLog.Write, chain, explosives);
+        using var engine = new OverlayEngine(GameWindows.Standard(pipeline, trade, chain, gems), screen, prices, () => rumourBook, settings, TimeProvider.System, FileLog.Write, chain, explosives);
         chain.Changed += engine.ChainChanged;
         using var chainTracker = new ChainTracker(chain, FileLog.Write);
         // A rumour panel read before the lines were drawn has lines without a name, and on a

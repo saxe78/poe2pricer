@@ -86,7 +86,13 @@ public sealed class TradeClient : ITradePrices, IDisposable
     // MaxWait to pass, the site refused, or it failed and is left alone for a while: Down). Only
     // a cancellation is thrown. The listings that
     // count: Instant Buyout, with InPerson also sellers online in person.
-    public async Task<TradeAnswer> PriceAsync(JsonObject query, string league, CancellationToken token = default)
+    public Task<TradeAnswer> PriceAsync(JsonObject query, string league, CancellationToken token = default) =>
+        PriceAsync(query, league, token, null);
+
+    internal Task<TradeAnswer> GemAsync(GemReward gem, string league, CancellationToken token) =>
+        PriceAsync(gem.Query(), league, token, gem);
+
+    private async Task<TradeAnswer> PriceAsync(JsonObject query, string league, CancellationToken token, GemReward? gem)
     {
         query = (JsonObject)query.DeepClone();
         query["query"]!["status"] = new JsonObject { ["option"] = InPerson() ? InstantAndInPerson : InstantBuyout };
@@ -106,7 +112,7 @@ public sealed class TradeClient : ITradePrices, IDisposable
             bool complete;
             try
             {
-                (answer, _, complete) = await AskAsync(query, league, token);
+                (answer, _, complete) = await AskAsync(query, league, token, gem);
             }
             catch (Exception e) when (IsFault(e) && !token.IsCancellationRequested)
             {
@@ -144,9 +150,9 @@ public sealed class TradeClient : ITradePrices, IDisposable
     // The answer (asked: the site said what there is, listings or none; else why not) and
     // how many listings the search found.
     // Complete: every listing could be reckoned (the site's currency list was there).
-    private async Task<(TradeAnswer Answer, int Total, bool Complete)> AskAsync(JsonObject query, string league, CancellationToken token)
+    private async Task<(TradeAnswer Answer, int Total, bool Complete)> AskAsync(JsonObject query, string league, CancellationToken token, GemReward? gem)
     {
-        if (rates() is not { } book)
+        if (rates() is not { } book || gem is not null && book.League != league)
         {
             log("trade: no rates yet (poe.ninja not loaded), not asked");
             return (new(null, NotAsked.NoRates), 0, true);
@@ -192,6 +198,8 @@ public sealed class TradeClient : ITradePrices, IDisposable
         var asked = new List<string>();
         foreach (var listing in listings["result"]?.AsArray() ?? [])
         {
+            if (gem is not null && !gem.Accepts(listing?["item"]))
+                continue;
             var price = listing?["listing"]?["price"];
             if (price?["amount"]?.GetValue<decimal>() is not { } amount || price["currency"]?.GetValue<string>() is not { } currency)
                 continue;

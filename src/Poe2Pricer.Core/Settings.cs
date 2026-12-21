@@ -21,8 +21,8 @@ public sealed record Settings
     // (TooltipGameWindow.Exact).
     public string ExactKey { get; init; } = "Alt+D";
 
-    // The live price at a waystone's or tablet's tooltip, asked on the trade site by itself;
-    // off, nothing is asked or drawn at the tooltip. One switch for both kinds (21.10.2026);
+    // Automatic trade prices for waystone/tablet tooltips and Expedition gems;
+    // off, no new automatic lookups are scheduled. For waystones and tablets,
     // the exact-price key (ExactKey) asks even while it is off.
     public bool LiveTradePrice { get; init; }
 

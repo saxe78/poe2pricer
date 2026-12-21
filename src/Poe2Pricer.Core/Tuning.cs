@@ -648,7 +648,9 @@ public static class Tuning
         // place. The controller UI draws rows twice as high and scrolls after about six and a
         // half rows; the keyboard UI shows eleven rows whole (the eleventh's plate ends at 885,
         // a twelfth begins at 900, measured 01.11.2026 at 1080, 1440 and 2160 — the box ended at
-        // 840 before and left the eleventh row without a price). Looked for at its height ±
+        // 840 before and left the eleventh row without a price). At the lower scroll stop
+        // the last gem can sit lower still: include its descenders down to 910.
+        // Looked for at its height ±
         // SearchRadius over the whole width. Measured: with the list open at least .94 (every
         // window height, both modes), on any other picture at most .37. The title's lettering
         // is no anchor: the controller UI sets it larger at small window heights.
@@ -656,7 +658,7 @@ public static class Tuning
         public static readonly (UiMode Mode, int X, int Y, Box List, int Right)[] Layouts =
         [
             (UiMode.Controller, 560, 280, new Box(70, 345, 670, 745), 772),
-            (UiMode.KeyboardMouse, 563, 128, new Box(70, 190, 670, 705), 776),
+            (UiMode.KeyboardMouse, 563, 128, new Box(70, 190, 670, 720), 776),
         ];
         public const int SearchRadius = 16;
         public const double MinimumAnchorScore = .65;

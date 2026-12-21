@@ -84,7 +84,7 @@ public static class Labels
     // whole: the list as far as it has been seen (RemnantList). The top price holds for all of
     // it; when the best reward is scrolled out of view, nothing in view is green and an arrow
     // with its price stands at the list's upper or lower edge.
-    public static Label[] ForRows(IEnumerable<RemnantRow> rows, RemnantWindow window, PriceBook prices, decimal floorDivine, IEnumerable<Box>? tooltips = null, RemnantList? whole = null, string language = GameLanguage.English, string unit = "ex")
+    public static Label[] ForRows(IEnumerable<RemnantRow> rows, RemnantWindow window, PriceBook prices, decimal floorDivine, IEnumerable<Box>? tooltips = null, RemnantList? whole = null, string language = GameLanguage.English, string unit = "ex", IReadOnlyDictionary<string, GemQuote>? gems = null)
     {
         var labels = new List<(Label Label, decimal Divine)>();
         var covers = (tooltips ?? []).ToArray();
@@ -98,47 +98,56 @@ public static class Labels
                 labels.Add((new(box, null, null, "ex", Tier.Normal, false, true, controller, light, note), -1));
                 continue;
             }
-            if (prices.Match(row.Text, language) is not { } m)
+            var gem = gems?.GetValueOrDefault(row.Text);
+            var price = gem is null ? prices.Match(row.Text, language)?.Price : gem.Price;
+            if (price is null)
             {
-                labels.Add((new(box, null, "?", "ex", Tier.Normal, false, true, controller, light), -1));
+                labels.Add((new(box, null, gem?.Mark ?? "?", "ex", Tier.Normal, false, true, controller, light), -1));
                 continue;
             }
-            var total = m.Price with { Divine = m.Price.Divine * row.Count };
+            var total = price with { Divine = price.Divine * row.Count };
             if (BelowFloor(total, floorDivine, unit))
                 continue;
-            labels.Add((new(box, total.TextIn(unit), null, total.UnitIn(unit), TierOf(total.Divine), false, true, controller, light), total.Divine));
+            labels.Add((new(box, RowText(total, unit, gem), null, total.UnitIn(unit), TierOf(total.Divine), false, true, controller, light), total.Divine));
         }
         // All items at the top price are green (several copies of one omen are common), also a
         // single one.
         decimal top = labels.Any(l => l.Divine >= 0) ? labels.Max(l => l.Divine) : -1;
-        var unseen = Unseen(whole, prices, floorDivine, unit, language);
+        var unseen = Unseen(whole, prices, floorDivine, unit, language, gems);
         var shown = labels.Select(l => l.Divine >= 0 && l.Divine == top && unseen.All(u => u.Price.Divine <= top) ? l.Label with { MostValuable = true } : l.Label).ToList();
         foreach (bool above in new[] { true, false })
         {
             var beyond = unseen.Where(u => u.Above == above && u.Price.Divine > top).ToArray();
             if (beyond.Length == 0 || unseen.Any(u => u.Above != above && u.Price.Divine > beyond.Max(b => b.Price.Divine)))
                 continue;
-            var best = beyond.MaxBy(b => b.Price.Divine).Price;
+            var winner = beyond.MaxBy(b => b.Price.Divine);
+            var best = winner.Price;
             int height = Tuning.Labels.RowLabelHeight;
             var box = new Box(window.List.X, above ? window.List.Y - height - Tuning.Labels.ArrowGap : window.List.Bottom + Tuning.Labels.ArrowGap, RowLabelWidth, height);
-            shown.Add(new(box, best.TextIn(unit), null, best.UnitIn(unit), TierOf(best.Divine), true, true, Arrow: above ? "▲" : "▼"));
+            shown.Add(new(box, RowText(best, unit, winner.Gem), null, best.UnitIn(unit), TierOf(best.Divine), true, true, Arrow: above ? "▲" : "▼"));
         }
         return shown.ToArray();
     }
 
+    private static string RowText(Price total, string unit, GemQuote? gem) => (gem?.Approximate == true ? "≈" : "") + total.TextIn(unit);
+
     // The rewards of the list that are not in view now, each with the value of its row; those
     // without a market price or below the floor do not count, as in view.
-    private static (bool Above, Price Price)[] Unseen(RemnantList? whole, PriceBook prices, decimal floorDivine, string unit, string language)
+    private static (bool Above, Price Price, GemQuote? Gem)[] Unseen(RemnantList? whole, PriceBook prices, decimal floorDivine, string unit, string language, IReadOnlyDictionary<string, GemQuote>? gems)
     {
-        var unseen = new List<(bool, Price)>();
+        var unseen = new List<(bool, Price, GemQuote?)>();
         for (int i = 0; whole is not null && i < whole.Rows.Count; i++)
         {
             var row = whole.Rows[i];
-            if (whole.InView(i) || Fixed(row.Text, language) is not null || prices.Match(row.Text, language) is not { } m)
+            if (whole.InView(i) || Fixed(row.Text, language) is not null)
                 continue;
-            var total = m.Price with { Divine = m.Price.Divine * row.Count };
+            var gem = gems?.GetValueOrDefault(row.Text);
+            var price = gem is null ? prices.Match(row.Text, language)?.Price : gem.Price;
+            if (price is null)
+                continue;
+            var total = price with { Divine = price.Divine * row.Count };
             if (!BelowFloor(total, floorDivine, unit))
-                unseen.Add((i < whole.First, total));
+                unseen.Add((i < whole.First, total, gem));
         }
         return unseen.ToArray();
     }

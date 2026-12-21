@@ -815,7 +815,7 @@ Einzelheiten: {1}</value>
     <value>Live-Preis von der Trade-Seite</value>
   </data>
   <data name="TipLiveTradePrice" xml:space="preserve">
-    <value>Live-Preis am Tooltip eines Waystones oder Tablets: die Trade-Seite wird nach dem günstigsten gleichen Angebot gefragt, der Preis steht rechts an der Titelleiste. Aus: es wird nichts gefragt und am Tooltip nichts gezeichnet; die Taste „Live-Preis erzwingen“ fragt trotzdem.</value>
+    <value>Live-Preis am Tooltip eines Waystones oder Tablets: die Trade-Seite wird nach dem günstigsten gleichen Angebot gefragt, der Preis steht rechts an der Titelleiste. Aus: es wird nichts gefragt und am Tooltip nichts gezeichnet; die Taste „Live-Preis erzwingen“ fragt trotzdem. Auch Expeditionsgemmen werden automatisch bewertet. Ergebnisse werden sechs Stunden gespeichert. ≈ bedeutet eine Schätzung ohne Stufe.</value>
   </data>
   <data name="NoticeTitle" xml:space="preserve">
     <value>VOR DEM ERSTEN START</value>

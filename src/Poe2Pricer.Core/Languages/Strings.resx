@@ -812,7 +812,7 @@ Details: {1}</value>
     <value>Live price from the trade site</value>
   </data>
   <data name="TipLiveTradePrice" xml:space="preserve">
-    <value>Live price at the tooltip of a waystone or tablet: the trade site is asked for the cheapest offer like it, and the price stands at the right end of the title bar. Off: nothing is asked and nothing drawn at the tooltip; the key "Force live price" asks all the same.</value>
+    <value>Live price at the tooltip of a waystone or tablet: the trade site is asked for the cheapest offer like it, and the price stands at the right end of the title bar. Off: nothing is asked and nothing drawn at the tooltip; the key "Force live price" asks all the same. Expedition gems are priced automatically too. Results are cached for six hours. ≈ means an estimate without a level.</value>
   </data>
   <data name="NoticeTitle" xml:space="preserve">
     <value>BEFORE THE FIRST START</value>
