@@ -9,7 +9,13 @@ public static class GameLanguage
 {
     public const string English = "en";
     public const string German = "de";
+    public const string Russian = "ru";
 
     // The languages the program can read the game in; any other counts as English.
-    public static string Known(string? code) => code == German ? German : English;
+    public static string Known(string? code) => code switch
+    {
+        German => German,
+        Russian or "Russian" => Russian,
+        _ => English,
+    };
 }
