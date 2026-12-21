@@ -98,9 +98,9 @@ public sealed partial class RemnantReader : IDisposable
     // A reward is the line that ends at the list's right edge: the game writes the name
     // right-aligned, the rune symbols stand on the left and read as noise ("ezeü"). Most rewards
     // are "Nx Name"; some stand without a count ("Unique Belt").
-    public async Task<RemnantRow[]> ReadAsync(Mat bgr, RemnantWindow window)
+    public async Task<RemnantRow[]> ReadAsync(Mat bgr, RemnantWindow window, string language = GameLanguage.English)
     {
-        var lines = await ocr.ReadRegionAsync(bgr, window.List.Rect());
+        var lines = await ocr.ReadRegionAsync(bgr, window.List.Rect(), language: language);
         var rows = new List<RemnantRow>();
         foreach (var (text, y, _, right) in lines)
         {
