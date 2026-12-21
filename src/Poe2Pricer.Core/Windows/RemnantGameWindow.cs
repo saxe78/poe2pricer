@@ -7,10 +7,11 @@ namespace Poe2Pricer.Core;
 
 // The remnant reward list ("Runeshape Combinations"): rows read by OCR, priced by name; game
 // tooltips in the band beside the list (keyboard UI) turn the labels light.
-public sealed class RemnantGameWindow(Pipeline pipeline, RuneChain chain) : IGameWindow
+public sealed class RemnantGameWindow(Pipeline pipeline, RuneChain chain, GemPrices? gems = null) : IGameWindow
 {
     internal Pipeline Pipeline { get; } = pipeline;
     public RuneChain Chain { get; } = chain;
+    private GemPrices? Gems { get; } = gems;
 
     private bool toldOff;
     // Pictures kept as evidence this run, at most KeptLooks of a kind (encoding a whole picture
@@ -377,7 +378,7 @@ public sealed class RemnantGameWindow(Pipeline pipeline, RuneChain chain) : IGam
     // Moving: the last picture of the list that differed from the reading, kept until the
     // list rests (NeedsReread). Shared by every copy of this record: a glance may not relabel
     // just to remember a picture, that would log and draw twenty times a second.
-    private sealed record Open(RemnantGameWindow Kind, RemnantWindow List, RemnantRow[] Rows, double[] Signature, Box[] Tooltips, int Height, RemnantList Whole, double Popup, RuneTile[][] Runes, int Hover, bool Occluded = false, Open.Motion? Moving = null, (int X, int Y)? Pointer = null) : IOpenWindow
+    private sealed record Open(RemnantGameWindow Kind, RemnantWindow List, RemnantRow[] Rows, double[] Signature, Box[] Tooltips, int Height, RemnantList Whole, double Popup, RuneTile[][] Runes, int Hover, bool Occluded = false, Open.Motion? Moving = null, (int X, int Y)? Pointer = null, GemPage? Page = null) : IOpenWindow
     {
         public IGameWindow Window => Kind;
 
@@ -561,6 +562,8 @@ public sealed class RemnantGameWindow(Pipeline pipeline, RuneChain chain) : IGam
             // nothing anew. (Tooltips then stays as it was until the next follow, at most a
             // second: only the diagnosis shows it.) The rune tooltip inside the list box counts
             // as it is: the marks under it go while it stands.
+            if (Page is not null && (Page.Revision != Kind.Gems?.Revision || context.Now >= Page.Due))
+                return new Glance.Relabel(this with { Tooltips = tooltips });
             return Covered(tooltips).SequenceEqual(Covered(Tooltips)) && InBox(tooltips, List).SequenceEqual(InBox(Tooltips, List)) ? Core.Glance.Unchanged : new Glance.Relabel(this with { Tooltips = tooltips });
         }
 
@@ -612,10 +615,11 @@ public sealed class RemnantGameWindow(Pipeline pipeline, RuneChain chain) : IGam
             var book = await prices;
             var settings = context.Settings;
             // Prices and runes together: the remnant switch of the automatic scan covers both.
-            var labels = Labels.ForRows(Rows, List, book, Labels.FloorInDivine(settings.FloorValue, settings.FloorUnit, book), Tooltips, Whole.Trusted, frame.Language, settings.PriceUnit);
+            var page = Kind.Gems?.Read(book, Rows, Whole.Trusted, settings.LiveTradePrice && !context.Observe);
+            var labels = Labels.ForRows(Rows, List, book, Labels.FloorInDivine(settings.FloorValue, settings.FloorUnit, book), Tooltips, Whole.Trusted, frame.Language, settings.PriceUnit, page?.Values);
             var marks = RuneLabels(labels, frame.Language);
             return new Picture(
-                this,
+                this with { Page = page },
                 labels,
                 null,
                 Texts.Get("RemnantStatus", Texts.Count("Rows", Rows.Length), Texts.Count("Prices", labels.Count(l => l.Text is not null)), book.League),

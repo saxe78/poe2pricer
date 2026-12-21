@@ -28,7 +28,10 @@ the newest release from github.com.
   under a tooltip or a notification are left alone until it is gone.
 - **Expedition remnant list** (Runeshape Combinations): a price at every reward row, with the
   stack ("3x Exalted Orb" is priced as three), and an arrow to the best reward when it is
-  scrolled out of view. Skill rows ("Skill Level 20: …") have no market and get none.
+  scrolled out of view. With live prices on, English Skill and Support rows use the trade
+  site. A stated gem level must match exactly. Without a level, ≈ marks an estimate by name.
+  Searches are for uncorrupted gems of zero quality. New prices arrive one by one. Each
+  result is cached locally for six hours per league, seller mode, gem and level.
 - **Rune chain** of the remnants: the rune a row passes on to the later packs of the explosive
   chain gets a dot in the colour of its class (gold: good for the loot) and a ✗ when the chain
   carries it already; the chain, the runes your chosen remnants pass on in this map, stands at
@@ -100,7 +103,7 @@ under 0.2 div, yellow under 1 div, orange from 1 div; the best item of a window 
 | `<` | Below the price floor you set. |
 | red `!` | A greyed-out omen whose kind the symbol alone does not tell; put the mouse or cursor on it, the program reads its tooltip. |
 | `▲` `▼` | Remnant list: the best reward is scrolled out of view in that direction. |
-| `…` `–` `⏳` | Waystone or tablet tooltip: the trade site is being asked, has no listing, is busy or not reachable. |
+| `…` `–` `⏳` | Waystone, tablet or Expedition gem: waiting for trade, no matching offer, or temporarily unavailable. |
 | dot under a rune | Remnant list: the rune the row passes on, in the colour of its class. Gold: good for the loot (more rarity or more rares). Green: more monsters. Red: harder monsters. White: neither. |
 | red `✗` on a rune | Remnant list: the rune chain carries this rune already, choosing the row carries nothing new. Hollow while the link is provisional. |
 | framed tiles at the top | While the remnant list is open, the rune chain of this map: one tile per rune in the order chosen, framed in the class colour, one row per expedition. A thin frame is a provisional link (neither Esc nor the gamepad could be read). A faint row with a green `✓` is an expedition whose explosives are all placed. The mouse on a tile shows its name and effect. |
@@ -280,8 +283,9 @@ here, about 23,000 lines of C#; the files that talk to the network are
   price answer names), poe.gnejs.app and docs.google.com (rumour ratings; the sheet download is
   redirected to googleusercontent.com), api.github.com and github.com (the update check and the
   update itself; the release files come from release-assets.githubusercontent.com), and
-  www.pathofexile.com (the trade site, for waystone and tablet prices: a search as a POST
-  with the query as JSON — a profile's values or the item's — then a GET for the listings; only
+  www.pathofexile.com (the trade site, for waystones, tablets and Expedition gems: a POST
+  with the query as JSON — profile values, item filters or a known gem type and filters —
+  then a GET for the listings, only
   with the live price switched on in the settings, with `Alt+D`, or on "Refresh price" in the
   Waystones or Tablets tab, within the limits the site states in its answers, and after a
   failure only after a pause; without an account or session). An answer
