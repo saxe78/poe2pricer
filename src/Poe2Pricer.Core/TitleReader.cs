@@ -32,6 +32,7 @@ public sealed record OcrLine(string Text, IReadOnlyList<OcrWord> Words)
 public sealed class TitleReader
 {
     private readonly OcrEngine engine;
+    private readonly OcrEngine? russianEngine;
 
     // Windows' recognizer takes one picture at a time ("Another RecognizeAsync operation is
     // already running!"): a diagnosis reading every window while a follow runs would collide.
@@ -45,6 +46,7 @@ public sealed class TitleReader
         engine =
             OcrEngine.TryCreateFromLanguage(new Language(language))
             ?? throw Texts.Failure(m => new InvalidOperationException(m), "OcrMissing", language, string.Join(", ", OcrEngine.AvailableRecognizerLanguages.Select(l => l.LanguageTag)));
+        russianEngine = OcrEngine.TryCreateFromLanguage(new Language("ru-RU"));
     }
 
     // popup: the size the game draws its popups at (GameConfig.PopupSize); the title bar grows
