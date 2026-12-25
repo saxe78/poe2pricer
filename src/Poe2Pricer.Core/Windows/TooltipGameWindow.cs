@@ -179,10 +179,12 @@ public sealed class TooltipGameWindow(Pipeline pipeline, ITradePrices? prices = 
             if (rejected.TryGetValue(key, out double seen) && seen == look)
                 return null;
         var title = await Pipeline.Titles.ReadLinesAsync(bgr, titleArea, language: language);
+        // The title's pieces in reading order, also read together: a magic item's one title line
+        // comes in two pieces now and then (WaystoneTooltip.Parse).
         string whole = string.Join(" ", Lines(title));
         bool waystone = title.Any(l => WaystoneTooltip.IsTitle(l.Text)) || WaystoneTooltip.IsTitle(whole),
             tablet = !waystone && (title.Any(l => TabletTooltip.IsTitle(l.Text)) || TabletTooltip.IsTitle(whole));
-        if (!waystone && !tablet)
+        if (!waystone && !tablet && language == GameLanguage.Russian)
         {
             title = await Pipeline.Titles.ReadLinesAsync(bgr, titleArea, prep: TextPrep.Undimmed, language: language);
             whole = string.Join(" ", Lines(title));
@@ -216,7 +218,7 @@ public sealed class TooltipGameWindow(Pipeline pipeline, ITradePrices? prices = 
             {
                 var mods = reading.Mods.ToList();
                 for (int i = 0; i < mods.Count; i++)
-                    if (mods[i].Mod.HasValue && mods[i].Value is null && GlyphValue(bgr, popup, readings, mods[i].Mod.Text, mods[i].Mod.De, mods[i].Mod.Max, line => WaystoneMods.Match(line) is { } f && f.Mod.Text == mods[i].Mod.Text) is { } filled)
+                    if (mods[i].Mod.HasValue && mods[i].Value is null && GlyphValue(bgr, popup, readings, mods[i].Mod.Text, (language == GameLanguage.Russian ? mods[i].Mod.Ru : mods[i].Mod.De), mods[i].Mod.Max, line => WaystoneMods.Match(line) is { } f && f.Mod.Text == mods[i].Mod.Text) is { } filled)
                         mods[i] = mods[i] with { Value = filled.Value, Line = mods[i].Line + " [" + filled.Glyphs + "]" };
                 reading = reading with { Mods = mods };
             }
@@ -234,7 +236,7 @@ public sealed class TooltipGameWindow(Pipeline pipeline, ITradePrices? prices = 
             {
                 var mods = reading.Mods.ToList();
                 for (int i = 0; i < mods.Count; i++)
-                    if (mods[i].Mod.HasValue && mods[i].Value is null && GlyphValue(bgr, popup, readings, mods[i].Mod.Text, mods[i].Mod.De, mods[i].Mod.Max, line => TabletMods.Match(line, reading.Kind) is { } f && f.Mod.Text == mods[i].Mod.Text) is { } filled)
+                    if (mods[i].Mod.HasValue && mods[i].Value is null && GlyphValue(bgr, popup, readings, mods[i].Mod.Text, (language == GameLanguage.Russian ? mods[i].Mod.Ru : mods[i].Mod.De), mods[i].Mod.Max, line => TabletMods.Match(line, reading.Kind) is { } f && f.Mod.Text == mods[i].Mod.Text) is { } filled)
                         mods[i] = mods[i] with { Value = filled.Value, Line = mods[i].Line + " [" + filled.Glyphs + "]" };
                 reading = reading with { Mods = mods };
             }
@@ -450,7 +452,11 @@ public sealed class TooltipGameWindow(Pipeline pipeline, ITradePrices? prices = 
             // Nothing of the tooltip understood (a client language the program does not read):
             // no question, it would price any item of the tier or kind. Unidentified: no
             // question either, the base's price is not the item's.
-            bool tooltipPrice = (context.Settings.LiveTradePrice || Exact) && Reading.Understood && !Reading.Unidentified;
+            bool completeRussian = frame.Language != GameLanguage.Russian
+                || (Reading.UnreadCount == 0 && (Reading.Waystone is { Ended: true } rusWaystone
+                    ? rusWaystone.Mods.All(m => !m.Mod.HasValue || m.Value is not null)
+                    : Reading.Tablet is { Ended: true, Uses: not null } rusTablet && rusTablet.Mods.All(m => !m.Mod.HasValue || m.Value is not null)));
+            bool tooltipPrice = (context.Settings.LiveTradePrice || Exact) && Reading.Understood && !Reading.Unidentified && completeRussian;
             int tolerance;
             Func<ITradePrices, string, CancellationToken, Task<TradeAnswer>> ask;
             if (Reading.Waystone is { } waystone)
@@ -507,7 +513,7 @@ public sealed class TooltipGameWindow(Pipeline pipeline, ITradePrices? prices = 
                 fetch = started;
             }
             var labels = new List<Label>();
-            if (Price is { } priced)
+            if (Price is { } priced && completeRussian)
             {
                 var quote = new Price(priced.Divine, book.ExaltedPerDivine, priced.Listings, Reading.What) { ChaosPerDivine = book.ChaosPerDivine };
                 string unit = context.Settings.PriceUnit;
@@ -521,8 +527,8 @@ public sealed class TooltipGameWindow(Pipeline pipeline, ITradePrices? prices = 
                 string mark = fetch is not null ? "…" : Answer is { Asked: false } ? "⏳" : Priced ? "–" : "…";
                 labels.Add(new(TitleBar(), null, mark, "ex", Tier.Low, false, Row: true, AlignRight: true));
             }
-            string priceText = Price is not null ? labels[0].Text!
-                : !Reading.Understood ? Texts.Get("TooltipNotRead")
+            string priceText = Price is not null && completeRussian ? labels[0].Text!
+                : !Reading.Understood || !completeRussian ? Texts.Get("TooltipNotRead")
                 : Reading.Unidentified ? Texts.Get("TooltipUnidentified")
                 : !tooltipPrice ? Texts.Get("WaystonePriceOff")
                 : fetch is not null ? Texts.Get("WaystonePriceAsking")

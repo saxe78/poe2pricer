@@ -1,68 +1,83 @@
+"""Generate Russian names from a reviewed, paired Trade API snapshot.
+
+Usage: python tools/make_ru_names.py SNAPSHOT_DIR
+SNAPSHOT_DIR must contain www-items.json, ru-items.json,
+www-static.json and ru-static.json fetched at the same time.
+Do not use independently updated locale data. The generator fails closed on
+a changed group layout rather than silently shifting all entries.
+"""
+import argparse
+import collections
 import json
-import os
-import traceback
-import urllib.request
+import re
+from pathlib import Path
 
-HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-    "Accept": "application/json",
-}
+ROOT = Path(__file__).resolve().parents[1]
 
-def fetch_json(sub, endpoint):
-    domain = ".".join([sub, "pathofexile", "com"])
-    url = f"https://{domain}/api/trade2/data/{endpoint}"
-    print(f"Скачиваю: {url}")
-    req = urllib.request.Request(url, headers=HEADERS)
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        return json.loads(resp.read().decode("utf-8"))
 
-def main():
-    mapping = {}
+def generate(src):
+    def groups(lang, endpoint):
+        return {g["id"]: g["entries"] for g in
+                json.loads((src / f"{lang}-{endpoint}.json").read_text(encoding="utf-8"))["result"]}
 
-    # 1. Валюта, руны, фрагменты, саги, сущности, камни
-    en_static = fetch_json("www", "static")["result"]
-    ru_static = fetch_json("ru", "static")["result"]
+    en, ru = groups("www", "items"), groups("ru", "items")
+    if en.keys() != ru.keys():
+        raise ValueError("Localized item groups differ")
+    stat = {lang: {(group, x["id"]): x["text"]
+                   for group, items in groups(lang, "static").items() for x in items}
+            for lang in ("www", "ru")}
+    if stat["www"].keys() != stat["ru"].keys():
+        raise ValueError("Localized static IDs differ")
+    static_pairs = collections.defaultdict(set)
+    for k, v in stat["www"].items():
+        if v and stat["ru"][k]:
+            static_pairs[v].add(stat["ru"][k])
+    pairs = collections.defaultdict(set)
+    for name, translations in static_pairs.items():
+        pairs[name].update(translations)
+    numeral = lambda s: re.findall(r"\b(?:I{1,3}|IV|V|\d+)\b", s)
 
-    ru_by_id = {}
-    for group in ru_static:
-        for entry in group.get("entries", []):
-            if entry.get("id") and entry.get("text"):
-                ru_by_id[entry["id"]] = entry["text"]
+    for group, es in en.items():
+        rs = ru[group]
+        # Reviewed exception in the 2026-12-25 snapshot: the Russian list lacks
+        # Elemental Confluence. Validate the neighbours, never remove by index alone.
+        if group == "gem" and len(es) == len(rs) + 1:
+            if len(es) <= 640 or len(rs) <= 640 or (
+                es[640].get("type"), rs[639].get("type"), rs[640].get("type")
+            ) != ("Elemental Confluence", "Стихийное оружие I", "Стихийное оружие II"):
+                raise ValueError("Unreviewed gem alignment")
+            es = es[:640] + es[641:]
+        if len(es) != len(rs):
+            raise ValueError(f"Unreviewed group length: {group}")
+        for e, r in zip(es, rs):
+            if e.keys() != r.keys() or e.get("flags") != r.get("flags") or e.get("disc") != r.get("disc"):
+                raise ValueError(f"Unreviewed group structure: {group}, {e}")
+            # Weapon bases are not in the same order in this snapshot. Only
+            # use the base of a corresponding named unique.
+            for key in ("type", "name"):
+                if key not in e or (group == "weapon" and "name" not in e):
+                    continue
+                name, translation = e[key], r[key]
+                if not name or not translation or name == "INCOMPLETE" or name in static_pairs:
+                    continue
+                if key == "type" and group == "gem" and numeral(name) != numeral(translation):
+                    continue
+                pairs[name].add(translation)
+    out = {k: next(iter(v)) for k, v in pairs.items() if len(v) == 1}
+    for item in json.loads((ROOT / "data/catalog/catalog.json").read_text(encoding="utf-8"))["items"]:
+        name = item["nameEn"]
+        if name and name not in out:
+            translations = {v for k, v in out.items() if k.casefold() == name.casefold()}
+            if len(translations) == 1:
+                out[name] = next(iter(translations))
+    return out
 
-    for group in en_static:
-        for entry in group.get("entries", []):
-            item_id = entry.get("id")
-            en_text = entry.get("text")
-            if item_id and en_text and item_id in ru_by_id and en_text != ru_by_id[item_id]:
-                mapping[en_text] = ru_by_id[item_id]
-
-    # 2. Уникальные предметы и базы
-    en_items = fetch_json("www", "items")["result"]
-    ru_items = fetch_json("ru", "items")["result"]
-
-    for en_cat, ru_cat in zip(en_items, ru_items):
-        for en_entry, ru_entry in zip(en_cat.get("entries", []), ru_cat.get("entries", [])):
-            en_name = en_entry.get("name") or en_entry.get("type")
-            ru_name = ru_entry.get("name") or ru_entry.get("type")
-            if en_name and ru_name and en_name != ru_name:
-                mapping[en_name] = ru_name
-
-    # Сохраняем рядом со скриптом в папку data/names/ru.json
-    base_dir = os.path.dirname(os.path.abspath(__file__))
-    out_dir = os.path.join(base_dir, "data", "names")
-    os.makedirs(out_dir, exist_ok=True)
-    out_path = os.path.join(out_dir, "ru.json")
-
-    sorted_mapping = dict(sorted(mapping.items()))
-    with open(out_path, "w", encoding="utf-8") as f:
-        json.dump(sorted_mapping, f, ensure_ascii=False, indent=2)
-
-    print(f"\nГотово! Сохранено {len(sorted_mapping)} переводов в:\n{out_path}")
 
 if __name__ == "__main__":
-    try:
-        main()
-    except Exception:
-        print("\nПроизошла ошибка:")
-        traceback.print_exc()
-    input("\nНажмите Enter, чтобы закрыть окно...")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("snapshot", type=Path)
+    parser.add_argument("--output", type=Path, default=ROOT / "data/names/ru.json")
+    args = parser.parse_args()
+    out = generate(args.snapshot)
+    args.output.write_bytes((json.dumps(out, ensure_ascii=False, indent=2, sort_keys=True) + "\n").replace("\n", "\r\n").encode("utf-8"))
+    print(f"{len(out)} localized names (ambiguous entries omitted)")

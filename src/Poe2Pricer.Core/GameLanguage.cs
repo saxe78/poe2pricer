@@ -12,10 +12,13 @@ public static class GameLanguage
     public const string Russian = "ru";
 
     // The languages the program can read the game in; any other counts as English.
-    public static string Known(string? code) => code switch
+    public static string Known(string? code) => code?.ToLowerInvariant() switch
     {
         German => German,
-        Russian or "Russian" => Russian,
+        Russian or "russian" => Russian,
         _ => English,
     };
+
+    public static bool IsSupported(string? code) =>
+        code?.ToLowerInvariant() is English or German or Russian or "russian";
 }

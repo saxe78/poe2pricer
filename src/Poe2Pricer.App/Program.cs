@@ -114,6 +114,11 @@ public static class Program
         }
         if (args.Length == 0 && !TextRecognition.Ensure())
             return 1;
+        // Russian recognition is a separate Windows capability; if declined, the
+        // image-based prices still work and the missing OCR is reported in the window.
+        var gameConfig = new GameConfig(settings.GameConfigFile);
+        if (args.Length == 0 && gameConfig.Language == GameLanguage.Russian)
+            TextRecognition.Ensure("ru-RU");
         var ui =Path.Combine(AppContext.BaseDirectory, "data", "ui");
         var rumourShapes = RumourShapes.Load(Path.Combine(Settings.Folder, "rumour-lines.json"));
         // Every rumour text of the game (built in, RumourTexts) in the game's hand: lines are
@@ -133,7 +138,6 @@ public static class Program
                 FileLog.Write("Error: " + e.Message);
             }
         });
-
         using var pipeline = new Pipeline(settings.DataPath, ui, rumourShapes: rumourShapes);
         var catalog = pipeline.Recognizer.Catalog.Items.ToDictionary(i => i.Id);
         ImageSource? Orb(string id) =>
@@ -150,7 +154,7 @@ public static class Program
             {
                 shownModel.Warn("textsize", new("GameTextSizeNotDefault", new Poe2Pricer.Core.Told("TextSize_extra_large"), Poe2Pricer.Ui.HotKey.Shown(settings.DiagnoseKey)), hint: "textsize extra_large");
                 shownModel.Warn("gameconfig", new("GameSettingsNotFound", @"C:\Users\Name\Documents\My Games\Path of Exile 2\poe2_production_Config.ini"));
-                shownModel.Warn("gamelanguage", new("GameLanguageNotRead", "ru"));
+                shownModel.Warn("gamelanguage", new("GameLanguageNotRead", "fr"));
             }
             var w = new MainWindow(shownModel, Path.Combine(AppContext.BaseDirectory, "poe2pricer.ico"));
             // POE2PRICER_NOTICE: the notice before the first start (AskWindow).
@@ -184,7 +188,6 @@ public static class Program
         // timing, which listings count at the trade site).
         var savedSettings = settings;
         var overlay = Overlays.Create(Orb("Divine_Orb"), Orb("Exalted_Orb"), Orb("Chaos_Orb"), () => savedSettings.ExtendedDiagnostics);
-        var gameConfig = new GameConfig(settings.GameConfigFile);
         using var screen = new WindowsGameScreen(gameConfig);
         using var prices = new NinjaPrices(settings);
         var rumourBook = RumourBook.LoadCached();
@@ -633,6 +636,7 @@ public static class Program
         // language is switched.
         bool toldNotFound = false;
         string toldLanguage = GameLanguage.English;
+        bool toldRussianOcr = false;
         void CheckGameConfig()
         {
             // One reading of the file for all of it: the game may rewrite it between two.
@@ -645,11 +649,18 @@ public static class Program
                 Warn(new("GameSettingsNotFound", gameConfig.File));
             toldNotFound = missing;
             model.Warn("gameconfig", missing ? new("GameSettingsNotFound", gameConfig.File) : null);
-            bool supported = language == client;
+            bool supported = GameLanguage.IsSupported(client);
             if (!supported && client != toldLanguage)
                 Warn(new("GameLanguageNotRead", client));
             toldLanguage = client;
             model.Warn("gamelanguage", supported ? null : new("GameLanguageNotRead", client));
+            bool russian = language == GameLanguage.Russian;
+            bool missingRussianOcr = russian && !TitleReader.Available("ru-RU");
+            if (missingRussianOcr && !toldRussianOcr)
+                Warn(new("RussianOcrMissing"));
+            toldRussianOcr = missingRussianOcr;
+            model.Warn("russianocr", missingRussianOcr ? new("RussianOcrMissing") : null);
+            model.Warn("russianfeatures", russian ? new("RussianFeaturesPreview") : null, hint: null);
         }
         CheckGameConfig();
         model.Settings.Saved += _ => CheckGameConfig();

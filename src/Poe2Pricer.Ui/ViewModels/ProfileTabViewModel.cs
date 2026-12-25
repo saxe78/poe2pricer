@@ -23,11 +23,11 @@ public sealed record ModChoice(string Kind, string ModText, bool HasValue, int? 
 
     private static readonly IReadOnlyList<ModChoice> WaystonesDe = Ordered(WaystoneMods.All.Select(m => new ModChoice(m.Kind, m.Text, m.HasValue, m.Min, m.Max, m.De)));
 
-    public static IReadOnlyList<ModChoice> ForWaystones(string language) => language == GameLanguage.German ? WaystonesDe : Waystones;
+    public static IReadOnlyList<ModChoice> ForWaystones(string language) => language == GameLanguage.Russian ? Ordered(WaystoneMods.All.Select(m => new ModChoice(m.Kind, m.Text, m.HasValue, m.Min, m.Max, m.Ru))) : language == GameLanguage.German ? WaystonesDe : Waystones;
 
     // The lines a tablet of this kind can carry: the generic ones and the kind's own.
     public static IReadOnlyList<ModChoice> Tablets(TabletKind kind, string language = GameLanguage.English) =>
-        Ordered(TabletMods.For(kind).Select(m => new ModChoice(m.Kind, m.Text, m.HasValue, m.Min, m.Max, language == GameLanguage.German ? m.De : null)));
+        Ordered(TabletMods.For(kind).Select(m => new ModChoice(m.Kind, m.Text, m.HasValue, m.Min, m.Max, language == GameLanguage.Russian ? m.Ru : language == GameLanguage.German ? m.De : null)));
 
     private static ModChoice[] Ordered(IEnumerable<ModChoice> choices) => choices.OrderBy(c => c.Kind == "prefix" ? 0 : 1).ThenBy(c => c.Shown ?? c.ModText).ToArray();
 }

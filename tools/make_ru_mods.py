@@ -1,56 +1,56 @@
+"""Add safe Russian OCR aliases from a reviewed trade2 stats snapshot.
+
+Usage: python tools/make_ru_mods.py ru-stats.json
+Reviewed game-client Russian templates remain canonical. Trade filters with
+the opposite sign, different placeholder types, or different fixed numbers
+must be reviewed manually, never copied over the client text.
+"""
+import argparse
 import json
-import os
-import traceback
-import urllib.request
+import re
+from collections import defaultdict
+from pathlib import Path
 
-HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) poe2pricer-ru-mods/1.0",
-    "Accept": "application/json",
-}
+ROOT = Path(__file__).resolve().parents[1]
 
-def fetch_ru_stats():
-    domain = ".".join(["ru", "pathofexile", "com"])
-    url = f"https://{domain}/api/trade2/data/stats"
-    print(f"Скачиваю: {url}")
-    req = urllib.request.Request(url, headers=HEADERS)
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
-    by_id = {}
-    for group in data.get("result", []):
-        for entry in group.get("entries", []):
-            stat_id = entry.get("id")
-            text = entry.get("text")
-            if stat_id and text and stat_id not in by_id:
-                by_id[stat_id] = text
-    return by_id
 
-def patch_mods(path, by_id):
-    with open(path, "r", encoding="utf-8") as f:
-        doc = json.load(f)
-    updated = 0
-    total = 0
-    for mod in doc.get("mods", []):
-        for line in mod.get("lines", []):
-            total += 1
-            trade_id = line.get("trade")
-            if trade_id and trade_id in by_id:
-                line["ru"] = by_id[trade_id]
-                updated += 1
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(doc, f, ensure_ascii=False, indent=1)
-        f.write("\n")
-    print(f"{path}: добавлено {updated} из {total} русских строк")
+def safe_alias(client, candidate):
+    return (
+        client != candidate
+        and client.count("#") == candidate.count("#")
+        and client.count("-#") == candidate.count("-#")
+        and re.findall(r"\d+", client) == re.findall(r"\d+", candidate)
+    )
 
-def main():
-    base = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    by_id = fetch_ru_stats()
-    print(f"Загружено {len(by_id)} статов из API")
-    patch_mods(os.path.join(base, "data", "waystones", "mods.json"), by_id)
-    patch_mods(os.path.join(base, "data", "tablets", "mods.json"), by_id)
+
+def patch(path, stats):
+    doc = json.loads(path.read_bytes())
+    changed = False
+    for mod in doc["mods"]:
+        for line in mod["lines"]:
+            client = line.get("ru")
+            candidates = stats.get(line.get("trade"), set())
+            if not client or line.get("tradeNegated") or len(candidates) != 1:
+                continue
+            candidate = next(iter(candidates))
+            if safe_alias(client, candidate):
+                aliases = line.setdefault("ruAliases", [])
+                if candidate not in aliases:
+                    aliases.append(candidate)
+                    changed = True
+    if changed:
+        path.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"{path.name}: {'aliases updated' if changed else 'no change'}")
+
 
 if __name__ == "__main__":
-    try:
-        main()
-    except Exception:
-        traceback.print_exc()
-    input("\nНажмите Enter, чтобы закрыть окно...")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("stats", type=Path)
+    args = parser.parse_args()
+    stats = defaultdict(set)
+    for group in json.loads(args.stats.read_bytes())["result"]:
+        for entry in group.get("entries", []):
+            if entry.get("id") and entry.get("text"):
+                stats[entry["id"]].add(entry["text"])
+    for kind in ("waystones", "tablets"):
+        patch(ROOT / "data" / kind / "mods.json", stats)

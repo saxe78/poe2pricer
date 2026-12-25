@@ -7,7 +7,7 @@ TABLET_KINDS_RU = {
     "Delirium Tablet": ("Плитка Делириума", ["Добавляет на карту зеркало Делириума", "Осталось зарядов - #"]),
     "Expedition Tablet": ("Плитка Экспедиции", ["Добавляет на карту экспедицию калгууров", "Осталось зарядов - #"]),
     "Irradiated Tablet": ("Заражённая плитка", ["Добавляет Заражение на карту", "Осталось зарядов - #"]),
-    "Overseer Tablet": ("Плитка Надзирателя", ["Усиливает босса карты на карте", "Осталось зарядов - #"]),
+    "Overseer Tablet": ("Плитка Смотрителя", ["Усиливает босса карты на карте", "Осталось зарядов - #"]),
     "Ritual Tablet": ("Плитка Ритуала", ["Добавляет на карту алтари Ритуала", "Осталось зарядов - #"]),
     "Temple Tablet": ("Плитка храма", ["Добавляет на карту маяки ваал", "Осталось зарядов - #"]),
 }
@@ -27,8 +27,8 @@ def main():
     for k in doc.get("kinds", []):
         en_name = k["name"]
         default_ru, implicit_ru = TABLET_KINDS_RU.get(en_name, (en_name, k["implicit"]))
-        k["ru"] = names_ru.get(en_name, default_ru)
-        k["implicitRu"] = implicit_ru
+        k["ru"] = names_ru.get(en_name, k.get("ru", default_ru))
+        k["implicitRu"] = list(dict.fromkeys(k.get("implicitRu", []) + implicit_ru))
         print(f"{en_name} -> {k['ru']}")
 
     with open(mods_path, "w", encoding="utf-8") as f:
@@ -39,4 +39,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-    input("\nНажмите Enter, чтобы закрыть окно...")

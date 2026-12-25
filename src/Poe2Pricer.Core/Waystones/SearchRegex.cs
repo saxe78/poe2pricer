@@ -57,6 +57,8 @@ public static partial class SearchRegex
     // language: the client's (GameLanguage); the lines are matched in the words it shows.
     public static string Build(WaystoneProfile profile, string language)
     {
+        if (language == GameLanguage.Russian)
+            return ""; // Do not copy English patterns into a Russian game client.
         var w = In(language);
         var terms = new List<string>();
         // The tier always: it names the item class, without it a profile's mod terms match tablet

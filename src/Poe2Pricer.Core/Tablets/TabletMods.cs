@@ -17,7 +17,7 @@ public sealed record TabletKind(string Name, string Tag, string[] Implicit, stri
 // One line a tablet can carry, as WaystoneMod for waystones: Tablet names the kind that alone
 // rolls it, null for a line every kind rolls. From data/tablets/mods.json
 // (tools/tablet_mods.py).
-public sealed record TabletMod(string Kind, string? Tablet, string Text, string Stat, int? Min, int? Max, string? Trade, bool TradeNegated, string? De = null, string? Ru = null)
+public sealed record TabletMod(string Kind, string? Tablet, string Text, string Stat, int? Min, int? Max, string? Trade, bool TradeNegated, string? De = null, string? Ru = null, string[]? RuAliases = null)
 {
     public bool HasValue => Text.Contains('#');
 
@@ -26,7 +26,7 @@ public sealed record TabletMod(string Kind, string? Tablet, string Text, string 
     // The line as the German client writes it (WaystoneMod.KeyDe).
     public string KeyDe { get; } = WaystoneMods.KeyOf(De ?? Text);
 
-    public string KeyRu { get; } = WaystoneMods.KeyOf(Ru ?? Text);
+    public string[] Keys => [Key, KeyDe, .. (Ru is null ? Array.Empty<string>() : new[] { WaystoneMods.KeyOf(Ru) }), .. (RuAliases ?? []).Select(WaystoneMods.KeyOf)];
 
     // The same thing said twice: a generic prefix ("Map contains an additional Essence") and
     // an Overseer suffix ("Map contains # additional Essences") have different stats and
@@ -71,12 +71,13 @@ public static partial class TabletMods
                     line.TryGetProperty("trade", out var trade) && trade.ValueKind == JsonValueKind.String ? trade.GetString() : null,
                     line.TryGetProperty("tradeNegated", out var negated) && negated.ValueKind == JsonValueKind.True,
                     line.TryGetProperty("de", out var lineDe) && lineDe.ValueKind == JsonValueKind.String ? lineDe.GetString() : null,
-                    line.TryGetProperty("ru", out var lineRu) && lineRu.ValueKind == JsonValueKind.String ? lineRu.GetString() : null));
+                    line.TryGetProperty("ru", out var lineRu) && lineRu.ValueKind == JsonValueKind.String ? lineRu.GetString() : null,
+                    line.TryGetProperty("ruAliases", out var aliases) ? aliases.EnumerateArray().Select(v => v.GetString()!).ToArray() : null));
         }
         foreach (var generic in mods.Where(m => m.Tablet is null && !m.HasValue))
-            foreach (var own in mods.Where(m => m.Tablet is not null && m.HasValue && m.Stat != generic.Stat))
-                if (Singulars(generic.Key).Overlaps(Singulars(own.Key)))
-                    (generic.Twin, own.Twin) = (own, generic);
+        foreach (var own in mods.Where(m => m.Tablet is not null && m.HasValue && m.Stat != generic.Stat))
+            if (Singulars(generic.Key).Overlaps(Singulars(own.Key)))
+                (generic.Twin, own.Twin) = (own, generic);
         All = mods;
     }
 
@@ -116,12 +117,16 @@ public static partial class TabletMods
             if (Kinds.FirstOrDefault(k => k.De is { } de && WaystoneMods.KeyOf(de.Split(' ', '-')[0]) == word) is { } kind)
                 return kind;
         }
-        string lineKey = WaystoneMods.KeyOf(line);
-        if (lineKey.Contains("\u043f\u043b\u0438\u0442\u043a"))
-            foreach (var kind in Kinds)
-                if (kind.Ru is { } ru && WaystoneMods.KeyOf(ru) is { Length: >= 6 } ruKey && WaystoneMods.PartDistance(ruKey, lineKey) <= 2)
-                    return kind;
-        return null;
+        string key = WaystoneMods.KeyOf(line);
+        var exact = Kinds.Where(k => k.Ru is { } ru && key.Contains(WaystoneMods.KeyOf(ru), StringComparison.Ordinal)).ToArray();
+        if (exact.Length != 0)
+            return exact.Length == 1 ? exact[0] : null;
+        if (!key.Contains("плитк"))
+            return null;
+        var near = Kinds.Where(k => k.Ru is not null)
+            .Select(k => (Kind: k, Distance: WaystoneMods.PartDistance(WaystoneMods.KeyOf(k.Ru!), key)))
+            .Where(k => k.Distance <= 1).OrderBy(k => k.Distance).ToArray();
+        return near.Length == 1 || (near.Length > 1 && near[0].Distance < near[1].Distance) ? near[0].Kind : null;
     }
 
     public static bool IsTitle(string line) => KindOf(line) is not null;
@@ -129,7 +134,7 @@ public static partial class TabletMods
     // The mod of this kind an OCR line stands for, as WaystoneMods.Match: nearest key within
     // the tolerance, letters only.
     public static (TabletMod Mod, int Distance)? Match(string line, TabletKind kind) =>
-        WaystoneMods.Nearest(WaystoneMods.KeyOf(line), For(kind), m => [m.Key, m.KeyDe, m.KeyRu]);
+        WaystoneMods.Nearest(WaystoneMods.KeyOf(line), For(kind), m => m.Keys);
 
     [GeneratedRegex(@"\b(Abyss|Breach|Delirium|Expedition|Irradiated|Overseer|Ritual|Temple)\W{1,3}Tablet\b", RegexOptions.IgnoreCase)]
     private static partial Regex Title();
@@ -137,5 +142,4 @@ public static partial class TabletMods
     // "<word> Tafel" or "<word>-Tafel": the word names the kind (Abgrund, Riss, Bestrahlte, ...).
     [GeneratedRegex(@"(\w+)\W{1,3}Tafel\b", RegexOptions.IgnoreCase)]
     private static partial Regex GermanTitle();
-
 }

@@ -1,4 +1,3 @@
-using System.Text.RegularExpressions;
 using OpenCvSharp;
 using Tune = Poe2Pricer.Core.Tuning.Remnants;
 
@@ -39,8 +38,7 @@ public sealed partial class RemnantReader : IDisposable
                 continue;
             int dx = found.At.X - l.X,
                 dy = found.At.Y - l.Y;
-            // Extend the bottom by 12 px so the last row at the bottom of the scroll view is not clipped for OCR.
-            best = new(l.Mode, l.List with { X = l.List.X + dx, Y = l.List.Y + dy, Height = l.List.Height + 12 }, l.Right + dx, found.Score);
+            best = new(l.Mode, l.List with { X = l.List.X + dx, Y = l.List.Y + dy }, l.Right + dx, found.Score);
         }
         return best;
     }
@@ -91,74 +89,21 @@ public sealed partial class RemnantReader : IDisposable
         return (-1, max);
     }
 
-    // The count is a number; the OCR reads some of its digits as the letters they resemble
-    // ("lx", "IOX" for "10x").
-    [GeneratedRegex(@"^\s*([0-9OoQDlIi|!ZzЗзSsB]{1,3})\s*[xX×хХ]\s+(.{3,})$")]
-    private static partial Regex RowPattern();
-
-    // Russian client writes the stack count in parentheses at the end: "Сфера возвышения (2)",
-    // occasionally followed by a short OCR artefact from the reward icon on the right (e.g. "(1) fi.").
-    [GeneratedRegex(@"^(.{3,}?)\s*\(([0-9OoQDlIi|!Zz\u0417\u0437SsB]{1,3})\)(?:\s*[^\d()]{1,4})?\s*$")]
-    private static partial Regex SuffixCountPattern();
-
-
-    // Strips OCR noise from the rune icons on the left when a long Russian reward name
-    // reaches close to the runes (e.g. "КУ¯• [Ф Ф Совершенная сфера усиления").
-    [GeneratedRegex(@"^(?:[^а-яА-ЯёЁ\d]*[А-ЯЁA-Z]{1,2}[^а-яА-ЯёЁ\d]+)+(?=[А-ЯЁ][а-яё]{2,})")]
-    private static partial Regex LeadingRuneNoisePattern();
-
-    // A reward is the line that ends at the list's right edge: the game writes the name
-    // right-aligned, the rune symbols stand on the left and read as noise ("ezeü"). Most rewards
-    // are "Nx Name"; some stand without a count ("Unique Belt").
+    // A reward is the line ending at the list's right edge. The Russian list may
+    // show quantity after the name; parse it without stripping gem levels.
     public async Task<RemnantRow[]> ReadAsync(Mat bgr, RemnantWindow window, string language = GameLanguage.English)
     {
-        var lines = await ocr.ReadRegionAsync(bgr, window.List.Rect(), language: language);
+        var list = language == GameLanguage.Russian ? window.List with { Height = window.List.Height + 12 } : window.List;
+        var lines = await ocr.ReadRegionAsync(bgr, list.Rect(), language: language);
         var rows = new List<RemnantRow>();
-        foreach (var (rawText, y, _, right) in lines)
+        foreach (var (text, y, _, right) in lines)
         {
-            if (right < window.List.Right - Tune.RightAligned)
+            if (right < window.List.Right - Tune.RightAligned || RemnantText.Parse(text, language) is not { } parsed)
                 continue;
-            var text = language == GameLanguage.Russian ? LeadingRuneNoisePattern().Replace(rawText, "") : rawText;
-            var m = RowPattern().Match(text);
-
-            if (m.Success)
-            {
-                var digits = new string(m.Groups[1].Value.Select(Digit).ToArray());
-                if (int.TryParse(digits, out int count) && count > 0)
-                {
-                    rows.Add(new(count, m.Groups[2].Value.Trim(), y, RowPicture.Of(bgr, window.List, y)));
-                    continue;
-                }
-            }
-            var suffix = SuffixCountPattern().Match(text);
-            if (suffix.Success)
-            {
-                var digits = new string(suffix.Groups[2].Value.Select(Digit).ToArray());
-                if (int.TryParse(digits, out int count) && count > 0)
-                {
-                    rows.Add(new(count, suffix.Groups[1].Value.Trim(), y, RowPicture.Of(bgr, window.List, y)));
-                    continue;
-                }
-            }
-            if (text.Count(char.IsLetter) >= 3)
-                rows.Add(new(1, text.Trim(), y, RowPicture.Of(bgr, window.List, y)));
+            rows.Add(new(parsed.Count, parsed.Text, y, RowPicture.Of(bgr, list, y)));
         }
         return rows.OrderBy(r => r.CenterY).ToArray();
     }
-    private static char Digit(char read) =>
-        read switch
-        {
-            >= '0' and <= '9' => read,
-            'O' or 'o' or '\u041E' or '\u043E' or 'Q' or 'D' => '0',
-            'Z' or 'z' => '2',
-            '\u0417' or '\u0437' => '3',
-            '\u0427' => '4',
-            'S' or 's' => '5',
-            '\u0431' => '6',
-            'B' or '\u0412' => '8',
-            _ => '1',
-        };
-
 
     // Coarse picture of the list; a scroll or a new remnant changes it.
     public static double[] Signature(Mat bgr, RemnantWindow window)

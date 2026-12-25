@@ -862,7 +862,7 @@ Was GGG zu Drittprogrammen gesagt hat, mit Quellen, und was das für dieses Prog
     <value>Der Mod „{0}“ steht nicht mehr in der Liste des Spiels; seine Zeile bleibt leer. Neu wählen und speichern.</value>
   </data>
   <data name="GameLanguageNotRead" xml:space="preserve">
-    <value>Spielsprache „{0}“ wird nicht gelesen: Preise brauchen den englischen oder deutschen Spielclient.</value>
+    <value>Spielsprache „{0}“ wird nicht gelesen: Preise brauchen den englischen, deutschen oder russischen Spielclient.</value>
   </data>
   <data name="SwitchRumours" xml:space="preserve">
     <value>Expedition (Gerüchte)</value>
@@ -911,5 +911,23 @@ Was GGG zu Drittprogrammen gesagt hat, mit Quellen, und was das für dieses Prog
   </data>
   <data name="RunesNotSaved" xml:space="preserve">
     <value>Die Runen-Klassen konnten nicht geschrieben werden: {0}</value>
+  </data>
+  <data name="RussianOcrMissing" xml:space="preserve">
+    <value>Windows-OCR für Russisch (ru-RU) fehlt. Bildbasierte Preise funktionieren, russischer Text kann aber nicht gelesen werden. poe2pricer zum Installieren neu starten.</value>
+  </data>
+  <data name="RussianFeaturesPreview" xml:space="preserve">
+    <value>Russischer Client: Wegsteine, Tafeln und Inselgerüchte experimentell; Truhensuche wird noch nicht unterstützt.</value>
+  </data>
+  <data name="TextRecognitionOfferRussian" xml:space="preserve">
+    <value>Der russische Spielclient benötigt die russische Windows-Texterkennung (ru-RU). Jetzt installieren? Windows fragt nach Administratorrechten und lädt die Funktion herunter.</value>
+  </data>
+  <data name="TextRecognitionFailedRussian" xml:space="preserve">
+    <value>Russische Texterkennung konnte nicht installiert werden ({0}). Russisch mit optischer Zeichenerkennung in Windows hinzufügen und poe2pricer erneut starten.</value>
+  </data>
+  <data name="TextRecognitionInstallingRussian" xml:space="preserve">
+    <value>Die russische Windows-Texterkennung wird installiert. Dies kann einige Minuten dauern.</value>
+  </data>
+  <data name="TextRecognitionRestartPendingRussian" xml:space="preserve">
+    <value>Windows muss vor der Installation der russischen Texterkennung neu starten. Danach poe2pricer erneut starten.</value>
   </data>
 </root>

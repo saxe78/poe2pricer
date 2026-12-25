@@ -68,7 +68,7 @@ public sealed class PriceBook(string league)
                 return names;
             names = language == GameLanguage.English
                 ? byName.Keys.Select(n => (n, n)).ToArray()
-                : byName.Keys.Select(n => (Shown: GameNames.In(language, n), English: n)).GroupBy(n => n.Shown).Where(g => g.Count() == 1).Select(g => g.Single()).ToArray();
+                : byName.Keys.Select(n => (Shown: GameNames.In(language, n), English: n)).ToArray();
             return shownIn[language] = names;
         }
     }
@@ -88,27 +88,20 @@ public sealed class PriceBook(string league)
     // compared with what the game calls the priced items there (GameNames); what comes back is
     // the English name the price stands under. Compared are the names with a price only, in
     // whatever language — about a thousand, never the whole table of the game's names. A name
-    // that two priced items share in that language names neither.
+    // that two priced items share in that language names neither (the tie check below).
     public (string Name, Price Price)? Match(string text, string language = GameLanguage.English)
     {
-        if (language == GameLanguage.Russian && text.IndexOf(':') is > 0 and var colon)
-        {
-            var prefix = text[..colon].Trim();
-            if (prefix.StartsWith("Уровень умения", StringComparison.OrdinalIgnoreCase)
-                || prefix.StartsWith("Уровень поддержки", StringComparison.OrdinalIgnoreCase)
-                || prefix.Equals("Умение", StringComparison.OrdinalIgnoreCase)
-                || prefix.Equals("Поддержка", StringComparison.OrdinalIgnoreCase))
-            {
-                text = text[(colon + 1)..].Trim();
-            }
-        }
         static string Digits(string s) => new(s.Where(char.IsDigit).ToArray());
-        string Fold(string s) => new(s.Replace('’', '\'').ToLowerInvariant().Where(c => char.IsLetterOrDigit(c) || c == '\'').ToArray());
+        string Fold(string s) => new(s.Replace('’', '\'').ToLowerInvariant().Replace('ё', 'е').Where(c => char.IsLetterOrDigit(c) || c == '\'').ToArray());
+        if (language == GameLanguage.Russian && text.IndexOf(':') is > 0 and var colon
+            && Fold(text[..colon]) is "уровеньумения" or "уровеньподдержки" or "умение" or "поддержка")
+            text = text[(colon + 1)..].Trim();
         var key = Fold(text);
         if (key.Length < Tuning.Labels.MinimumKeyLength)
             return null;
         string? best = null;
         int bestDistance = int.MaxValue;
+        bool tied = false;
         foreach (var (shown, name) in NamesIn(language))
         {
             var other = Fold(shown);
@@ -118,9 +111,14 @@ public sealed class PriceBook(string league)
                 continue;
             int d = TitleReader.Distance(key, other);
             if (d < bestDistance)
+            {
                 (best, bestDistance) = (name, d);
+                tied = false;
+            }
+            else if (d == bestDistance && best != name)
+                tied = true;
         }
-        return best is not null && bestDistance <= Math.Max(1, key.Length / Tuning.Labels.EditsPerLetters) ? (best, Find(best)!) : null;
+        return !tied && best is not null && bestDistance <= Math.Max(1, key.Length / Tuning.Labels.EditsPerLetters) ? (best, Find(best)!) : null;
     }
 
     // Prices are given in the response's primary currency (divine; exalted in a league that has

@@ -31,8 +31,28 @@ public sealed record OcrLine(string Text, IReadOnlyList<OcrWord> Words)
 // lines are returned and matched against the catalog.
 public sealed class TitleReader
 {
-    private readonly OcrEngine engine;
-    private readonly OcrEngine? russianEngine;
+    private readonly string defaultLanguage;
+    private readonly Dictionary<string, OcrEngine> engines = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Lock engineLock = new();
+
+    public static string OcrLanguage(string gameLanguage) =>
+        gameLanguage == GameLanguage.Russian ? "ru-RU" : "en-US";
+
+    private OcrEngine? Engine(string gameLanguage)
+    {
+        string tag = gameLanguage == GameLanguage.Russian ? "ru-RU" : defaultLanguage;
+        lock (engineLock)
+        {
+            if (engines.TryGetValue(tag, out var existing))
+                return existing;
+            if (!Available(tag))
+                return null;
+            var found = OcrEngine.TryCreateFromLanguage(new Language(tag));
+            if (found is not null)
+                engines[tag] = found;
+            return found;
+        }
+    }
 
     // Windows' recognizer takes one picture at a time ("Another RecognizeAsync operation is
     // already running!"): a diagnosis reading every window while a follow runs would collide.
@@ -43,15 +63,12 @@ public sealed class TitleReader
 
     public TitleReader(string language = "en-US")
     {
-        engine =
-            OcrEngine.TryCreateFromLanguage(new Language(language))
-            ?? throw Texts.Failure(m => new InvalidOperationException(m), "OcrMissing", language, string.Join(", ", OcrEngine.AvailableRecognizerLanguages.Select(l => l.LanguageTag)));
-        russianEngine = OcrEngine.TryCreateFromLanguage(new Language("ru-RU"));
+        defaultLanguage = language;
     }
 
     // popup: the size the game draws its popups at (GameConfig.PopupSize); the title bar grows
     // with it, and the titles read right at every popup size.
-    public async Task<string[]> ReadAsync(Mat bgr, Occluder tooltip, double popup = GameConfig.StandardPopup)
+    public async Task<string[]> ReadAsync(Mat bgr, Occluder tooltip, double popup = GameConfig.StandardPopup, string language = GameLanguage.English)
     {
         if (!tooltip.Kind.StartsWith("tooltip-"))
             return [];
@@ -66,7 +83,7 @@ public sealed class TitleReader
         using var crop = new Mat(bgr, area);
         using var large = new Mat();
         Cv2.Resize(crop, large, new Size(), Tune.Enlarge, Tune.Enlarge, InterpolationFlags.Cubic);
-        return await RecognizeAsync(large);
+        return await RecognizeAsync(large, language);
     }
 
     // Any screen region, enlarged 2× before OCR; returns lines with their vertical centre and
@@ -74,7 +91,6 @@ public sealed class TitleReader
     public async Task<(string Text, double CenterY, double Left, double Right)[]> ReadRegionAsync(Mat bgr, Rect region, double scale = 2, TextPrep prep = TextPrep.Plain, string language = GameLanguage.English)
     {
         var (area, result) = await RecognizeRegionAsync(bgr, region, scale, prep, language);
-
         if (result is null)
             return [];
         return result
@@ -107,7 +123,7 @@ public sealed class TitleReader
             .ToArray();
     }
 
-    private async Task<(Rect Area, OcrResult? Result)> RecognizeRegionAsync(Mat bgr, Rect region, double scale, TextPrep prep, string language = GameLanguage.English)
+    private async Task<(Rect Area, OcrResult? Result)> RecognizeRegionAsync(Mat bgr, Rect region, double scale, TextPrep prep, string language)
     {
         // What of the region lies in the picture; the lines are placed from there, so that a
         // region cut at the left or upper edge places its lines right. A region outside the
@@ -158,11 +174,15 @@ public sealed class TitleReader
         return kept;
     }
 
-    private async Task<string[]> RecognizeAsync(Mat image) => (await TextAsync(image)).Lines.Select(l => l.Text).ToArray();
+    private async Task<string[]> RecognizeAsync(Mat image, string language) => (await TextAsync(image, language))?.Lines.Select(l => l.Text).ToArray() ?? [];
 
     // The picture as Windows' text recognition takes it: by way of a PNG in memory.
-    private async Task<OcrResult> TextAsync(Mat image, string language = GameLanguage.English)
+    private async Task<OcrResult?> TextAsync(Mat image, string language)
     {
+        // Never feed Cyrillic to English OCR: an incorrect reading could name the wrong item.
+        var engine = Engine(language);
+        if (engine is null)
+            return null;
         Cv2.ImEncode(".png", image, out byte[] bytes);
         using var stream = new InMemoryRandomAccessStream();
         using (var writer = new DataWriter(stream))
@@ -177,8 +197,7 @@ public sealed class TitleReader
         await one.WaitAsync();
         try
         {
-            var activeEngine = language == GameLanguage.Russian && russianEngine is not null ? russianEngine : engine;
-            return await activeEngine.RecognizeAsync(bitmap);
+            return await engine.RecognizeAsync(bitmap);
         }
         finally
         {
@@ -197,16 +216,19 @@ public sealed class TitleReader
         var keys = lines.Select(Key).Where(k => k.Length >= Tune.MinimumKeyLength).ToArray();
         if (keys.Length == 0)
             return null;
-        var best = candidates
+        var ranked = candidates
             .Select(c => (Item: c, Name: Key(GameNames.In(language, c.NameEn))))
             .Select(c => (c.Item, c.Name, Distance: keys.Min(k => Distance(k, c.Name))))
-            .MinBy(c => c.Distance);
-        return best.Item is not null && best.Distance <= Math.Max(1, best.Name.Length / Tune.DistancePerLength)
+            .OrderBy(c => c.Distance).Take(2).ToArray();
+        if (ranked.Length == 0 || (ranked.Length > 1 && ranked[0].Distance == ranked[1].Distance))
+            return null;
+        var best = ranked[0];
+        return best.Distance <= Math.Max(1, best.Name.Length / Tune.DistancePerLength)
             ? (best.Item, best.Distance)
             : null;
     }
 
-    public static string Key(string s) => new(s.ToLowerInvariant().Where(char.IsLetter).ToArray());
+    public static string Key(string s) => new(s.ToLowerInvariant().Replace('ё', 'е').Where(char.IsLetter).ToArray());
 
     // Edit distance; also behind the price names (PriceBook).
     public static int Distance(string a, string b)
