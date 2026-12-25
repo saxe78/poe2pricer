@@ -31,7 +31,8 @@
        24
       ]
      ],
-     "trade": "explicit.stat_1890519597"
+     "trade": "explicit.stat_1890519597",
+     "ru": "#% увеличение урона монстров"
     }
    ]
   },
@@ -65,7 +66,8 @@
        30
       ]
      ],
-     "trade": "explicit.stat_95249895"
+     "trade": "explicit.stat_95249895",
+     "ru": "На #% больше здоровья монстров"
     }
    ]
   },
@@ -99,7 +101,8 @@
        16
       ]
      ],
-     "trade": "explicit.stat_1898978455"
+     "trade": "explicit.stat_1898978455",
+     "ru": "Урон монстров пробивает #% сопротивлений стихиям"
     }
    ]
   },
@@ -133,7 +136,8 @@
        45
       ]
      ],
-     "trade": "explicit.stat_1879340377"
+     "trade": "explicit.stat_1879340377",
+     "ru": "Монстры разрушают броню в размере #% от нанесенного физического урона"
     }
    ]
   },
@@ -167,7 +171,8 @@
        24
       ]
      ],
-     "trade": "explicit.stat_2200661314"
+     "trade": "explicit.stat_2200661314",
+     "ru": "Монстры наносят #% от их урона в виде дополнительного урона хаосом"
     }
    ]
   },
@@ -201,7 +206,8 @@
        24
       ]
      ],
-     "trade": "explicit.stat_211727"
+     "trade": "explicit.stat_211727",
+     "ru": "Монстры наносят #% от их урона в виде дополнительного урона от холода"
     }
    ]
   },
@@ -235,7 +241,8 @@
        24
       ]
      ],
-     "trade": "explicit.stat_92381065"
+     "trade": "explicit.stat_92381065",
+     "ru": "Монстры наносят #% от их урона в виде дополнительного урона от огня"
     }
    ]
   },
@@ -269,7 +276,8 @@
        24
       ]
      ],
-     "trade": "explicit.stat_512071314"
+     "trade": "explicit.stat_512071314",
+     "ru": "Монстры наносят #% от их урона в виде дополнительного урона от молнии"
     }
    ]
   },
@@ -303,7 +311,8 @@
        25
       ]
      ],
-     "trade": "explicit.stat_2506820610"
+     "trade": "explicit.stat_2506820610",
+     "ru": "Монстры с #% шансом могут наложить кровотечение при нанесении удара"
     }
    ]
   },
@@ -337,7 +346,8 @@
        40
       ]
      ],
-     "trade": "explicit.stat_95221307"
+     "trade": "explicit.stat_95221307",
+     "ru": "Монстры с #% шансом могут наложить отравление при нанесении удара"
     }
    ]
   },
@@ -371,7 +381,8 @@
        50
       ]
      ],
-     "trade": "explicit.stat_1588049749"
+     "trade": "explicit.stat_1588049749",
+     "ru": "Меткость монстров повышена на #%"
     }
    ]
   },
@@ -397,7 +408,8 @@
        15
       ]
      ],
-     "trade": "explicit.stat_3909654181"
+     "trade": "explicit.stat_3909654181",
+     "ru": "Скорость атаки, сотворения чар и передвижения монстров повышена на #%"
     }
    ]
   },
@@ -431,7 +443,8 @@
        300
       ]
      ],
-     "trade": "explicit.stat_2753083623"
+     "trade": "explicit.stat_2753083623",
+     "ru": "Монстры имеют #% повышение шанса критического удара"
     },
     {
      "text": "Monsters have +#% Critical Damage Bonus",
@@ -457,7 +470,8 @@
        30
       ]
      ],
-     "trade": "explicit.stat_57326096"
+     "trade": "explicit.stat_57326096",
+     "ru": "#% к бонусу критического урона монстров"
     }
    ]
   },
@@ -491,7 +505,8 @@
        110
       ]
      ],
-     "trade": "explicit.stat_115425161"
+     "trade": "explicit.stat_115425161",
+     "ru": "Монстры имеют #% увеличение накопления шкалы оглушения"
     }
    ]
   },
@@ -525,7 +540,8 @@
        30
       ]
      ],
-     "trade": "explicit.stat_3796523155"
+     "trade": "explicit.stat_3796523155",
+     "ru": "На #% меньше эффекта проклятий на монстрах"
     }
    ]
   },
@@ -559,7 +575,8 @@
        40
       ]
      ],
-     "trade": "explicit.stat_1054098949"
+     "trade": "explicit.stat_1054098949",
+     "ru": "+#% к сопротивлению монстров стихиям"
     }
    ]
   },
@@ -593,7 +610,8 @@
        4
       ]
      ],
-     "trade": "explicit.stat_3376488707"
+     "trade": "explicit.stat_3376488707",
+     "ru": "#% максимум сопротивлений игроков"
     }
    ]
   },
@@ -607,7 +625,8 @@
      "text": "Area has patches of Chilled Ground",
      "de": "Gebiet hat stellenweise unterkühlenden Boden",
      "stat": "map_ground_ice_base_magnitude",
-     "trade": "explicit.stat_349586058"
+     "trade": "explicit.stat_349586058",
+     "ru": "Область имеет участки замерзшей земли"
     }
    ]
   },
@@ -621,7 +640,8 @@
      "text": "Area has patches of Ignited Ground",
      "de": "Gebiet hat stellenweise entzündeten Boden",
      "stat": "map_base_ground_fire_damage_to_deal_per_10_seconds",
-     "trade": "explicit.stat_133340941"
+     "trade": "explicit.stat_133340941",
+     "ru": "В области есть участки подожженной земли"
     }
    ]
   },
@@ -635,7 +655,8 @@
      "text": "Area has patches of Shocked Ground",
      "de": "Gebiet hat stellenweise schockenden Boden",
      "stat": "map_ground_lightning",
-     "trade": "explicit.stat_3477720557"
+     "trade": "explicit.stat_3477720557",
+     "ru": "Область содержит участки заряженной земли"
     }
    ]
   },
@@ -669,7 +690,8 @@
        130
       ]
      ],
-     "trade": "explicit.stat_3877264671"
+     "trade": "explicit.stat_3877264671",
+     "ru": "#% усиление наложения стихийных состояний у монстров"
     }
    ]
   },
@@ -683,7 +705,8 @@
      "text": "Monsters are Armoured",
      "de": "Monster haben Rüstung",
      "stat": "map_monsters_additional_strength_ratio_%_for_armour",
-     "trade": "explicit.stat_2539290279"
+     "trade": "explicit.stat_2539290279",
+     "ru": "Монстры бронированы"
     }
    ]
   },
@@ -697,7 +720,8 @@
      "text": "Monsters are Evasive",
      "de": "Monster sind ausweichend",
      "stat": "map_monsters_additional_dexterity_ratio_%_for_evasion",
-     "trade": "explicit.stat_2570249991"
+     "trade": "explicit.stat_2570249991",
+     "ru": "Монстры уклончивы"
     }
    ]
   },
@@ -719,7 +743,8 @@
        25
       ]
      ],
-     "trade": "explicit.stat_2887760183"
+     "trade": "explicit.stat_2887760183",
+     "ru": "Монстры получают #% от максимума здоровья в виде дополнительного энергетического щита"
     }
    ]
   },
@@ -753,7 +778,8 @@
        79
       ]
      ],
-     "trade": "explicit.stat_4101943684"
+     "trade": "explicit.stat_4101943684",
+     "ru": "Монстры имеют #% увеличение порога оглушения"
     },
     {
      "text": "Monsters have #% increased Ailment Threshold",
@@ -779,7 +805,8 @@
        79
       ]
      ],
-     "trade": "explicit.stat_1994551050"
+     "trade": "explicit.stat_1994551050",
+     "ru": "Монстры имеют #% увеличение порога состояний"
     }
    ]
   },
@@ -813,7 +840,8 @@
        30
       ]
      ],
-     "trade": "explicit.stat_337935900"
+     "trade": "explicit.stat_337935900",
+     "ru": "Монстры получают #% уменьшение дополнительного урона от критических ударов"
     }
    ]
   },
@@ -827,7 +855,8 @@
      "text": "Players are periodically Cursed with Elemental Weakness",
      "de": "Spieler werden periodisch verflucht mit Elementarempfindlichkeit",
      "stat": "map_elemental_weakness_curse_zones",
-     "trade": "explicit.stat_554690751"
+     "trade": "explicit.stat_554690751",
+     "ru": "Область проклята Уязвимостью к стихиям"
     }
    ]
   },
@@ -841,7 +870,8 @@
      "text": "Players are periodically Cursed with Enfeeble",
      "de": "Spieler werden periodisch verflucht mit Schwächen",
      "stat": "map_enfeeble_curse_zones",
-     "trade": "explicit.stat_2029171424"
+     "trade": "explicit.stat_2029171424",
+     "ru": "Область проклята Слабостью"
     }
    ]
   },
@@ -855,7 +885,8 @@
      "text": "Players are periodically Cursed with Temporal Chains",
      "de": "Spieler werden periodisch verflucht mit Fesseln der Zeit",
      "stat": "map_temporal_chains_curse_zones",
-     "trade": "explicit.stat_1629357380"
+     "trade": "explicit.stat_1629357380",
+     "ru": "Область проклята Путами времени"
     }
    ]
   },
@@ -889,7 +920,8 @@
        24
       ]
      ],
-     "trade": "explicit.stat_2549889921"
+     "trade": "explicit.stat_2549889921",
+     "ru": "Игроки получают уменьшение зарядов флакона на #%"
     }
    ]
   },
@@ -924,7 +956,8 @@
       ]
      ],
      "tradeNegated": true,
-     "trade": "explicit.stat_941368244"
+     "trade": "explicit.stat_941368244",
+     "ru": "Игроки имеют на #% больше скорости перезарядки умений"
     }
    ]
   },
@@ -958,7 +991,8 @@
        29
       ]
      ],
-     "trade": "explicit.stat_4181072906"
+     "trade": "explicit.stat_4181072906",
+     "ru": "Скорость восстановления здоровья и энергетического щита игроков на #% меньше"
     }
    ]
   }

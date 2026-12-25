@@ -52,13 +52,17 @@ public static partial class TabletTooltip
             return null;
         string titleLine = lines[title].Trim();
         string titleKey = WaystoneMods.KeyOf(titleLine);
-        bool baseOnly = titleKey == WaystoneMods.KeyOf(kind.Name) || (kind.De is { } de && titleKey == WaystoneMods.KeyOf(de));
+        bool baseOnly = titleKey == WaystoneMods.KeyOf(kind.Name)
+            || (kind.De is { } de && titleKey == WaystoneMods.KeyOf(de))
+            || (kind.Ru is { } ru && TitleReader.Distance(titleKey, WaystoneMods.KeyOf(ru)) <= 2);
         string name = baseOnly && title > 0 ? lines[title - 1].Trim() : titleLine;
         int? uses = null, itemLevel = null;
         var mods = new List<TabletModReading>();
         var unread = new List<string>();
         bool ended = false, unidentified = false;
-        string implicitKey = WaystoneMods.KeyOf(kind.Implicit[0]), implicitKeyDe = WaystoneMods.KeyOf((kind.ImplicitDe ?? kind.Implicit)[0]);
+        string implicitKey = WaystoneMods.KeyOf(kind.Implicit[0]),
+            implicitKeyDe = WaystoneMods.KeyOf((kind.ImplicitDe ?? kind.Implicit)[0]),
+            implicitKeyRu = WaystoneMods.KeyOf((kind.ImplicitRu ?? kind.Implicit)[0]);
         bool afterImplicit = false;
         foreach (var raw in lines.Skip(title + 1))
         {
@@ -82,29 +86,35 @@ public static partial class TabletTooltip
                 continue;
             }
             if (key.StartsWith("canbeusedinapersonalmapdevice") || key.StartsWith("modifierstoamap")
-                || key.StartsWith("kannineinem") || key.StartsWith("werdenumeinerkarte"))
+                || key.StartsWith("kannineinem") || key.StartsWith("werdenumeinerkarte")
+                || key.Contains("вличноймашине") || key.Contains("длядобавлениясвойствнакарту"))
             {
                 ended = true;
                 break;
             }
             // "Tablet: Item Level 81", German "Tafel: Gegenstandsstufe 81".
-            if (key.StartsWith("tablet") || key.StartsWith("tafel"))
+            if (key.StartsWith("tablet") || key.StartsWith("tafel") || key.StartsWith("плитка"))
             {
                 if (ItemLevel().Match(line) is { Success: true } level)
                     itemLevel = int.Parse(level.Groups[1].Value);
                 continue;
             }
-            if (UsesLeft().Match(line) is { Success: true } left && (Near(key, "usesremaining") || Near(key, "nutzungenubrig")))
+            if (UsesLeft().Match(line) is { Success: true } left)
             {
-                uses = int.Parse(left.Groups[1].Value);
+                uses = int.Parse((left.Groups[1].Success ? left.Groups[1] : left.Groups[2]).Value);
                 continue;
             }
-            if (Near(key, implicitKey) || Near(key, implicitKeyDe))
+            if (key.Length == 1 && char.IsDigit(key[0]))
+                continue;
+
+
+
+            if (Near(key, implicitKey) || Near(key, implicitKeyDe) || Near(key, implicitKeyRu))
             {
                 afterImplicit = true;
                 continue;
             }
-            if (key is "implicit" or "implizit" or "prefix" or "prafix" or "suffix" || key.Length < WaystoneMods.MinimumKey)
+            if (key is "implicit" or "implizit" or "prefix" or "prafix" or "suffix" or "собственноесвойство" or "префикс" or "суффикс" || key.Length < WaystoneMods.MinimumKey)
                 continue;
             if (TabletMods.Match(line, kind) is { } found)
             {
@@ -129,7 +139,7 @@ public static partial class TabletTooltip
     [GeneratedRegex(@"^\s*(IMPLICIT|IMPLIZIT|PREFIX|SUFFIX|PR\w?FIX)\b\s*", RegexOptions.IgnoreCase)]
     private static partial Regex Affix();
 
-    [GeneratedRegex(@"\s*[—–-]+\s*Unscalable(\s*Value)?\s*$", RegexOptions.IgnoreCase)]
+    [GeneratedRegex(@"\s*[—–-]+\s*(Unscalable(\s*Value)?|Немасштабируемое(\s*значение)?)\s*$", RegexOptions.IgnoreCase)]
     private static partial Regex Unscalable();
 
     [GeneratedRegex(@"(\d{1,3})\s*$")]
@@ -137,7 +147,7 @@ public static partial class TabletTooltip
 
     // The number at the line's start; the rest of the line is compared with "uses remaining"
     // on its letters.
-    [GeneratedRegex(@"^\s*(\d{1,2})\b")]
+    [GeneratedRegex(@"(?:^\s*(\d{1,2})\b|\b(\d{1,2})\s*$)")]
     private static partial Regex UsesLeft();
 
     [GeneratedRegex(@"^\W*(\d{1,2})\W*$")]

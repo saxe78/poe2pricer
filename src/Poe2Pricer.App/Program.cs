@@ -125,7 +125,7 @@ public static class Program
             try
             {
                 FileLog.Write($"Rumour lines loaded: {rumourShapes.Draw(GameLanguage.English)} of {RumourTexts.All.Count} texts");
-                foreach (string language in new[] { GameLanguage.German })
+                foreach (string language in new[] { GameLanguage.German, GameLanguage.Russian })
                     FileLog.Write($"Rumour lines drawn ({language}): {rumourShapes.Draw(language)} of {RumourTexts.All.Count} texts");
             }
             catch (InvalidDataException e)
@@ -133,6 +133,7 @@ public static class Program
                 FileLog.Write("Error: " + e.Message);
             }
         });
+
         using var pipeline = new Pipeline(settings.DataPath, ui, rumourShapes: rumourShapes);
         var catalog = pipeline.Recognizer.Catalog.Items.ToDictionary(i => i.Id);
         ImageSource? Orb(string id) =>

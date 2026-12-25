@@ -62,34 +62,42 @@ public sealed record WaystoneModReading(WaystoneMod Mod, int? Value, string Line
 
 public static partial class WaystoneTooltip
 {
-    public static bool IsTitle(string line) => Title().IsMatch(line);
+    public static bool IsTitle(string line) => MatchTitle(line) is not null;
+
+    private static (int Tier, int MatchLength)? MatchTitle(string line)
+    {
+        if (Title().Match(line) is { Success: true } m)
+            return (int.Parse(m.Groups[1].Value.Replace(" ", "")), m.Length);
+        if (RussianTier().Match(line) is { Success: true } rm)
+        {
+            string letters = WaystoneMods.KeyOf(line[..rm.Index]);
+            const string target = "\u043f\u0443\u0442\u0435\u0432\u043e\u0439\u043a\u0430\u043c\u0435\u043d\u044c";
+            if (letters.Length >= target.Length - 2 && WaystoneMods.PartDistance(target, letters) <= 2)
+                return (int.Parse(rm.Groups[1].Value.Replace(" ", "")), rm.Index + rm.Length);
+        }
+        return null;
+    }
 
     // "Unidentified" / "Nicht identifiziert" as the OCR may render it, a letter or two off
     // ("Unidentifed", review 08.11.2026): the key within distance 2 of the word.
     public static bool IsUnidentified(string key) =>
-        key.Length >= 9 && (TitleReader.Distance(key, "unidentified") <= 2 || TitleReader.Distance(key, "nichtidentifiziert") <= 2);
+        key.Length >= 9 && (TitleReader.Distance(key, "unidentified") <= 2 || TitleReader.Distance(key, "nichtidentifiziert") <= 2 || TitleReader.Distance(key, "неопознано") <= 2 || TitleReader.Distance(key, "неопознанный") <= 2);
 
     // lines: the tooltip's text lines from top to bottom, as the OCR gives them. null: no
     // waystone title among them.
     public static WaystoneReading? Parse(IReadOnlyList<string> lines)
     {
-        int title = -1, tier = 0;
+        int title = -1, tier = 0, matchLen = 0;
         string titleText = "";
-        // The one title line of a magic waystone ("Penetrating Waystone (Tier 14) of Sleet")
-        // comes from the OCR in two pieces now and then ("PENETRATING WAYSTONE", "IER 14
-        // SLEET", 21.10.2026): when no line names it alone, a line and the next one read
-        // together count as well (not before: a rare's name would join its base line).
         for (int i = 0; i < lines.Count && title < 0; i++)
-            if (Title().Match(lines[i]) is { Success: true } m)
-                (title, tier, titleText) = (i, int.Parse(m.Groups[1].Value), lines[i]);
+            if (MatchTitle(lines[i]) is { } m)
+                (title, tier, matchLen, titleText) = (i, m.Tier, m.MatchLength, lines[i]);
         for (int i = 0; i + 1 < lines.Count && title < 0; i++)
-            if (Title().Match(lines[i] + " " + lines[i + 1]) is { Success: true } joined)
-                (title, tier, titleText) = (i + 1, int.Parse(joined.Groups[1].Value), lines[i] + " " + lines[i + 1]);
-        if (title < 0)
-            return null;
+            if (MatchTitle(lines[i] + " " + lines[i + 1]) is { } joined)
+                (title, tier, matchLen, titleText) = (i + 1, joined.Tier, joined.MatchLength, lines[i] + " " + lines[i + 1]);
         // A rare waystone's name stands on the line above "Waystone (Tier N)"; a magic one's
         // title line is its name ("Penetrating Waystone (Tier 14) of Sleet").
-        bool baseOnly = titleText.Trim().Length - Title().Match(titleText).Length <= BaseSlack;
+        bool baseOnly = titleText.Trim().Length - matchLen <= BaseSlack;
         string name = !baseOnly ? titleText.Trim() : title > 0 && titleText == lines[title] ? lines[title - 1].Trim() : "";
         int? revives = null, itemRarity = null, packSize = null, monsterRarity = null, effectiveness = null, dropChance = null;
         var mods = new List<WaystoneModReading>();
@@ -108,12 +116,13 @@ public static partial class WaystoneTooltip
                 continue;
             }
             if (key.StartsWith("canbeusedinamapdevice") || key.StartsWith("waystonescanonlybeusedonce")
-                || key.StartsWith("kannineinemkartenapparat") || key.StartsWith("wegsteinekonnennureinmal"))
+                || key.StartsWith("kannineinemkartenapparat") || key.StartsWith("wegsteinekonnennureinmal")
+                || key.StartsWith("можноиспользоватьвмашинекартоходца") || key.Contains("путевыекамниодноразовые"))
             {
                 ended = true;
                 break;
             }
-            if (key is "corrupted" or "verderbt")
+            if (key is "corrupted" or "verderbt" or "осквернено")
             {
                 corrupted = true;
                 continue;
@@ -183,23 +192,26 @@ public static partial class WaystoneTooltip
 
     // The summary labels, English and German ("Wiederbelebungen verfügbar", "Monstergruppengröße",
     // "Monster-Schlagkraft", "Chance auf fallen gelassene Wegsteine").
-    private static readonly string[] MonsterLevel = ["monsterlevel", "monsterstufe"],
-        Revives = ["revivesavailable", "wiederbelebungenverfugbar"],
-        ItemRarity = ["itemrarity", "gegenstandsseltenheit"],
-        PackSize = ["packsize", "monstergruppengrosse"],
-        MonsterRarity = ["monsterrarity", "monsterseltenheit"],
-        Effectiveness = ["monstereffectiveness", "monsterschlagkraft"],
-        DropChance = ["waystonedropchance", "chanceauffallengelassenewegsteine"];
+    private static readonly string[] MonsterLevel = ["monsterlevel", "monsterstufe", "уровеньмонстров"],
+        Revives = ["revivesavailable", "wiederbelebungenverfugbar", "доступновозрождений", "возрожденийдоступно"],
+        ItemRarity = ["itemrarity", "gegenstandsseltenheit", "редкостьпредметов"],
+        PackSize = ["packsize", "monstergruppengrosse", "размергруппмонстров"],
+        MonsterRarity = ["monsterrarity", "monsterseltenheit", "редкостьмонстров"],
+        Effectiveness = ["monstereffectiveness", "monsterschlagkraft", "эффективностьмонстров"],
+        DropChance = ["waystonedropchance", "chanceauffallengelassenewegsteine", "шансвыпаденияпутевогокамня", "шансвыпаденияпутевыхкамней"];
 
     // "Waystone (Tier 15)", in the German client "Wegstein (Level 15)" — with Alt held the game
     // writes the English name there too.
-    [GeneratedRegex(@"(?:WAYSTONE\W*T?IER|WEGSTEIN\W*L?EVEL)\s*(\d{1,2})", RegexOptions.IgnoreCase)]
+    [GeneratedRegex(@"(?:WAYSTONE\W*T?IER|WEGSTEIN\W*L?EVEL|\u041F\u0423\u0422\u0415\u0412\u041E\u0419\s*\u041A\u0410\u041C\u0415\u041D\u042C\D*)\s*(\d(?:\s?\d)?)", RegexOptions.IgnoreCase)]
     private static partial Regex Title();
 
     // "PREFIX"/"SUFFIX" ("PRÄFIX") at the start of a line with Alt held, when the OCR joins the
     // label to the mod.
-    [GeneratedRegex(@"^\s*(PREFIX|SUFFIX|PR\w?FIX)\b\s*", RegexOptions.IgnoreCase)]
+    [GeneratedRegex(@"^\s*(PREFIX|SUFFIX|PR\w?FIX|\u041F\u0420\u0415\u0424\u0418\u041A\u0421|\u0421\u0423\u0424\u0424\u0418\u041A\u0421)\b\s*", RegexOptions.IgnoreCase)]
     private static partial Regex Affix();
+
+    [GeneratedRegex(@"\(\s*\u0423\u0440\.?\s*(\d(?:\s?\d)?)\s*\)", RegexOptions.IgnoreCase)]
+    private static partial Regex RussianTier();
 
     // The value at the line's end, with nothing but the label before it: a per cent on the
     // rarity lines, none on "Revives Available: 6"; a line that goes on after the number (the

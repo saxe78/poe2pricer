@@ -91,6 +91,17 @@ public sealed class PriceBook(string league)
     // that two priced items share in that language names neither.
     public (string Name, Price Price)? Match(string text, string language = GameLanguage.English)
     {
+        if (language == GameLanguage.Russian && text.IndexOf(':') is > 0 and var colon)
+        {
+            var prefix = text[..colon].Trim();
+            if (prefix.StartsWith("Уровень умения", StringComparison.OrdinalIgnoreCase)
+                || prefix.StartsWith("Уровень поддержки", StringComparison.OrdinalIgnoreCase)
+                || prefix.Equals("Умение", StringComparison.OrdinalIgnoreCase)
+                || prefix.Equals("Поддержка", StringComparison.OrdinalIgnoreCase))
+            {
+                text = text[(colon + 1)..].Trim();
+            }
+        }
         static string Digits(string s) => new(s.Where(char.IsDigit).ToArray());
         string Fold(string s) => new(s.Replace('’', '\'').ToLowerInvariant().Where(c => char.IsLetterOrDigit(c) || c == '\'').ToArray());
         var key = Fold(text);

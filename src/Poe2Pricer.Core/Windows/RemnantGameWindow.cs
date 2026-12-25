@@ -595,7 +595,7 @@ public sealed class RemnantGameWindow(Pipeline pipeline, RuneChain chain) : IGam
                     keep("list-changed", frame.Image);
                 }
             }
-            var rows = await Kind.Pipeline.Remnants.ReadAsync(frame.Image, list);
+            var rows = await Kind.Pipeline.Remnants.ReadAsync(frame.Image, list, frame.Language);
             context.Log($"Time: Remnant window {locate} ms, OCR {watch.ElapsedMilliseconds - locate} ms, {rows.Length} rows");
             context.Log("Remnant list rescanned");
             // Scrolled: the view is laid onto what is known. No fit: another list.

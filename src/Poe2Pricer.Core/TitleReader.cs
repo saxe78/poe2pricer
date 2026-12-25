@@ -91,9 +91,9 @@ public sealed class TitleReader
 
     // The same, with each word's box (picture pixels): where a line's number must lie
     // (NumberGlyphs.Gap).
-    public async Task<OcrLine[]> ReadLinesAsync(Mat bgr, Rect region, double scale = 2, TextPrep prep = TextPrep.Plain)
+    public async Task<OcrLine[]> ReadLinesAsync(Mat bgr, Rect region, double scale = 2, TextPrep prep = TextPrep.Plain, string language = GameLanguage.English)
     {
-        var (area, result) = await RecognizeRegionAsync(bgr, region, scale, prep);
+        var (area, result) = await RecognizeRegionAsync(bgr, region, scale, prep, language);
         if (result is null)
             return [];
         return result.Lines
