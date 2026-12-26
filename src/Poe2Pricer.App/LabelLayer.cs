@@ -20,6 +20,8 @@ public sealed class LabelLayer : FrameworkElement
     private static readonly Brush Unique = Frozen(new SolidColorBrush(Color.FromRgb(223, 142, 60)));
     private static readonly Pen Outline = new(Brushes.Black, 2) { LineJoin = PenLineJoin.Round };
     private static readonly Pen DeferBorder = FrozenPen(Color.FromRgb(44, 255, 94), 3);
+    private static readonly Pen NewBorder = FrozenPen(Color.FromRgb(255, 38, 38), 3);
+    private static readonly Pen ExpiringBorder = FrozenPen(Color.FromRgb(255, 38, 38), 3, new DashStyle([3, 2], 0));
     private static readonly Typeface Face = new(new FontFamily("Segoe UI"), FontStyles.Normal, FontWeights.Bold, FontStretches.Normal);
 
     public Label[] Labels { get; set; } = [];
@@ -96,11 +98,17 @@ public sealed class LabelLayer : FrameworkElement
                 DrawRow(dc, l);
                 continue;
             }
-            if (l.Defer)
+            if (l.Defer != DeferState.None)
             {
                 // Inset the stroke so neighbouring rewards keep their own edges.
-                double line = DeferBorder.Thickness;
-                dc.DrawRectangle(null, DeferBorder, new Rect(b.X + line / 2, b.Y + line / 2, b.Width - line, b.Height - line));
+                var border = l.Defer switch
+                {
+                    DeferState.New => NewBorder,
+                    DeferState.Expiring => ExpiringBorder,
+                    _ => DeferBorder
+                };
+                double line = border.Thickness;
+                dc.DrawRectangle(null, border, new Rect(b.X + line / 2, b.Y + line / 2, b.Width - line, b.Height - line));
             }
             if (l.Mark is "<" or "?")
             {
@@ -335,9 +343,11 @@ public sealed class LabelLayer : FrameworkElement
     private static readonly Dictionary<string, Pen> FramePens = new[] { "loot", "danger", "weaker", "neutral" }.ToDictionary(k => k, k => FrozenPen(Poe2Pricer.Ui.RuneColours.Of(k), 5));
     private static readonly Dictionary<string, Pen> CaptionPens = new[] { "loot", "danger", "weaker", "neutral" }.ToDictionary(k => k, k => FrozenPen(Poe2Pricer.Ui.RuneColours.Of(k), 2));
 
-    private static Pen FrozenPen(Color colour, double width)
+    private static Pen FrozenPen(Color colour, double width, DashStyle? dash = null)
     {
         var pen = new Pen(new SolidColorBrush(colour), width);
+        if (dash is not null)
+            pen.DashStyle = dash;
         pen.Freeze();
         return pen;
     }

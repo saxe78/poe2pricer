@@ -120,7 +120,7 @@
     <value>Ritual outline above</value>
   </data>
   <data name="TipDefer" xml:space="preserve">
-    <value>A green outline marks Ritual rewards above this value in Exalted Orbs. The comparison uses the league rate before rounding. You still defer items manually.</value>
+    <value>Ritual rewards above this threshold use the current league rate in Exalted Orbs before rounding. Solid red means the item has not been deferred. Green means deferred. A dashed red outline warns that you need to defer it again or lose it.</value>
   </data>
   <data name="InvalidDefer" xml:space="preserve">
     <value>Enter a Ritual threshold of zero or more in Exalted Orbs.</value>

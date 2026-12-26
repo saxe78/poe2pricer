@@ -1,4 +1,8 @@
 using System.IO;
+using OpenCvSharp;
+using Point = OpenCvSharp.Point;
+using Rect = System.Windows.Rect;
+using Size = System.Windows.Size;
 using System.Text.Json.Nodes;
 using System.Windows;
 using System.Windows.Media;
@@ -62,6 +66,39 @@ internal static class RitualOutlineTests
         foreach (var key in new[] { "HighlightDefer", "TipDefer", "InvalidDefer" })
             Check($"§1 {key} has three translations", Texts.Has(key) && Texts.Languages.Select(l => Texts.In(l, key)).Distinct().Count() == 3);
 
+        using var frame = new Mat(170, 170, MatType.CV_8UC3, Scalar.Black);
+        var custom = new Settings { HighlightDefer = true, DeferAboveExalted = 19.995m };
+        Label[] Read(Settings options, params ItemMatch[] items) => Labels.For(items, book, options, frame);
+        Sample Show(Settings options) => Render(Read(options, small).Single());
+        var solid = Render(Read(custom, big).Single());
+        Check("#25 §1 A new 2x2 item has four solid red sides and no inside seams",
+            Enumerable.Range(12, 129).All(i => solid.RedAt(i, 10) && solid.RedAt(i, 147) && solid.RedAt(8, i) && solid.RedAt(145, i))
+            && !solid.RedAt(77, 42) && !solid.RedAt(31, 79) && !solid.RedAt(6, 60) && !solid.RedAt(147, 60));
+        var copy = small with { Column = 1, Bounds = new Box(77, 9, 70, 70) };
+        Badge(frame, copy.Bounds, new Scalar(65, 200, 245));
+        var pair = Read(custom, small, copy);
+        Check("#25 §1 Identical items can have different outlines", Render(pair[0]).RedAt(8, 41) && Render(pair[1]).Edge(copy.Bounds));
+        Check("#25 §3 Both copies keep their price and rank", pair[0].Text == pair[1].Text && pair.All(l => l.MostValuable));
+        var exact = custom with { DeferAboveExalted = book.Find("Above")!.Exalted };
+        var disabled = custom with { HighlightDefer = false };
+        Check("#25 §3 A new item follows the threshold and switch", Show(custom).RedAt(8, 41) && Show(exact).Plain() && Show(disabled).Plain());
+        Badge(frame, tile, Scalar.All(95), -2);
+        Check("#25 §1 A dim grey badge changes the same item to green", Show(custom).Edge(tile));
+        Check("#25 §3 A deferred item follows the threshold and switch", Show(custom).Edge(tile) && Show(exact).Plain() && Show(disabled).Plain());
+        var warning = new Scalar(15, 23, 195);
+        Cv2.Line(frame, new Point(9, 11), new Point(74, 11), warning, 2);
+        Check("#25 §2 One red edge leaves a deferred item green", Show(custom).Edge(tile));
+        Cv2.Rectangle(frame, new OpenCvSharp.Rect(9, 11, 66, 66), warning, 2);
+        Check("#25 §2 A deferred item with a warning has separate red dashes", Show(custom).Dashed());
+        Check("#25 §3 An expiring item follows the threshold and switch", Show(custom).Dashed() && Show(exact).Plain() && Show(disabled).Plain());
+        frame.SetTo(new Scalar(0, 0, 95));
+        Badge(frame, gloves, Scalar.All(210));
+        Check("#25 §2 Red ground alone leaves the whole deferred item green", Render(Read(custom, big).Single()).Edge(gloves));
+        frame.SetTo(Scalar.Black);
+        Check("#25 §1 The next roll clears the defer state", Show(custom).RedAt(8, 41));
+        Check("#25 §4 All three hints explain the dashed warning", new[] { ("ru", "пунктир"), ("en", "dashed"), ("de", "gestrichelt") }
+            .All(t => Texts.In(t.Item1, "TipDefer").Contains(t.Item2, StringComparison.OrdinalIgnoreCase)));
+
         var folder = Directory.CreateTempSubdirectory();
         try
         {
@@ -102,6 +139,23 @@ internal static class RitualOutlineTests
         return failures;
     }
 
+    // Draw the two side rails, centre stem and loop with lines, independent of the matcher.
+    private static void Badge(Mat image, Box box, Scalar ink, int shift = 0)
+    {
+        int x = box.Right - 26 + shift, y = box.Bottom - 26;
+        void Line(int offset, int first, int last) =>
+            Cv2.Line(image, new Point(x + offset, y + first), new Point(x + offset, y + last), ink);
+        foreach (int side in new[] { 0, 1, 20, 21 })
+            Line(side, 9, 14);
+        foreach (int side in new[] { 4, 5, 16, 17 })
+            Line(side, 7, 18);
+        Line(10, 12, 22);
+        Line(11, 12, 22);
+        Cv2.Circle(image, new Point(x + 10, y + 2), 2, ink);
+        Cv2.Line(image, new Point(x + 5, y + 19), new Point(x + 7, y + 22), ink);
+        Cv2.Line(image, new Point(x + 16, y + 19), new Point(x + 14, y + 22), ink);
+    }
+
     private static Sample Render(Label label, int scale = 1)
     {
         var orb = BitmapSource.Create(1, 1, 96, 96, PixelFormats.Bgra32, null, new byte[] { 255, 0, 0, 255 }, 4);
@@ -120,6 +174,16 @@ internal static class RitualOutlineTests
     private sealed record Sample(byte[] Pixels)
     {
         public bool BlueAt(int x, int y) => Pixels[(y * 160 + x) * 4] == 255;
+
+        public bool RedAt(int x, int y)
+        {
+            int i = (y * 160 + x) * 4;
+            return Pixels[i + 2] > 190 && Pixels[i + 1] < 95 && Pixels[i] < 95;
+        }
+
+        public bool Plain() => Enumerable.Range(12, 60).All(x => !RedAt(x, 10) && !GreenAt(x, 10));
+
+        public bool Dashed() => Enumerable.Range(12, 59).Count(x => RedAt(x, 10) && !RedAt(x + 1, 10)) >= 3;
 
         public bool GreenAt(int x, int y)
         {

@@ -1,6 +1,7 @@
 namespace Poe2Pricer.Core.Market;
 
 public enum Tier { Low, Normal, High, Divine }
+public enum DeferState { None, Deferred, New, Expiring }
 
 // What the overlay draws on one item. Mark "!" = greyed-out group omen not yet named,
 // "?" = recognised but poe.ninja has no price.
@@ -29,7 +30,7 @@ public sealed record Label(
     // is on.
     [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] string? Frame = null,
     [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] string? Caption = null,
-    [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)] bool Defer = false
+    [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)] DeferState Defer = DeferState.None
 );
 
 public static class Labels
@@ -190,9 +191,15 @@ public static class Labels
     }
 
     // Ritual: the outline uses the full quote in ex, independent of how the price is written.
-    public static Label[] For(IEnumerable<ItemMatch> items, PriceBook prices, Settings settings) =>
-        For(items, prices, FloorInDivine(settings.FloorValue, settings.FloorUnit, prices), settings.PriceUnit,
+    public static Label[] For(IEnumerable<ItemMatch> items, PriceBook prices, Settings settings, OpenCvSharp.Mat? frame = null)
+    {
+        var labels = For(items, prices, FloorInDivine(settings.FloorValue, settings.FloorUnit, prices), settings.PriceUnit,
             settings.HighlightDefer ? settings.DeferAboveExalted : null);
+        // Deferring an item changes its badge even when the roll and all prices stay the same.
+        if (frame is not null && labels.Any(l => l.Defer != DeferState.None))
+            DeferBadge.Read(frame, labels);
+        return labels;
+    }
 
     public static Label[] For(IEnumerable<ItemMatch> items, PriceBook prices, decimal floorDivine, string unit = "ex", decimal? deferAbove = null)
     {
@@ -212,7 +219,8 @@ public static class Labels
                 labels.Add((new(item.Bounds, null, "?", "ex", Tier.Normal, false), -1));
                 continue;
             }
-            bool defer = deferAbove is { } threshold && price.Exalted > threshold;
+            var defer = deferAbove is { } threshold && price.Exalted > threshold
+                ? DeferState.Deferred : DeferState.None;
             // Below the floor: "<" (recognised, cheap); not competing for the top price.
             if (BelowFloor(price, floorDivine, unit))
             {
