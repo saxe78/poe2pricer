@@ -452,10 +452,14 @@ public sealed class TooltipGameWindow(Pipeline pipeline, ITradePrices? prices = 
             // Nothing of the tooltip understood (a client language the program does not read):
             // no question, it would price any item of the tier or kind. Unidentified: no
             // question either, the base's price is not the item's.
+
+            // Do not require UnreadCount == 0 or non-null mod values here: Windows OCR on the Russian
+            // client can pick up stray Alt-tier lines or drop a percentage number while TradeQuery
+            // already handles missing values (falling back to the profile minimum or an unbounded stat filter).
+            // FollowAsync will still merge any delayed mod lines or numbers on subsequent frames.
             bool completeRussian = frame.Language != GameLanguage.Russian
-                || (Reading.UnreadCount == 0 && (Reading.Waystone is { Ended: true } rusWaystone
-                    ? rusWaystone.Mods.All(m => !m.Mod.HasValue || m.Value is not null)
-                    : Reading.Tablet is { Ended: true, Uses: not null } rusTablet && rusTablet.Mods.All(m => !m.Mod.HasValue || m.Value is not null)));
+                || Reading.Waystone is { Ended: true }
+                || Reading.Tablet is { Ended: true, Uses: not null };
             bool tooltipPrice = (context.Settings.LiveTradePrice || Exact) && Reading.Understood && !Reading.Unidentified && completeRussian;
             int tolerance;
             Func<ITradePrices, string, CancellationToken, Task<TradeAnswer>> ask;

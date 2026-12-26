@@ -828,7 +828,7 @@
     <value>торговая площадка недоступна ({0}), повтор через {1} с</value>
   </data>
   <data name="TooltipNotRead" xml:space="preserve">
-    <value>не удалось прочитать подсказку (проверьте язык игры), цена недоступна</value>
+    <value>не удалось распознать свойства предмета (наведите курсор ещё раз), цена недоступна</value>
   </data>
   <data name="ProfileRemoved" xml:space="preserve">
     <value>Профиль «{0}» удалён.</value>

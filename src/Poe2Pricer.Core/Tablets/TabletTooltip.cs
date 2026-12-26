@@ -82,8 +82,10 @@ public static partial class TabletTooltip
                 unidentified = true;
                 continue;
             }
+            // Russian Windows OCR can misread characters in "использовать" ("использоваљ") or "Машине" ("Маишне").
             if (key.StartsWith("canbeusedinapersonalmapdevice") || key.StartsWith("modifierstoamap")
-                || key.StartsWith("kannineinem") || key.StartsWith("werdenumeinerkarte") || key.StartsWith("можноиспользоватьвличноимашинекарт") || key.StartsWith("можноиспользоватьвперсональноимашинекарт"))
+                || key.StartsWith("kannineinem") || key.StartsWith("werdenumeinerkarte")
+                || key.Contains("картоходца") || key.Contains("вличноимашине") || key.Contains("вперсональноимашине") || key.Contains("длядобавлениясвоиствнакарту"))
             {
                 ended = true;
                 break;
@@ -95,7 +97,9 @@ public static partial class TabletTooltip
                     itemLevel = int.Parse(level.Groups[1].Value);
                 continue;
             }
-            if (new[] { "usesremaining", "nutzungenubrig", "осталосьиспользовании", "использованииосталось", "оставшиесяиспользования", "осталосьзарядов", "зарядовосталось" }.Any(label => Near(key, label)))
+            // KeyOf retains digits (e.g. "осталосьзарядов10"), which exceeds the 1-char length tolerance in Near.
+            string keyLetters = new(key.Where(char.IsLetter).ToArray());
+            if (new[] { "usesremaining", "nutzungenubrig", "осталосьиспользовании", "использованииосталось", "оставшиесяиспользования", "осталосьзарядов", "зарядовосталось" }.Any(label => Near(keyLetters, label)))
             {
                 var numbers = UsesLeft().Matches(line);
                 if (numbers.Count == 1 && int.TryParse(numbers[0].Value, out int charge) && charge is >= 0 and <= 10)
@@ -109,7 +113,10 @@ public static partial class TabletTooltip
                 afterImplicit = true;
                 continue;
             }
-            if (key is "implicit" or "implizit" or "prefix" or "prafix" or "suffix" or "префикс" or "суффикс" or "собственноесвоиство" || key.Length < WaystoneMods.MinimumKey)
+            // Russian tablet headers include category lines ("Испытания", "Фрагменты", "Плитка") and the implicit can wrap/clip to "добавляет на".
+            if (key is "implicit" or "implizit" or "prefix" or "prafix" or "suffix" or "префикс" or "суффикс" or "собственноесвоиство"
+                or "плитка" or "испытания" or "фрагменты" or "добавляетна"
+                || key.Length < WaystoneMods.MinimumKey)
                 continue;
             if (TabletMods.Match(line, kind) is { } found)
             {
