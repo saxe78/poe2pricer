@@ -60,6 +60,10 @@ public sealed record Settings
     public decimal FloorValue { get; init; }
     public string FloorUnit { get; init; } = "ex";
 
+    // Outline Ritual rewards strictly above this unrounded value in Exalted Orbs.
+    public bool HighlightDefer { get; init; } = true;
+    public decimal DeferAboveExalted { get; init => field = value >= 0 ? value : 20; } = 20;
+
     // The unit prices are written in below one divine: "ex" or "chaos" (from one divine on it
     // is always div). Late in a league exalts are cheap and the numbers grow long; chaos is
     // then the unit traders use (asked for on reddit, 19.10.2026).

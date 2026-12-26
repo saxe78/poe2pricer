@@ -119,6 +119,15 @@
   <data name="CloseHint" xml:space="preserve">
     <value>Schließen legt das Fenster in den Infobereich. Mit „Beenden“ wird das Programm beendet.</value>
   </data>
+  <data name="HighlightDefer" xml:space="preserve">
+    <value>Rahmen im Ritual bei mehr als</value>
+  </data>
+  <data name="TipDefer" xml:space="preserve">
+    <value>Der ungerundete Wert in Exalted Orbs zum Ligakurs muss über dem Grenzwert liegen. Ein durchgehend roter Rahmen bedeutet noch nicht zurückgestellt, ein grüner bereits zurückgestellt. Bei einem rot gestrichelten Rahmen musst du den Gegenstand erneut zurückstellen, sonst verschwindet er.</value>
+  </data>
+  <data name="InvalidDefer" xml:space="preserve">
+    <value>Gib für das Ritual einen Schwellenwert von mindestens null Exalted Orbs ein.</value>
+  </data>
   <data name="TipFloor" xml:space="preserve">
     <value>Gilt für Gaben, Relikt-Belohnungen (Wert der ganzen Zeile) und Truhen-Tabs (Preis je Gegenstand). Unter dem Schwellenwert zeigen Gaben und Truhen-Gegenstände ein graues „&lt;“; Relikte zeigen nichts. Hat keinen Einfluss auf die grüne Hervorhebung des höchsten Preises.</value>
   </data>
