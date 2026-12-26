@@ -10,7 +10,7 @@ namespace Poe2Pricer.Core.Waystones;
 // "less"). From data/waystones/mods.json, built by tools/waystone_mods.py from the game files.
 // De: the line as the German client writes it; Text stays the line's name everywhere else
 // (profiles, trade, search), so a profile holds in both languages.
-public sealed record WaystoneMod(string Kind, string Text, string Stat, int? Min, int? Max, string? Trade, bool TradeNegated, string? De = null)
+public sealed record WaystoneMod(string Kind, string Text, string Stat, int? Min, int? Max, string? Trade, bool TradeNegated, string? De = null, string? Ru = null, string[]? RuAliases = null)
 {
     public bool HasValue => Text.Contains('#');
 
@@ -18,6 +18,8 @@ public sealed record WaystoneMod(string Kind, string Text, string Stat, int? Min
     public string Key { get; } = WaystoneMods.KeyOf(Text);
 
     public string KeyDe { get; } = WaystoneMods.KeyOf(De ?? Text);
+
+    public string[] Keys => [Key, KeyDe, .. (Ru is null ? Array.Empty<string>() : new[] { WaystoneMods.KeyOf(Ru) }), .. (RuAliases ?? []).Select(WaystoneMods.KeyOf)];
 
     public override string ToString() => Text;
 }
@@ -44,7 +46,9 @@ public static partial class WaystoneMods
                     line.TryGetProperty("max", out var max) ? max.GetInt32() : null,
                     line.TryGetProperty("trade", out var trade) && trade.ValueKind == JsonValueKind.String ? trade.GetString() : null,
                     line.TryGetProperty("tradeNegated", out var negated) && negated.GetBoolean(),
-                    line.TryGetProperty("de", out var de) && de.ValueKind == JsonValueKind.String ? de.GetString() : null));
+                    line.TryGetProperty("de", out var de) && de.ValueKind == JsonValueKind.String ? de.GetString() : null,
+                    line.TryGetProperty("ru", out var ru) && ru.ValueKind == JsonValueKind.String ? ru.GetString() : null,
+                    line.TryGetProperty("ruAliases", out var aliases) ? aliases.EnumerateArray().Select(v => v.GetString()!).ToArray() : null));
         }
         return mods.ToArray();
     }
@@ -84,7 +88,7 @@ public static partial class WaystoneMods
     // a letter here and there, which the letters-only key absorbs for the most part). Among
     // the four "Monsters deal #% of Damage as Extra <element>" lines the nearest wins; a
     // garble would have to hit the element's letters alone to cross over.
-    public static (WaystoneMod Mod, int Distance)? Match(string line) => Nearest(KeyOf(line), All, m => [m.Key, m.KeyDe]);
+    public static (WaystoneMod Mod, int Distance)? Match(string line) => Nearest(KeyOf(line), All, m => m.Keys);
 
     // The item whose text a line's key stands for. First the whole line, within Tolerance of
     // the letters. Failing that, a part of a line: the OCR now and then loses the first words
@@ -193,7 +197,7 @@ public static partial class WaystoneMods
     [GeneratedRegex(@"\((\s*(?<lo>-?\d+)\s*(-|–|to)\s*(?<hi>-?\d+)\s*)\)")]
     private static partial Regex RollSpan();
 
-    [GeneratedRegex(@"\s+T\s?\d{1,2}\s*$", RegexOptions.IgnoreCase)]
+    [GeneratedRegex(@"\s+[TТ]\s?\d{1,2}\s*$", RegexOptions.IgnoreCase)]
     private static partial Regex TierSuffix();
 
     [GeneratedRegex(@"([+-]?\d+)")]

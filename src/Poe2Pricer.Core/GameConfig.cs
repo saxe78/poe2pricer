@@ -138,10 +138,9 @@ public sealed class GameConfig
         }
     }
 
-    // The program reads the game in this language (GameLanguage: English and German). In any
-    // other, nothing is recognised: the tooltips are not read and the stash search text is in
-    // the wrong words — said in the window, not swallowed (23.10.2026, a Russian client).
-    public bool LanguageSupported => GameLanguage.Known(ClientLanguage) == ClientLanguage;
+    // English/German supported as before. Russian supports item names and OCR; the
+    // window reports the limitations of its experimental feature set separately.
+    public bool LanguageSupported => GameLanguage.IsSupported(ClientLanguage);
 
     // UI Text Size (Options → UI; "medium", "large", "extra_large"): the size of the stack
     // numbers and tier marks on items and of the lettering in dialogs. The program is measured

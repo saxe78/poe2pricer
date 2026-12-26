@@ -37,6 +37,8 @@ public static class TabletSearch
     // language: the client's (GameLanguage), as SearchRegex.Build.
     public static string Build(TabletProfile profile, string language)
     {
+        if (language == GameLanguage.Russian)
+            return ""; // Do not copy English patterns into a Russian game client.
         var w = In(language);
         var terms = new List<string>();
         if (profile.KindOf() is { } kind)

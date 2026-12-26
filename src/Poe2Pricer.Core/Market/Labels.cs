@@ -61,6 +61,10 @@ public static class Labels
         (GameLanguage.English, ["random", "currency"], "5 Mirrors"),
         (GameLanguage.German, ["einzigartig", "gürtel"], "Kopfjäger!"),
         (GameLanguage.German, ["zufällig", "währung"], "5 Spiegel"),
+        // Russian PoE 2 translation uses "Уникальный пояс" on Expedition remnants (keep "ремень" as fallback).
+        (GameLanguage.Russian, ["уникальн", "пояс"], "Охотник за головами!"),
+        (GameLanguage.Russian, ["уникальн", "ремень"], "Охотник за головами!"),
+        (GameLanguage.Russian, ["случайн", "валют"], "5 зеркал"),
     ];
 
     public static string? Fixed(string rowText, string language = GameLanguage.English)

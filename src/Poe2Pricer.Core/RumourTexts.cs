@@ -87,14 +87,72 @@ public static class RumourTexts
         ["Sulphite!"] = "Verbrannte Sandbank",
     };
 
+    // The same texts as the Russian client writes them, by the English text.
+    public static readonly IReadOnlyDictionary<string, string> Russian = new Dictionary<string, string>
+    {
+        ["All that glitters..."] = "Всё что блестит...",
+        ["Almost paradise."] = "Почти рай.",
+        ["A good fellow..."] = "Славный малый...",
+        ["Reflective waters..."] = "Отражающие воды...",
+        ["Crazed Chieftain..."] = "Обезумевший вождь...",
+        ["Somethin' fishy..."] = "Что-то нечисто...",
+        ["End of the circle..."] = "Конец круга...",
+        ["The last to fall..."] = "Последняя из павших...",
+        ["Stardrinker..."] = "Пьющий звёзды...",
+        ["Origin of the fall..."] = "Исток падения...",
+        ["Nothin' to drink..."] = "Нечего пить...",
+        ["Unknown ruins..."] = "Неизвестные руины...",
+        ["It's dry at least..."] = "Хотя бы сухо...",
+        ["Fallen stars..."] = "Упавшие звёзды...",
+        ["Endless cliffs..."] = "Бескрайние скалы...",
+        ["Warm but risky..."] = "Тепло, но опасно...",
+        ["Bleak and awful..."] = "Мрачна и ужасна...",
+        ["Wild roaming free..."] = "Дикие бродят на воле...",
+        ["Cold as ice..."] = "Холодна как лёд...",
+        ["Sulphite!"] = "Сульфит!",
+    };
+
+    // The islands as the Russian client names them, by the English text of the rumour.
+    public static readonly IReadOnlyDictionary<string, string> RussianIslands = new Dictionary<string, string>
+    {
+        ["All that glitters..."] = "Изгой",
+        ["Almost paradise."] = "Нетронутый рай",
+        ["A good fellow..."] = "Безмятежность",
+        ["Reflective waters..."] = "Расколотое озеро",
+        ["Crazed Chieftain..."] = "Нефритовые острова",
+        ["Somethin' fishy..."] = "Бесплодный риф",
+        ["End of the circle..."] = "Разросшиеся джунгли",
+        ["The last to fall..."] = "Скорбный утёс",
+        ["Stardrinker..."] = "Уединённый храм",
+        ["Origin of the fall..."] = "Неясный остров",
+        ["Nothin' to drink..."] = "Застойный водоём",
+        ["Unknown ruins..."] = "Разрытые руины",
+        ["It's dry at least..."] = "Осыпавшийся овраг",
+        ["Fallen stars..."] = "Причал Падших небес",
+        ["Endless cliffs..."] = "Скалистый мыс",
+        ["Warm but risky..."] = "Травянистые прерии",
+        ["Bleak and awful..."] = "Выбеленная отмель",
+        ["Wild roaming free..."] = "Зелёный островок",
+        ["Cold as ice..."] = "Холодные скалы",
+        ["Sulphite!"] = "Выжженный островок",
+    };
+
     // Rumour and island as the client of this language names them, for the table the overlay
     // draws beside the panel (it follows the game's language, not the program window's);
     // null: as the rumour table has them (English).
-    public static (string Rumour, string Island)? Shown(string language, string english) =>
-        language == GameLanguage.German && German.TryGetValue(english, out var rumour) ? (rumour, GermanIslands[english]) : null;
+    public static (string Rumour, string Island)? Shown(string language, string english) => language switch
+    {
+        GameLanguage.German when German.TryGetValue(english, out var rumour) => (rumour, GermanIslands[english]),
+        GameLanguage.Russian when Russian.TryGetValue(english, out var rumour) => (rumour, RussianIslands[english]),
+        _ => null,
+    };
 
     // The texts as the client of this language writes them, each with the English text it
     // stands for. A language without texts of its own: the English ones.
-    public static IReadOnlyList<(string Shown, string English)> In(string language) =>
-        language == GameLanguage.German ? All.Select(t => (German[t.Text], t.Text)).ToArray() : All.Select(t => (t.Text, t.Text)).ToArray();
+    public static IReadOnlyList<(string Shown, string English)> In(string language) => language switch
+    {
+        GameLanguage.German => All.Select(t => (German[t.Text], t.Text)).ToArray(),
+        GameLanguage.Russian => All.Select(t => (Russian[t.Text], t.Text)).ToArray(),
+        _ => All.Select(t => (t.Text, t.Text)).ToArray(),
+    };
 }

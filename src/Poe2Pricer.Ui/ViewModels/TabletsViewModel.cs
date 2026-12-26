@@ -95,7 +95,7 @@ public sealed class TabletsViewModel : ProfileTabViewModel<TabletProfile, Tablet
     protected override void ClientWorded()
     {
         foreach (var choice in Kinds)
-            choice.Shown = GameLanguage == Core.GameLanguage.German ? TabletMods.KindNamed(choice.Name)?.De : null;
+            choice.Shown = GameLanguage == Core.GameLanguage.Russian ? TabletMods.KindNamed(choice.Name)?.Ru : GameLanguage == Core.GameLanguage.German ? TabletMods.KindNamed(choice.Name)?.De : null;
         // In the order of the names shown: German names in English order looked unsorted.
         Kinds = Kinds.OrderBy(k => k.Shown ?? k.Name, StringComparer.CurrentCultureIgnoreCase).ToArray();
         OnPropertyChanged(nameof(Kinds));

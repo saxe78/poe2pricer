@@ -32,7 +32,7 @@ public enum RumourHand
 public static class RumourLineArt
 {
     // The hand of a client language.
-    public static RumourHand HandOf(string language) => language == GameLanguage.German ? RumourHand.CaveatBold : RumourHand.Quikhand;
+    public static RumourHand HandOf(string language) => language is GameLanguage.German or GameLanguage.Russian ? RumourHand.CaveatBold : RumourHand.Quikhand;
 
     // The sizes a hand is drawn at for a picture of 1440 px height, against its usual size;
     // the first is the usual one.
