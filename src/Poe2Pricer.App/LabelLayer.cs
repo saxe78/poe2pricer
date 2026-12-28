@@ -209,111 +209,173 @@ public sealed class LabelLayer : FrameworkElement
     private static readonly Brush DimPillInk = Frozen(new SolidColorBrush(Color.FromRgb(190, 190, 200)));
     private static readonly Pen Rule = new(Frozen(new SolidColorBrush(Color.FromRgb(70, 70, 80))), 1);
 
-    // The card beside the panel. On top the island (IslandSummary): "Expedition" with its tier,
-    // the counts at the right. Then one row per line of the panel: the rumour with its tier in
-    // a pill, "new" when the island shows it for the first time, below it island, mods and note
-    // in one small line. A rule, and under it the rumours seen at the island that the panel
-    // does not show now, dimmed. Three lines on the panel and the island not (probably)
-    // complete: a hint under the head, in the program's brass, to move an item for more. The first row
-    // stands at the height of the panel's first line, the head (and the hint) above it.
-    // Without an island (no marker found): the rows alone, with the hint.
+    // The expedition card follows the game's language. Measure every wrapped line
+    // before drawing so longer descriptions grow the card instead of disappearing.
     private void DrawRumours(DrawingContext dc, Box panel, RumourLine[] lines, IslandSummary? island)
     {
-        if (lines.Length == 0)
+        if (lines.Length == 0 || !double.IsFinite(PixelScale) || PixelScale <= 0)
             return;
-        const double width = 520,
-            pad = 22,
-            rowHeight = 54,
-            headHeight = 46,
-            hintHeight = 24,
-            pillWidth = 36,
-            pillHeight = 22;
+        const double pad = 22, pillWidth = 36, pillHeight = 22;
+        double viewLeft = Math.Max(0, -Origin.X / PixelScale) + RumourCardLayout.Margin;
+        double viewRight = (RenderSize.Width - Origin.X) / PixelScale - RumourCardLayout.Margin;
+        double viewTop = Math.Max(0, -Origin.Y / PixelScale) + RumourCardLayout.Margin;
+        double viewBottom = (RenderSize.Height - Origin.Y) / PixelScale - RumourCardLayout.Margin;
+        if (viewRight - viewLeft < 100 || viewBottom - viewTop < 60)
+            return;
+
         FormattedText T(string text, Typeface face, double size, Brush brush, double? maxWidth = null)
         {
             var f = new FormattedText(text, CultureInfo.InvariantCulture, FlowDirection.LeftToRight, face, size, brush, 1);
             if (maxWidth is { } w)
             {
-                f.MaxTextWidth = w;
-                f.MaxLineCount = 1;
-                f.Trimming = TextTrimming.CharacterEllipsis;
+                f.MaxTextWidth = Math.Max(1, w);
+                f.Trimming = TextTrimming.None;
             }
             return f;
         }
-        // The card follows the language of the game, not that of the program window: rumour
-        // and island as the game names them; mods and notes are the community's (English).
+
         string language = lines[0].Language;
         string In(string key, params object?[] args) => Poe2Pricer.Core.Texts.In(language, key, args);
         var isNew = island?.New.ToHashSet() ?? [];
-        double rowsTop = lines.Min(l => l.CenterY) - rowHeight / 2;
         bool hint = lines.Length == 3 && !(island?.ProbablyComplete ?? false);
-        double above = (island is null ? 0 : headHeight) + (hint ? hintHeight : 0);
-        double top = rowsTop - pad - above;
         int rotated = island?.Rotated.Length ?? 0;
-        double height = pad + above + lines.Length * rowHeight + (rotated > 0 ? 18 + rotated * rowHeight : 0) + pad - 12;
-        // Opposite the side the panel leans to; left when there is room.
-        double x = panel.X - width - 12 >= 0 ? panel.X - width - 12 : panel.Right + 12;
-        dc.DrawRoundedRectangle(Card, null, new Rect(x, top, width, height), 14, 14);
-
-        if (island is { } i)
+        var items = lines.Select(l =>
         {
-            var head = T(In("OverlayExpeditionUnrated"), Light, 26, Ink);
-            dc.DrawText(head, new Point(x + pad, top + pad - 6));
-            var tierText = i.Tier is { } tier ? T(tier, Light, 26, Poe2Pricer.Ui.RatingColours.Of(tier)) : null;
-            if (tierText is not null)
-                dc.DrawText(tierText, new Point(x + pad + head.Width + 9, top + pad - 6));
-            string state = i.Complete ? " · " + In("ExpeditionComplete") : i.ProbablyComplete ? " · " + In("ExpeditionProbablyComplete") : "";
-            // The counts end at the right edge and must not run under the head and the tier.
-            double headWidth = head.Width + (tierText is null ? 0 : tierText.Width + 9);
-            var counts = T(Poe2Pricer.Core.Texts.CountIn(language, "ExpeditionRumours", i.Rumours) + " · " + Poe2Pricer.Core.Texts.CountIn(language, "ExpeditionRolls", i.Rolls) + state, Regular, 13, Faint, width - 2 * pad - headWidth - 20);
-            dc.DrawText(counts, new Point(x + width - pad - counts.Width, top + pad + 6));
-        }
-        if (hint)
-            dc.DrawText(T(In("OverlayRollHint"), SemiBold, 13, HintInk, width - 2 * pad), new Point(x + pad, rowsTop - hintHeight - 2));
-
-        void Row(Rumour? e, string name, string? map, double y, bool dimmed, bool marked)
-        {
-            bool warning = e is { Warning.Length: > 0 };
-            var ink = dimmed ? Faint : Ink;
-            var title = T(name, Face, 17, warning && !dimmed ? Warn : ink, width - 2 * pad - pillWidth - 70);
-            dc.DrawText(title, new Point(x + pad, y));
-            if (marked)
-            {
-                double px = x + pad + title.Width + 10;
-                dc.DrawRoundedRectangle(Fresh, null, new Rect(px, y + 3, 40, 16), 8, 8);
-                var tag = T(In("OverlayNew"), SemiBold, 12, FreshInk);
-                dc.DrawText(tag, new Point(px + 20 - tag.Width / 2, y + 11 - tag.Height / 2));
-            }
-            string shown = e is null ? "?" : e.Shown + (e.Own.Length > 0 ? "*" : "");
-            // The pill keeps the rating's colour in a dimmed row too: it is the one place the
-            // rating sits, and grey hid an S+ among the rotated rumours (reported 31.10.2026);
-            // the faint title alone tells the row apart from the panel's lines.
-            var pillBrush = e is null ? DimPill : Poe2Pricer.Ui.RatingColours.Of(e.Shown);
-            dc.DrawRoundedRectangle(pillBrush, null, new Rect(x + width - pad - pillWidth, y + 1, pillWidth, pillHeight), 11, 11);
-            var pill = T(shown, SemiBold, 13, e is null ? DimPillInk : PillInk);
-            dc.DrawText(pill, new Point(x + width - pad - pillWidth / 2 - pill.Width / 2, y + 1 + pillHeight / 2 - pill.Height / 2));
-            if (e is null)
-                return;
-            string second = string.Join(" · ", new[] { map ?? e.Map, e.Mods }.Where(t => t.Length > 0)) + (e.Hint.Length > 0 ? " — " + e.Hint : "");
-            dc.DrawText(T(second, Regular, 13, warning ? Warn : Dim, width - 2 * pad - 10), new Point(x + pad, y + 24));
-        }
-
-        double rowY = rowsTop + rowHeight / 2 - 22;
-        for (int n = 0; n < lines.Length; n++)
-        {
-            var l = lines[n];
-            Row(l.Entry, l.Entry is { } e ? l.Name ?? e.Name : l.Text, l.Island, rowY, dimmed: false, marked: l.Entry is { } f && isNew.Contains(f.Name));
-            rowY += rowHeight;
-        }
-        if (island is not null && rotated > 0)
-        {
-            dc.DrawLine(Rule, new Point(x + pad, rowY + 2), new Point(x + width - pad, rowY + 2));
-            rowY += 18;
+            var e = l.Entry;
+            var names = e is null ? (l.Text, "") : e.Custom ? (e.Name, e.Map) : RumourDisplay.Names(language, e.Name, e.Map);
+            return (Entry: e, Name: l.Name ?? names.Item1, Map: l.Island ?? names.Item2,
+                Dimmed: false, Marked: e is not null && isNew.Contains(e.Name));
+        }).ToList();
+        if (island is not null)
             foreach (var e in island.Rotated)
             {
-                Row(e, e.Name, null, rowY, dimmed: true, marked: false);
-                rowY += rowHeight;
+                var names = e.Custom ? (e.Name, e.Map) : RumourDisplay.Names(language, e.Name, e.Map);
+                items.Add((e, names.Item1, names.Item2, true, false));
             }
+
+        FormattedText? head = null, tierText = null, counts = null, hintText = null;
+        bool countsBeside = false;
+        double headingHeight = 0, above = 0;
+        var rows = new List<(FormattedText Title, FormattedText? Detail, FormattedText? Note,
+            FormattedText? Tag, double TagWidth, FormattedText Pill, Brush PillBrush, double Height)>();
+
+        double Measure(double width)
+        {
+            double content = width - 2 * pad;
+            above = 0;
+            rows.Clear();
+            if (island is { } i)
+            {
+                head = T(In("OverlayExpeditionUnrated"), Light, 26, Ink, content);
+                tierText = i.Tier is { } tier ? T(tier, Light, 26, Poe2Pricer.Ui.RatingColours.Of(tier)) : null;
+                headingHeight = Math.Max(head.Height, tierText?.Height ?? 0);
+                string state = i.Complete ? " · " + In("ExpeditionComplete") : i.ProbablyComplete ? " · " + In("ExpeditionProbablyComplete") : "";
+                string countText = Poe2Pricer.Core.Texts.CountIn(language, "ExpeditionRumours", i.Rumours)
+                    + " · " + Poe2Pricer.Core.Texts.CountIn(language, "ExpeditionRolls", i.Rolls) + state;
+                counts = T(countText, Regular, 13, Faint, content);
+                double headWidth = head.Width + (tierText is null ? 0 : tierText.Width + 9);
+                countsBeside = headWidth + counts.Width + 20 <= content && counts.Height <= headingHeight;
+                above += headingHeight + (countsBeside ? 0 : counts.Height + 3) + 8;
+            }
+            if (hint)
+            {
+                hintText = T(In("OverlayRollHint"), SemiBold, 13, HintInk, content);
+                above += hintText.Height + 10;
+            }
+            foreach (var (e, name, map, dimmed, marked) in items)
+            {
+                bool warning = e is { Warning.Length: > 0 };
+                var ink = dimmed ? Faint : Ink;
+                var tag = marked ? T(In("OverlayNew"), SemiBold, 12, FreshInk) : null;
+                double tagWidth = tag is null ? 0 : Math.Max(40, tag.Width + 10);
+                double titleWidth = content - pillWidth - 10 - (tag is null ? 0 : tagWidth + 10);
+                var title = T(name.Length > 0 ? name : "?", Face, 17, warning && !dimmed ? Warn : ink, titleWidth);
+                string shown = e is null ? "?" : e.Shown + (e.Own.Length > 0 ? "*" : "");
+                var pill = T(shown, SemiBold, 13, e is null ? DimPillInk : PillInk);
+                var pillBrush = e is null ? DimPill : Poe2Pricer.Ui.RatingColours.Of(e.Shown);
+                FormattedText? detail = null, note = null;
+                if (e is not null)
+                {
+                    string second = string.Join(" · ", new[] { map, RumourDisplay.Mods(language, e.Mods) }.Where(t => t.Length > 0));
+                    if (second.Length > 0)
+                        detail = T(second, Regular, 13, warning && !dimmed ? Warn : Dim, content);
+                    string comment = RumourDisplay.Hint(language, e.Remark, e.Warning, e.Note);
+                    if (comment.Length > 0)
+                        note = T(comment, Regular, 13, warning && !dimmed ? Warn : Dim, content);
+                }
+                double height = RumourCardLayout.RowHeight(title.Height, detail?.Height ?? 0, note?.Height ?? 0, pillHeight);
+                rows.Add((title, detail, note, tag, tagWidth, pill, pillBrush, height));
+            }
+            return 2 * pad + above + rows.Sum(r => r.Height) + (rotated > 0 ? 14 : 0) - 12;
         }
+
+        var span = RumourCardLayout.Horizontal(panel.X, panel.Right, viewLeft, viewRight);
+        double x = span.X, width = span.Width, height = Measure(width);
+        double availableHeight = viewBottom - viewTop;
+        // Use more of the free side for a long list before shrinking the card.
+        if (height > availableHeight && span.Available > width)
+        {
+            if (x + width <= panel.X)
+                x -= span.Available - width;
+            width = span.Available;
+            height = Measure(width);
+        }
+        double fit = RumourCardLayout.Fit(height, availableHeight);
+        if (fit <= 0)
+            return;
+        double preferred = lines.Min(l => l.CenterY) - 22 - pad - above;
+        double top = RumourCardLayout.Top(preferred, height * fit, viewTop, viewBottom);
+        x = Math.Clamp(x, viewLeft, Math.Max(viewLeft, viewRight - width * fit));
+        // In the exceptional case that all previously seen rumours exceed the
+        // screen height, fit the entire measured card, including its last row.
+        dc.PushTransform(new ScaleTransform(fit, fit, x, top));
+        dc.DrawRoundedRectangle(Card, null, new Rect(x, top, width, height), 14, 14);
+        double y = top + pad;
+        if (head is not null && counts is not null)
+        {
+            dc.DrawText(head, new Point(x + pad, y));
+            if (tierText is not null)
+                dc.DrawText(tierText, new Point(x + pad + head.Width + 9, y));
+            dc.DrawText(counts, new Point(countsBeside ? x + width - pad - counts.Width : x + pad,
+                countsBeside ? y + (headingHeight - counts.Height) / 2 : y + headingHeight + 3));
+            y += headingHeight + (countsBeside ? 0 : counts.Height + 3) + 8;
+        }
+        if (hintText is not null)
+        {
+            dc.DrawText(hintText, new Point(x + pad, y));
+            y += hintText.Height + 10;
+        }
+
+        for (int n = 0; n < rows.Count; n++)
+        {
+            if (n == lines.Length && rotated > 0)
+            {
+                dc.DrawLine(Rule, new Point(x + pad, y), new Point(x + width - pad, y));
+                y += 14;
+            }
+            var r = rows[n];
+            dc.DrawText(r.Title, new Point(x + pad, y));
+            double pillX = x + width - pad - pillWidth;
+            if (r.Tag is not null)
+            {
+                double tagX = Math.Min(x + pad + r.Title.Width + 10, pillX - r.TagWidth - 10);
+                dc.DrawRoundedRectangle(Fresh, null, new Rect(tagX, y + 3, r.TagWidth, 16), 8, 8);
+                dc.DrawText(r.Tag, new Point(tagX + (r.TagWidth - r.Tag.Width) / 2, y + 11 - r.Tag.Height / 2));
+            }
+            dc.DrawRoundedRectangle(r.PillBrush, null, new Rect(pillX, y, pillWidth, pillHeight), 11, 11);
+            dc.DrawText(r.Pill, new Point(pillX + (pillWidth - r.Pill.Width) / 2, y + (pillHeight - r.Pill.Height) / 2));
+            double textY = y + Math.Max(r.Title.Height, pillHeight);
+            if (r.Detail is not null)
+            {
+                textY += 3;
+                dc.DrawText(r.Detail, new Point(x + pad, textY));
+                textY += r.Detail.Height;
+            }
+            if (r.Note is not null)
+                dc.DrawText(r.Note, new Point(x + pad, textY + 3));
+            y += r.Height;
+        }
+        dc.Pop();
     }
 
     // The crowned rune of a remnant row: a small black square on the tile's bottom edge with a
