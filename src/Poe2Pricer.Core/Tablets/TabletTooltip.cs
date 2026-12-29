@@ -52,13 +52,14 @@ public static partial class TabletTooltip
             return null;
         string titleLine = lines[title].Trim();
         string titleKey = WaystoneMods.KeyOf(titleLine);
-        bool baseOnly = titleKey == WaystoneMods.KeyOf(kind.Name) || (kind.De is { } de && titleKey == WaystoneMods.KeyOf(de));
+        bool baseOnly = titleKey == WaystoneMods.KeyOf(kind.Name) || (kind.De is { } de && titleKey == WaystoneMods.KeyOf(de)) || (kind.Ru is { } ru && titleKey == WaystoneMods.KeyOf(ru));
         string name = baseOnly && title > 0 ? lines[title - 1].Trim() : titleLine;
         int? uses = null, itemLevel = null;
         var mods = new List<TabletModReading>();
         var unread = new List<string>();
         bool ended = false, unidentified = false;
         string implicitKey = WaystoneMods.KeyOf(kind.Implicit[0]), implicitKeyDe = WaystoneMods.KeyOf((kind.ImplicitDe ?? kind.Implicit)[0]);
+        string[] implicitKeysRu = (kind.ImplicitRu ?? []).Where(l => !l.Contains('#')).Select(WaystoneMods.KeyOf).ToArray();
         bool afterImplicit = false;
         foreach (var raw in lines.Skip(title + 1))
         {
@@ -81,30 +82,41 @@ public static partial class TabletTooltip
                 unidentified = true;
                 continue;
             }
+            // Russian Windows OCR can misread characters in "использовать" ("использоваљ") or "Машине" ("Маишне").
             if (key.StartsWith("canbeusedinapersonalmapdevice") || key.StartsWith("modifierstoamap")
-                || key.StartsWith("kannineinem") || key.StartsWith("werdenumeinerkarte"))
+                || key.StartsWith("kannineinem") || key.StartsWith("werdenumeinerkarte")
+                || key.Contains("картоходца") || key.Contains("вличноимашине") || key.Contains("вперсональноимашине") || key.Contains("длядобавлениясвоиствнакарту"))
             {
                 ended = true;
                 break;
             }
             // "Tablet: Item Level 81", German "Tafel: Gegenstandsstufe 81".
-            if (key.StartsWith("tablet") || key.StartsWith("tafel"))
+            if (key.StartsWith("tablet") || key.StartsWith("tafel") || key.StartsWith("плиткауровеньпредмета") || key == "плитка")
             {
                 if (ItemLevel().Match(line) is { Success: true } level)
                     itemLevel = int.Parse(level.Groups[1].Value);
                 continue;
             }
-            if (UsesLeft().Match(line) is { Success: true } left && (Near(key, "usesremaining") || Near(key, "nutzungenubrig")))
+            // KeyOf retains digits (e.g. "осталосьзарядов10"), which exceeds the 1-char length tolerance in Near.
+            string keyLetters = new(key.Where(char.IsLetter).ToArray());
+            if (new[] { "usesremaining", "nutzungenubrig", "осталосьиспользовании", "использованииосталось", "оставшиесяиспользования", "осталосьзарядов", "зарядовосталось" }.Any(label => Near(keyLetters, label)))
             {
-                uses = int.Parse(left.Groups[1].Value);
+                var numbers = UsesLeft().Matches(line);
+                if (numbers.Count == 1 && int.TryParse(numbers[0].Value, out int charge) && charge is >= 0 and <= 10)
+                    uses = charge;
+                else
+                    unread.Add(line);
                 continue;
             }
-            if (Near(key, implicitKey) || Near(key, implicitKeyDe))
+            if (Near(key, implicitKey) || Near(key, implicitKeyDe) || implicitKeysRu.Any(k => Near(key, k)))
             {
                 afterImplicit = true;
                 continue;
             }
-            if (key is "implicit" or "implizit" or "prefix" or "prafix" or "suffix" || key.Length < WaystoneMods.MinimumKey)
+            // Russian tablet headers include category lines ("Испытания", "Фрагменты", "Плитка") and the implicit can wrap/clip to "добавляет на".
+            if (key is "implicit" or "implizit" or "prefix" or "prafix" or "suffix" or "префикс" or "суффикс" or "собственноесвоиство"
+                or "плитка" or "испытания" or "фрагменты" or "добавляетна"
+                || key.Length < WaystoneMods.MinimumKey)
                 continue;
             if (TabletMods.Match(line, kind) is { } found)
             {
@@ -126,10 +138,10 @@ public static partial class TabletTooltip
     private static bool Near(string key, string expected) =>
         Math.Abs(key.Length - expected.Length) <= WaystoneMods.Tolerance(expected.Length) && TitleReader.Distance(key, expected) <= WaystoneMods.Tolerance(expected.Length);
 
-    [GeneratedRegex(@"^\s*(IMPLICIT|IMPLIZIT|PREFIX|SUFFIX|PR\w?FIX)\b\s*", RegexOptions.IgnoreCase)]
+    [GeneratedRegex(@"^\s*(IMPLICIT|IMPLIZIT|PREFIX|SUFFIX|PR\w?FIX|ПРЕФИКС|СУФФИКС|СОБСТВЕННОЕ\s+СВОЙСТВО)\b\s*", RegexOptions.IgnoreCase)]
     private static partial Regex Affix();
 
-    [GeneratedRegex(@"\s*[—–-]+\s*Unscalable(\s*Value)?\s*$", RegexOptions.IgnoreCase)]
+    [GeneratedRegex(@"\s*[—–-]+\s*(?:Unscalable(?:\s*Value)?|Немасштабируемое\s+значение)\s*$", RegexOptions.IgnoreCase)]
     private static partial Regex Unscalable();
 
     [GeneratedRegex(@"(\d{1,3})\s*$")]
@@ -137,7 +149,7 @@ public static partial class TabletTooltip
 
     // The number at the line's start; the rest of the line is compared with "uses remaining"
     // on its letters.
-    [GeneratedRegex(@"^\s*(\d{1,2})\b")]
+    [GeneratedRegex(@"(?<!\d)\d{1,3}(?!\d)")]
     private static partial Regex UsesLeft();
 
     [GeneratedRegex(@"^\W*(\d{1,2})\W*$")]

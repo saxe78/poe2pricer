@@ -45,7 +45,7 @@ public sealed class RemnantGameWindow(Pipeline pipeline, RuneChain chain) : IGam
         // When this showing was first seen: before the rows are read (OCR and tiles take up to
         // a second; a button pressed meanwhile is a word on the list, review 05.11.2026).
         long opened = context.Now.UtcTicks;
-        var rows = await Pipeline.Remnants.ReadAsync(frame.Image, list);
+        var rows = await Pipeline.Remnants.ReadAsync(frame.Image, list, frame.Language);
         var whole = remembered?.Reopened(rows);
         if (whole is not null && whole.Rows.Count > rows.Length)
             context.Log($"Remnant list recognized: {whole.Rows.Count} rows known (arrow once scrolled)");
@@ -595,7 +595,7 @@ public sealed class RemnantGameWindow(Pipeline pipeline, RuneChain chain) : IGam
                     keep("list-changed", frame.Image);
                 }
             }
-            var rows = await Kind.Pipeline.Remnants.ReadAsync(frame.Image, list);
+            var rows = await Kind.Pipeline.Remnants.ReadAsync(frame.Image, list, frame.Language);
             context.Log($"Time: Remnant window {locate} ms, OCR {watch.ElapsedMilliseconds - locate} ms, {rows.Length} rows");
             context.Log("Remnant list rescanned");
             // Scrolled: the view is laid onto what is known. No fit: another list.

@@ -558,7 +558,7 @@ public sealed class FavoursGameWindow(Pipeline pipeline) : IGameWindow
             {
                 var read = new List<(Occluder, string[])>();
                 foreach (var tooltip in popups.Where(o => o.Kind.StartsWith("tooltip-")))
-                    read.Add((tooltip, await Pipeline.Titles.ReadAsync(frame.Image, tooltip, frame.Popup)));
+                    read.Add((tooltip, await Pipeline.Titles.ReadAsync(frame.Image, tooltip, frame.Popup, frame.Language)));
                 // The mouse pointer counts with keyboard and mouse only: with the controller it rests
                 // somewhere, and when the cursor was not found, the name from the tooltip went to the
                 // omen under it.

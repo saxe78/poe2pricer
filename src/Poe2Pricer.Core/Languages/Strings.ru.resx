@@ -828,7 +828,7 @@
     <value>торговая площадка недоступна ({0}), повтор через {1} с</value>
   </data>
   <data name="TooltipNotRead" xml:space="preserve">
-    <value>не удалось прочитать подсказку (проверьте язык игры), цена недоступна</value>
+    <value>не удалось распознать свойства предмета (наведите курсор ещё раз), цена недоступна</value>
   </data>
   <data name="ProfileRemoved" xml:space="preserve">
     <value>Профиль «{0}» удалён.</value>
@@ -884,7 +884,7 @@
     <value>Выйти</value>
   </data>
   <data name="GameLanguageNotRead" xml:space="preserve">
-    <value>Язык игры «{0}» не распознаётся: для цен нужен английский или немецкий клиент игры.</value>
+    <value>Язык игры «{0}» не распознаётся: для цен нужен английский, немецкий или русский клиент игры.</value>
   </data>
   <data name="SwitchRumours" xml:space="preserve">
     <value>Экспедиция (слухи)</value>
@@ -933,5 +933,23 @@
   </data>
   <data name="RunesNotSaved" xml:space="preserve">
     <value>Не удалось записать классы рун: {0}</value>
+  </data>
+  <data name="RussianOcrMissing" xml:space="preserve">
+    <value>Не установлен компонент OCR русского языка Windows (ru-RU): оценки по картинкам доступны, распознавание русского текста — нет. Перезапустите poe2pricer для установки.</value>
+  </data>
+  <data name="RussianFeaturesPreview" xml:space="preserve">
+    <value>Русский клиент: распознавание путевых камней, плиток и слухов экспериментальное; поиск в тайнике по шаблонам пока не поддерживается.</value>
+  </data>
+  <data name="TextRecognitionOfferRussian" xml:space="preserve">
+    <value>Для русского клиента нужно распознавание русского текста Windows (ru-RU). Установить сейчас? Windows запросит права администратора и скачает компонент. Без него доступны только оценки по картинкам.</value>
+  </data>
+  <data name="TextRecognitionFailedRussian" xml:space="preserve">
+    <value>Не удалось установить русское OCR ({0}). В параметрах Windows → Время и язык → Язык и регион добавьте русский язык с оптическим распознаванием символов, затем перезапустите poe2pricer.</value>
+  </data>
+  <data name="TextRecognitionInstallingRussian" xml:space="preserve">
+    <value>Установка распознавания русского текста Windows. Это может занять несколько минут.</value>
+  </data>
+  <data name="TextRecognitionRestartPendingRussian" xml:space="preserve">
+    <value>Для установки русского OCR требуется перезагрузка Windows. Перезагрузите компьютер и запустите poe2pricer снова.</value>
   </data>
 </root>

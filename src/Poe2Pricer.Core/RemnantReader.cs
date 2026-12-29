@@ -1,4 +1,3 @@
-using System.Text.RegularExpressions;
 using OpenCvSharp;
 using Tune = Poe2Pricer.Core.Tuning.Remnants;
 
@@ -90,43 +89,21 @@ public sealed partial class RemnantReader : IDisposable
         return (-1, max);
     }
 
-    // The count is a number; the OCR reads some of its digits as the letters they resemble
-    // ("lx", "IOX" for "10x").
-    [GeneratedRegex(@"^\s*([0-9OoQDlIi|!ZzSsB]{1,3})\s*[xX×]\s+(.{3,})$")]
-    private static partial Regex RowPattern();
-
-    // A reward is the line that ends at the list's right edge: the game writes the name
-    // right-aligned, the rune symbols stand on the left and read as noise ("ezeü"). Most rewards
-    // are "Nx Name"; some stand without a count ("Unique Belt").
-    public async Task<RemnantRow[]> ReadAsync(Mat bgr, RemnantWindow window)
+    // A reward is the line ending at the list's right edge. The Russian list may
+    // show quantity after the name; parse it without stripping gem levels.
+    public async Task<RemnantRow[]> ReadAsync(Mat bgr, RemnantWindow window, string language = GameLanguage.English)
     {
-        var lines = await ocr.ReadRegionAsync(bgr, window.List.Rect());
+        var list = language == GameLanguage.Russian ? window.List with { Height = window.List.Height + 12 } : window.List;
+        var lines = await ocr.ReadRegionAsync(bgr, list.Rect(), language: language);
         var rows = new List<RemnantRow>();
         foreach (var (text, y, _, right) in lines)
         {
-            if (right < window.List.Right - Tune.RightAligned)
+            if (right < window.List.Right - Tune.RightAligned || RemnantText.Parse(text, language) is not { } parsed)
                 continue;
-            var m = RowPattern().Match(text);
-            var digits = new string(m.Groups[1].Value.Select(Digit).ToArray());
-            var picture = RowPicture.Of(bgr, window.List, y);
-            if (m.Success && int.TryParse(digits, out int count) && count > 0)
-                rows.Add(new(count, m.Groups[2].Value.Trim(), y, picture));
-            else if (text.Count(char.IsLetter) >= 3)
-                rows.Add(new(1, text.Trim(), y, picture));
+            rows.Add(new(parsed.Count, parsed.Text, y, RowPicture.Of(bgr, list, y)));
         }
         return rows.OrderBy(r => r.CenterY).ToArray();
     }
-
-    private static char Digit(char read) =>
-        read switch
-        {
-            >= '0' and <= '9' => read,
-            'O' or 'o' or 'Q' or 'D' => '0',
-            'Z' or 'z' => '2',
-            'S' or 's' => '5',
-            'B' => '8',
-            _ => '1',
-        };
 
     // Coarse picture of the list; a scroll or a new remnant changes it.
     public static double[] Signature(Mat bgr, RemnantWindow window)
