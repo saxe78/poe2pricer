@@ -8,17 +8,17 @@ public static partial class RemnantText
     [GeneratedRegex(@"^\s*([0-9OoQDlIi|!ZzSsBОоЗзВЧб]{1,3})\s*[xX×хХ]\s+(.{3,})$")]
     private static partial Regex Prefix();
 
-    // Allow up to 4 non-Cyrillic trailing OCR artifacts after "(N)" caused by the decorative
-    // right border of the remnant scroll (e.g. "Сфера ВОЗВЫШеНИЯ (1) fi.").
-    [GeneratedRegex(@"^(.{3,}?)\s*\(([0-9OoQDlIi|!ZzSsBОоЗзВЧб]{1,3})\)\s*[^\p{IsCyrillic}\d]{0,4}$")]
+    // Allow short trailing OCR artifacts after "(N)" caused by the decorative right border
+    // of the remnant scroll, including a stray single letter/punctuation (e.g. "fi.", "К.").
+    [GeneratedRegex(@"^(.{3,}?)\s*\(([0-9OoQDlIi|!ZzSsBОоЗзВЧб]{1,3})\)\s*(?:[^\p{IsCyrillic}\d]{0,4}|\p{L}[^\p{L}\d\s]{0,3})$")]
     private static partial Regex Suffix();
 
     // Only clearly separated symbol noise; do not strip genuine short words.
     [GeneratedRegex(@"^\s*[^\p{L}\p{N}\s]{1,6}\s+(?=\p{L})")]
     private static partial Regex RuneNoise();
 
-    // Strip short trailing border-ornament OCR noise (e.g. "fi.") from Russian reward lines.
-    [GeneratedRegex(@"\s+[^\p{IsCyrillic}\d\s()]{1,4}$")]
+    // Strip short trailing border-ornament OCR noise after "(N)" (e.g. "fi.", "К.") from Russian reward lines.
+    [GeneratedRegex(@"(?<=\([0-9OoQDlIi|!ZzSsBОоЗзВЧб]{1,3}\))\s+(?:[^\p{IsCyrillic}\d\s()]{1,4}|\p{L}[^\p{L}\d\s]{0,3})$")]
     private static partial Regex TrailingBorderNoise();
 
     // Windows OCR sometimes drops the parentheses around "(N)" after "(Уровень X)" on clipped
