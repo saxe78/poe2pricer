@@ -39,7 +39,8 @@ public sealed record AutoSwitch(string Label, Func<Settings, bool> Get, Func<Set
     public static readonly AutoSwitch Rumours = new("SwitchRumours", s => s.AutoRumours, (s, on) => s with { AutoRumours = on });
     public static readonly AutoSwitch Remnant = new("SwitchRemnant", s => s.AutoRemnant, (s, on) => s with { AutoRemnant = on });
     public static readonly AutoSwitch Stash = new("SwitchStash", s => s.AutoStash, (s, on) => s with { AutoStash = on });
-    public static readonly AutoSwitch[] All = [Ritual, Rumours, Remnant, Stash];
+    public static readonly AutoSwitch Seer = new("SwitchSeer", s => s.AutoSeer, (s, on) => s with { AutoSeer = on });
+    public static readonly AutoSwitch[] All = [Ritual, Rumours, Remnant, Stash, Seer];
 }
 
 // One kind of game window the overlay knows (Favours, stash tab, remnant list, rumour panel).
@@ -109,6 +110,10 @@ public abstract record Glance
     // it moved a little).
     public sealed record Relabel(IOpenWindow Next) : Glance;
 
+    // Transient visibility only. This can be applied while a slow follow
+    // is running; it does not invalidate the window, labels or price book.
+    public sealed record PriceMask(Box[] Hidden) : Glance;
+
     public static readonly Glance Unchanged = new Same();
 }
 
@@ -123,7 +128,8 @@ public sealed record Picture(
     string Status,
     string Shown,
     object Description,
-    Label[]? Marks = null
+    Label[]? Marks = null,
+    Box[]? PriceMask = null
 );
 
 // The windows the overlay knows, in the order a look tries them: the only place of that order.
@@ -137,7 +143,7 @@ public sealed class GameWindows(IReadOnlyList<IGameWindow> all)
     public static GameWindows Standard(Pipeline pipeline, Market.ITradePrices? tradePrices = null, Runes.RuneChain? chain = null)
     {
         var tooltips = new TooltipGameWindow(pipeline, tradePrices);
-        return new([new FavoursGameWindow(pipeline), new StashGameWindow(pipeline, tooltips), new RemnantGameWindow(pipeline, chain ?? new Runes.RuneChain()), new RumourGameWindow(pipeline), tooltips]);
+        return new([new FavoursGameWindow(pipeline), new StashGameWindow(pipeline, tooltips), new RemnantGameWindow(pipeline, chain ?? new Runes.RuneChain()), new RumourGameWindow(pipeline), new SeerGameWindow(pipeline), tooltips]);
     }
 
     // The first wanted window on the frame.

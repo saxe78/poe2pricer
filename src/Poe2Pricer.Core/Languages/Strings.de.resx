@@ -912,4 +912,10 @@ Was GGG zu Drittprogrammen gesagt hat, mit Quellen, und was das für dieses Prog
   <data name="RunesNotSaved" xml:space="preserve">
     <value>Die Runen-Klassen konnten nicht geschrieben werden: {0}</value>
   </data>
+  <data name="SwitchSeer" xml:space="preserve">
+    <value>Namenloser Seher</value>
+  </data>
+  <data name="SeerStatus" xml:space="preserve">
+    <value>Seher · {0} · {1} · {2}</value>
+  </data>
 </root>

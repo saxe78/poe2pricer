@@ -934,4 +934,10 @@
   <data name="RunesNotSaved" xml:space="preserve">
     <value>Не удалось записать классы рун: {0}</value>
   </data>
+  <data name="SwitchSeer" xml:space="preserve">
+    <value>Безымянный прорицатель</value>
+  </data>
+  <data name="SeerStatus" xml:space="preserve">
+    <value>Прорицатель · {0} · {1} · {2}</value>
+  </data>
 </root>

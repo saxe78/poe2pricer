@@ -90,11 +90,19 @@ public sealed class RarityCorners
     // A cell with the ornament at either corner.
     public bool At(Mat bgr, Box cell) => TopLeft(bgr, cell) >= Tune.Minimum || BottomRight(bgr, cell) >= Tune.Minimum;
 
+    // The Seer must show a genuinely orange unique ornament. Ordinary vendor
+    // blue or yellow corners can match the old grayscale shape. Restrict this
+    // stronger colour check to the Seer; stash and ritual keep At() unchanged.
+    public bool AtSeerUnique(Mat bgr, Box cell) =>
+        Best(bgr, cell.X + topLeft.In.X, cell.Y + topLeft.In.Y, topLeft, warmOnly: true) >= Tune.Minimum
+        || Best(bgr, cell.Right - bottomRight.Whole.Width + bottomRight.In.X,
+            cell.Bottom - bottomRight.Whole.Height + bottomRight.In.Y, bottomRight, warmOnly: true) >= Tune.Minimum;
+
     // The correlation of the ornament's points with the picture under them, at the best of
     // the places around (x, y). Counted by hand: OpenCV's masked comparison takes seven times
     // as long for these few points (measured: 0.45 ms per item for both corners against
     // 0.064 ms — some 3 ms per look over a grid).
-    private static double Best(Mat bgr, int x, int y, Piece piece)
+    private static double Best(Mat bgr, int x, int y, Piece piece, bool warmOnly = false)
     {
         var area = new Rect(x - Tune.Search, y - Tune.Search, piece.Size.Width + 2 * Tune.Search, piece.Size.Height + 2 * Tune.Search).Intersect(new Rect(0, 0, bgr.Width, bgr.Height));
         if (area.Width < piece.Size.Width || area.Height < piece.Size.Height)
@@ -103,6 +111,12 @@ public sealed class RarityCorners
         using var gray = new Mat();
         Cv2.CvtColor(crop, gray, ColorConversionCodes.BGR2GRAY);
         gray.GetArray(out byte[] seen);
+        Vec3b[]? color = null;
+        if (warmOnly)
+        {
+            crop.GetArray(out Vec3b[] pixels);
+            color = pixels;
+        }
         int width = gray.Width;
         double best = 0;
         for (int dy = 0; dy <= area.Height - piece.Size.Height; dy++)
@@ -111,13 +125,25 @@ public sealed class RarityCorners
             double sum = 0,
                 squares = 0,
                 product = 0;
+            int warm = 0;
             foreach (var (px, py, value) in piece.Points)
             {
-                double v = seen[(dy + py) * width + dx + px];
+                int index = (dy + py) * width + dx + px;
+                double v = seen[index];
+                if (color is not null)
+                {
+                    var p = color[index];
+                    // OpenCV BGR: orange unique, not blue, gray or yellow.
+                    if (p.Item2 > p.Item1 * 1.22 + 3 && p.Item1 > p.Item0 * 1.15 + 4 && p.Item2 > 35)
+                        warm++;
+                }
                 sum += v;
                 squares += v * v;
                 product += v * value;
             }
+            // A shape match must also have a substantial orange footprint
+            // at that very alignment, not an orange pixel elsewhere.
+            if (warmOnly && warm < piece.Points.Length * .35) continue;
             // Without any contrast under the ornament there is nothing to compare.
             double spread = squares - sum * sum / piece.Points.Length;
             if (spread > 1e-6)

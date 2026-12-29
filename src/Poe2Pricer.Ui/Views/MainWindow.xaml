@@ -412,17 +412,18 @@
                 <TextBlock Text="{views:Text Seconds}" Margin="6,0,0,0" Style="{StaticResource RowText}"/>
                 <ContentControl Style="{StaticResource InfoIcon}" ToolTip="{Binding TimesHint}"/>
               </StackPanel>
-              <!-- The four switches of the automatic scan (AutoSwitch.All: Ritual, Rumours,
+              <!-- The original four switches of the automatic scan (AutoSwitch.All: Ritual, Rumours,
                    Remnant, Stash). The two long texts, Expedition (Remnant) and Expedition
                    (Rumours), stand one below the other in the wide first column, which is
                    measured for the longest of them in every language; Ritual and Stash in the
                    narrow second. With Remnant in the second column (02.11.2026, the two
                    Expedition switches side by side) the Russian text ran out of the box after a
                    change of language: the window keeps the width it was measured at. The
-                   remnant switch covers the prices and the runes of the list. -->
+                   remnant switch covers the prices and the runes of the list. The Seer lives on the third row. -->
               <CheckBox Grid.Row="0" Grid.Column="1" DataContext="{Binding Switches[2]}" Content="{Binding Label}" IsChecked="{Binding On}" Style="{StaticResource Check}"/>
               <CheckBox Grid.Row="1" Grid.Column="1" DataContext="{Binding Switches[1]}" Content="{Binding Label}" IsChecked="{Binding On}" Style="{StaticResource Check}"/>
               <CheckBox Grid.Row="1" Grid.Column="2" Margin="18,0,0,0" DataContext="{Binding Switches[0]}" Content="{Binding Label}" IsChecked="{Binding On}" Style="{StaticResource Check}"/>
+              <CheckBox Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" DataContext="{Binding Switches[4]}" Content="{Binding Label}" IsChecked="{Binding On}" Style="{StaticResource Check}"/>
               <StackPanel Grid.Row="0" Grid.Column="2" Orientation="Horizontal" Margin="18,0,0,0">
                 <CheckBox DataContext="{Binding Switches[3]}" Content="{Binding Label}" IsChecked="{Binding On}" Style="{StaticResource Check}"/>
                 <ContentControl Style="{StaticResource InfoIcon}" ToolTip="{views:Text TipAutoScan}"/>

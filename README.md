@@ -20,12 +20,28 @@ the newest release from github.com.
 |---|---|
 | <img src="data/guide/waystone.png" width="440" alt="Waystone tooltip with its live price from the trade site at the right end of the title bar"> | <img src="data/guide/tablet.png" width="440" alt="Overseer Tablet tooltip with its live price at the right end of the title bar"> |
 
+| Nameless Seer (gift window) |
+|---|
+| <img src="data/guide/nameless-seer.png" width="440" alt="Nameless Seer gift window showing market prices on unique rewards, with the most valuable reward highlighted in green"> |
+| English game client: 13 recognized unique rewards, with prices shown directly on the items and the highest estimated value (4.9 in this capture) highlighted in green. |
+
 ## Features
 
 ### In the game
 
 - **Ritual window** (Favours): a price at every item in the grid, the best one marked. Items
   under a tooltip or a notification are left alone until it is gone.
+- **Nameless Seer** (controller gift window): automatically recognises the unique rewards
+  in the 12 × 11 grid and displays their estimated poe.ninja market prices directly on each
+  item, with the currency icon beside the amount. The most valuable recognised reward is
+  highlighted in green, so you can compare gifts without opening every tooltip. Moving the
+  controller focus preserves the cached prices; only a price covered by a tooltip is hidden
+  until it moves away. Taking a reward removes its price. Enable or disable the Nameless
+  Seer switch in Settings → Auto-scan. The detector requires the single centred gift tab and
+  orange unique-item ornaments, rejecting ordinary merchant windows with extra tabs or Buyback.
+  If a tooltip obscures the tab, the cached prices remain only while visible known rewards
+  still match.
+  The overlay is read-only and does not select a reward or send input to the game.
 - **Expedition remnant list** (Runeshape Combinations): a price at every reward row, with the
   stack ("3x Exalted Orb" is priced as three), and an arrow to the best reward when it is
   scrolled out of view. Skill rows ("Skill Level 20: …") have no market and get none.

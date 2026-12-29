@@ -1,0 +1,7 @@
+namespace Poe2Pricer.Core;
+public record RemnantWindow(UiMode Mode, Box List, int WindowRight, double AnchorScore);
+public record RemnantRow(int Count,string Text,double CenterY);
+public record RemnantList(IReadOnlyList<RemnantRow> Rows,int First,int Shown) { public bool InView(int i)=>i>=First && i<First+Shown; }
+public record StashSlot(int Index,string? Name,Box Bounds,bool Present,string? NamedBy=null);
+public static class StashIdentifier { public const string Pending = "icons loading"; }
+public static class TitleReader { public static int Distance(string a,string b)=>throw new NotSupportedException("Unused in Seer exact catalog match"); }
