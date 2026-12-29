@@ -115,6 +115,11 @@ public sealed class LabelLayer : FrameworkElement
             }
             if (l.Text is null)
                 continue;
+            if (l.InlineCurrency)
+            {
+                DrawInlinePrice(dc, l);
+                continue;
+            }
             string number = l.Text.Replace(" div", "").Replace(" ex", "").Replace(" chaos", "");
             // One size for every price, whatever the size of the item (PriceSize). Only a number
             // too long for its field is set smaller, as far as it takes to fit.
@@ -137,6 +142,26 @@ public sealed class LabelLayer : FrameworkElement
                 dc.DrawImage(orb, new Rect(b.Right - s - 4, b.Y + 4, s, s));
             }
         }
+        dc.Pop();
+        dc.Pop();
+    }
+
+    // The Seer price is one compact bottom-centred plate, with the orb
+    // directly before the number. Other windows retain their original layout.
+    private void DrawInlinePrice(DrawingContext dc, Label l)
+    {
+        var b = l.Bounds;
+        var number = l.Text!.Replace(" div", "").Replace(" ex", "").Replace(" chaos", "");
+        var text = Format(number, PriceSize, ColourOf(l));
+        var orb = OrbOf(l);
+        var layout = InlinePriceLayout.Fit(b.X, b.Y, b.Width, b.Height, text.Width, text.Height, orb is not null);
+        if (layout.Scale <= 0) return;
+        dc.PushTransform(new TranslateTransform(layout.X, layout.Y));
+        dc.PushTransform(new ScaleTransform(layout.Scale, layout.Scale));
+        dc.DrawRoundedRectangle(Plate, null, new Rect(0, 0, layout.Width, layout.Height), 5, 5);
+        if (orb is not null)
+            dc.DrawImage(orb, new Rect(layout.OrbX, layout.OrbY, layout.OrbSize, layout.OrbSize));
+        Draw(dc, text, layout.TextX, layout.TextY);
         dc.Pop();
         dc.Pop();
     }

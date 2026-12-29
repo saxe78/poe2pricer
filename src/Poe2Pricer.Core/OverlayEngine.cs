@@ -98,6 +98,10 @@ public sealed class OverlayEngine : IDisposable
     // Only touched on the control's thread.
     private IOpenWindow? open;
     private Label[] lastLabels = [];
+    // Seer-only display mask, independent of the cached price list. A slow
+    // follow must never bring back a price which a newer glance just hid.
+    private readonly QuickPriceVisibility priceVisibility = new();
+    private Label[] VisiblePrices(Label[] labels) => priceVisibility.Apply(labels);
     private Label[] lastMarks = [];
     // The mouse as the last picture saw it, and the game's language: for the tile of the rune
     // chain under the mouse and its caption.
@@ -143,7 +147,7 @@ public sealed class OverlayEngine : IDisposable
 
     // For tests and diagnosis; read on the control's thread or after IdleAsync.
     public IOpenWindow? Open => open;
-    public Scene? Shown => visible && lastScreen is { } b ? new Scene(b, lastLabels, lastRumours, lastScale) : null;
+    public Scene? Shown => visible && lastScreen is { } b ? new Scene(b, VisiblePrices(lastLabels), lastRumours, lastScale) : null;
     public Picture? LastPicture => lastPicture;
 
     public void Toggle() => Enqueue(ToggleAsync);
@@ -632,6 +636,10 @@ public sealed class OverlayEngine : IDisposable
         }
         open = picture.Next;
         lastPicture = picture;
+        // A mask sampled by a newer fast capture is more current than the
+        // slow frame being labelled here. Use the follow mask only until
+        // the fast path has reported its first observation.
+        priceVisibility.SetFollow(picture.PriceMask);
         lastLabels = picture.Labels;
         lastMarks = picture.Marks ?? [];
         lastRumours = picture.Rumours;
@@ -811,6 +819,14 @@ public sealed class OverlayEngine : IDisposable
                     break;
                 // (A window that needs prices for its labels asks for this only when they are
                 // there; the rumour panel needs none.)
+                case Glance.PriceMask mask:
+                    frame.Dispose();
+                    if (priceVisibility.SetQuick(mask.Hidden))
+                    {
+                        if (visible && lastScreen is { } shown)
+                            Show(new Scene(shown, lastLabels, lastRumours, lastScale, lastMarks));
+                    }
+                    break;
                 case Glance.Relabel relabel when !busy:
                     using (frame)
                     {
@@ -891,7 +907,7 @@ public sealed class OverlayEngine : IDisposable
             return;
         }
         var shown = lastPicture;
-        var labels = lastLabels;
+        var labels = VisiblePrices(lastLabels);
         var ready = prices.Ready;
         var context = Context() with { Log = _ => { }, Observe = true };
         var current = settings;
@@ -1072,6 +1088,7 @@ public sealed class OverlayEngine : IDisposable
         // still being labelled (code review).
         lastScreen = null;
         lastLabels = [];
+        priceVisibility.Reset();
         lastMarks = [];
         lastRumours = null;
         // A diagnosis after this must not report the window shown last: over a stash tab the
@@ -1087,7 +1104,7 @@ public sealed class OverlayEngine : IDisposable
 
     private void Show(Scene scene)
     {
-        scene = scene with { Strip = Standing(scene.Screen.Width / scene.Scale) };
+        scene = scene with { Labels = VisiblePrices(scene.Labels), Strip = Standing(scene.Screen.Width / scene.Scale) };
         visible = true;
         var now = time.GetUtcNow();
         if (drawn is not null && drawn.SameAs(scene) && now - drawnAt < Tuning.Control.RedrawEvery)

@@ -8,6 +8,7 @@ namespace Poe2Pricer.Core;
 public sealed class Pipeline : IDisposable
 {
     public FavoursLocator Locator { get; }
+    public SeerLocator Seer { get; }
     public Recognizer Recognizer { get; }
     public OmenGroups Groups { get; }
     public RarityCorners Corners { get; }
@@ -35,6 +36,7 @@ public sealed class Pipeline : IDisposable
     public Pipeline(string dataDirectory, string uiDirectory, IconStore? icons = null, RumourShapes? rumourShapes = null)
     {
         Locator = new FavoursLocator(uiDirectory);
+        Seer = new SeerLocator(uiDirectory);
         Recognizer = new Recognizer(dataDirectory, useLearnedReferences: true);
         Groups = new OmenGroups(Recognizer.Catalog);
         Corners = new RarityCorners(uiDirectory, Recognizer.Catalog);
@@ -84,6 +86,7 @@ public sealed class Pipeline : IDisposable
     public void Dispose()
     {
         Locator.Dispose();
+        Seer.Dispose();
         Occluders.Dispose();
         Selection.Dispose();
         Glyphs.Dispose();

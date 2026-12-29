@@ -28,7 +28,9 @@ public sealed record Label(
     // Bounds' width), framed in the Frame colour — the effect of the row the controller's cursor
     // is on.
     [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] string? Frame = null,
-    [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] string? Caption = null
+    [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] string? Caption = null,
+    // Seer only: put the currency beside the number, on the same bottom plate.
+    [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)] bool InlineCurrency = false
 );
 
 public static class Labels
@@ -187,6 +189,9 @@ public static class Labels
         }
         return labels.ToArray();
     }
+
+    public static Label[] ForSeer(IEnumerable<ItemMatch> items, PriceBook prices, decimal floorDivine, string unit = "ex") =>
+        For(items, prices, floorDivine, unit).Select(l => l with { InlineCurrency = l.Text is not null }).ToArray();
 
     public static Label[] For(IEnumerable<ItemMatch> items, PriceBook prices, decimal floorDivine, string unit = "ex")
     {

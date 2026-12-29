@@ -909,4 +909,10 @@ What GGG has said about third-party tools, with the sources, and what that means
   <data name="RunesNotSaved" xml:space="preserve">
     <value>The rune classes could not be written: {0}</value>
   </data>
+  <data name="SwitchSeer" xml:space="preserve">
+    <value>Nameless Seer</value>
+  </data>
+  <data name="SeerStatus" xml:space="preserve">
+    <value>Seer · {0} · {1} · {2}</value>
+  </data>
 </root>

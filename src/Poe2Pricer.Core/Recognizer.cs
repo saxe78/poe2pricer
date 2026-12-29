@@ -168,13 +168,13 @@ public sealed class Recognizer
         return mask;
     }
 
-    public Recognition Recognize(Mat bgr, FavoursGrid grid)
+    public Recognition Recognize(Mat bgr, FavoursGrid grid, int columns = Columns, int rows = Rows, bool uniquesOnly = false)
     {
         var watch = Stopwatch.StartNew();
         var c = grid.CellSize;
-        var occupied = new bool[Rows, Columns];
-        for (int y = 0; y < Rows; y++)
-        for (int x = 0; x < Columns; x++)
+        var occupied = new bool[rows, columns];
+        for (int y = 0; y < rows; y++)
+        for (int x = 0; x < columns; x++)
         {
             var box = FavoursLocator.CellBox(grid, x, y, 1, 1);
             if (!Within(box, bgr))
@@ -183,27 +183,27 @@ public sealed class Recognizer
         }
 
         // Every (cell, size) pair is independent; the OpenCV calls are thread-safe.
-        var groups = references.GroupBy(r => (r.Item.Width, r.Item.Height)).ToArray();
+        var groups = references.Where(r => !uniquesOnly || r.Item.Kind == "unique").GroupBy(r => (r.Item.Width, r.Item.Height)).ToArray();
         var work = new List<(int X, int Y, IGrouping<(int, int), Reference> Group)>();
-        for (int y = 0; y < Rows; y++)
-        for (int x = 0; x < Columns; x++)
+        for (int y = 0; y < rows; y++)
+        for (int x = 0; x < columns; x++)
             if (occupied[y, x])
                 foreach (var group in groups)
                 {
                     var (w, h) = group.Key;
-                    if (x + w <= Columns && y + h <= Rows && AllOccupied(occupied, x, y, w, h))
+                    if (x + w <= columns && y + h <= rows && AllOccupied(occupied, x, y, w, h))
                         work.Add((x, y, group));
                 }
         var found = new Proposal?[work.Count];
         Parallel.For(0, work.Count, i => found[i] = Propose(bgr, grid, work[i].X, work[i].Y, work[i].Group));
         var proposals = found.OfType<Proposal>().ToList();
 
-        var used = new bool[Rows, Columns];
+        var used = new bool[rows, columns];
         var items = new List<ItemMatch>();
         var partition = RegionPartitioner.Select(
             proposals.Select((p, i) => new RegionCandidate(p.X, p.Y, p.W, p.H, p.Score, i)),
-            Columns,
-            Rows
+            columns,
+            rows
         );
         foreach (var index in partition)
         {
@@ -230,8 +230,8 @@ public sealed class Recognizer
             );
         }
         int unassigned = 0;
-        for (int y = 0; y < Rows; y++)
-        for (int x = 0; x < Columns; x++)
+        for (int y = 0; y < rows; y++)
+        for (int x = 0; x < columns; x++)
             if (occupied[y, x] && !used[y, x])
                 unassigned++;
         return new(grid, items.OrderBy(i => i.Row).ThenBy(i => i.Column).ToArray(), unassigned, watch.Elapsed.TotalMilliseconds);
